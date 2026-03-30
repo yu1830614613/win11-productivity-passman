@@ -1,0 +1,34 @@
+{
+  "name": "win11-productivity-passman",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Windows 11 desktop productivity passman MVP",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on http://127.0.0.1:5173 && cross-env DEV_SERVER_URL=http://127.0.0.1:5173 electron .\"",
+    "dev:web": "vite",
+    "dev:electron": "cross-env DEV_SERVER_URL=http://127.0.0.1:5173 electron .",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4175 --strictPort",
+    "electron": "electron ."
+  },
+  "dependencies": {
+    "@tiptap/extension-image": "^3.20.4",
+    "@tiptap/extension-placeholder": "^3.20.4",
+    "@tiptap/pm": "^3.20.4",
+    "@tiptap/react": "^3.20.4",
+    "@tiptap/starter-kit": "^3.20.4",
+    "@uiw/react-md-editor": "^4.0.11",
+    "lucide-react": "^1.6.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^33.3.1",
+    "vite": "^5.4.10",
+    "wait-on": "^8.0.1"
+  }
+}

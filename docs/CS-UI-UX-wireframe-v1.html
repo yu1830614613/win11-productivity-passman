@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS UI Wireframe v1</title>
+  <style>
+    body{margin:0;background:#0b1220;color:#e5e7eb;font-family:"Segoe UI","Microsoft YaHei UI",sans-serif}
+    .wrap{padding:28px 34px}
+    h1{margin:0 0 6px;font-size:34px}
+    .sub{color:#94a3b8;margin-bottom:22px}
+    .card{border:1px solid #334155;background:#111827;border-radius:14px;padding:16px;margin-bottom:20px}
+    .title{font-size:22px;color:#93c5fd;margin-bottom:12px}
+    .grid{display:grid;grid-template-columns:220px 1fr 1.1fr;gap:14px}
+    .box{border:1px solid #334155;background:#0f172a;border-radius:10px;min-height:180px;padding:12px}
+    .box h3{margin:0 0 8px;font-size:16px;color:#cbd5e1}
+    ul{margin:0;padding-left:18px;color:#cbd5e1;line-height:1.65}
+    .title2{font-size:22px;color:#86efac;margin:8px 0 12px}
+    .foot{color:#fcd34d;margin-top:8px;font-size:16px}
+    .tag{display:inline-block;background:#1e293b;border:1px solid #334155;border-radius:99px;padding:4px 10px;color:#93c5fd;font-size:12px;margin-right:8px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Win11 Passman C/S 交互重设计草图 v1</h1>
+    <div class="sub">桌面软件思路：导航 / 列表 / 详情编辑（三栏） · 面向中国用户习惯</div>
+
+    <div class="card">
+      <div class="title">A. 密码库页面（重点）</div>
+      <span class="tag">批量操作</span><span class="tag">快捷复制</span><span class="tag">强密码生成</span>
+      <div class="grid" style="margin-top:10px">
+        <div class="box"><h3>导航/筛选</h3><ul><li>搜索</li><li>分类筛选</li><li>常用分组</li></ul></div>
+        <div class="box"><h3>条目列表</h3><ul><li>新增 / 批量 / 导入</li><li>账号条目卡片（可多选）</li><li>分页 + 右键菜单</li></ul></div>
+        <div class="box"><h3>详情编辑</h3><ul><li>账号/密码/网址/分类/备注</li><li>一键显隐 + 一键生成</li><li>保存 / 复制 / 删除</li></ul></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="title2">B. 笔记工作台（沉浸编辑）</div>
+      <span class="tag">目录树管理</span><span class="tag">自动保存</span><span class="tag">附件坞</span>
+      <div class="grid" style="grid-template-columns:220px 460px 1fr;margin-top:10px">
+        <div class="box"><h3>导航</h3><ul><li>快速搜索</li><li>新建笔记</li><li>筛选视图</li></ul></div>
+        <div class="box"><h3>笔记树/列表</h3><ul><li>笔记本/文件夹/标签</li><li>最近编辑</li><li>右键重命名/移动/删除</li></ul></div>
+        <div class="box"><h3>编辑器</h3><ul><li>大标题 + 富文本工具栏</li><li>正文区（沉浸编辑）</li><li>附件拖拽上传 + 底部附件坞</li></ul></div>
+      </div>
+    </div>
+
+    <div class="foot">待你确认后：我再出高保真图，并组织全部 agent 开工。</div>
+  </div>
+</body>
+</html>

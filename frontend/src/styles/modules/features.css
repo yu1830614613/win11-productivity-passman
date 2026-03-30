@@ -1,0 +1,84 @@
+/* src/styles/modules/features.css */
+
+/* ── Inputs & Toggles ── */
+.input-wrap { position: relative; display: flex; align-items: center; width: 100%; }
+.eye-toggle {
+  position: absolute; right: 10px; background: transparent !important;
+  border: none !important; padding: 4px 6px !important; color: var(--clr-muted);
+  min-width: auto; cursor: pointer; display: flex;
+}
+.eye-toggle:hover { color: var(--clr-text) !important; background: var(--clr-surface-2) !important; border-radius: 4px; }
+.clear-input-btn {
+  position: absolute; right: 10px; background: transparent !important;
+  border: none !important; padding: 4px !important; color: var(--clr-muted);
+  min-width: auto; cursor: pointer; display: flex;
+}
+
+.text-btn-inline { background: transparent; border: none; color: var(--clr-text); font-size: 12px; font-weight: 600; cursor: pointer; margin-left: 8px; text-decoration: underline; text-underline-offset: 4px; }
+.text-btn-inline:hover { color: var(--clr-primary); }
+
+.cs-select {
+  appearance: none;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  color: var(--clr-text);
+  cursor: pointer;
+  font-size: 13px;
+  width: 100%;
+}
+.cs-select:focus { border-color: var(--clr-text); outline: none; box-shadow: 0 0 0 1px var(--clr-text); }
+
+/* ── Password Strength Bar ── */
+.strength-bar-wrap { display: flex; align-items: center; gap: 8px; margin-top: 8px; width: 100%; }
+.strength-segments { display: flex; gap: 4px; flex: 1; }
+.strength-segment { height: 4px; flex: 1; border-radius: 999px; }
+.strength-label { font-size: 11px; font-weight: 700; min-width: 32px; text-align: right; }
+
+/* ── Specific Utility Panels & Lists ── */
+.paneltitle { font-size: 16px; font-weight: 700; font-family: var(--font-display); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+
+/* Admin User Card & List */
+.user-card .cardhead { flex-wrap: wrap; }
+.user-card-info { display: flex; align-items: center; gap: 12px; }
+.user-avatar-sm {
+  width: 40px; height: 40px; border-radius: var(--radius-md);
+  background: var(--clr-surface-3); display: grid; place-items: center;
+  font-weight: 700; font-size: 14px; color: var(--clr-text); flex-shrink: 0;
+  border: 1px solid var(--clr-border);
+}
+.user-email { font-size: 13px; color: var(--clr-muted); font-weight: 500; }
+.user-login-time { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--clr-muted); margin-top: 4px; }
+.system-config-list { display: flex; flex-direction: column; gap: 16px; }
+
+/* Fix Topbar + NotesWorkspace double height issue on Passwords/Todos pages */
+.notes-workspace.win11-page-container {
+  height: 100%; 
+  min-height: 0; 
+  flex: 1;
+}
+
+/* Modals extra alignments */
+.bulk-import-modal { width: min(720px, 100%); }
+.import-mode-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.import-mode-label { font-size: 13px; font-weight: 600; color: var(--clr-text); }
+.import-mode-tabs { display: flex; gap: 8px; }
+.mode-tab { padding: 6px 16px !important; border-radius: 999px !important; font-size: 12px; font-weight: 600; }
+.mode-tab.active { background: var(--clr-text); color: #fff; border-color: var(--clr-text); }
+.csv-input { font-family: var(--font-mono); font-size: 13px; }
+
+.import-result, .import-preview { padding: 16px; border-radius: var(--radius-lg); background: var(--clr-surface-2); border: 1px solid var(--clr-border); }
+.import-result-stats { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.stat-item { font-size: 14px; font-weight: 600; color: var(--clr-text); }
+.stat-item.success { color: var(--clr-success); }
+.stat-item.danger { color: var(--clr-danger); }
+.preview-list { display: flex; flex-direction: column; gap: 8px; }
+.preview-card, .error-card { padding: 12px; border-radius: var(--radius-md); background: var(--clr-surface); border: 1px solid var(--clr-border); font-size: 13px; }
+
+/* Detail Grid (for cards/panels) */
+.detail-summary { margin-bottom: 20px; padding: 16px; border-radius: var(--radius-lg); background: var(--clr-surface-2); border: 1px solid var(--clr-border); }
+.detail-summary-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+.detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; font-size: 13px; }
+.detail-span { grid-column: 1 / -1; }
+.detail-label { display: block; color: var(--clr-muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }

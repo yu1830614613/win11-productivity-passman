@@ -1,0 +1,5 @@
+# HOTFIX-BLOCKERS QA GATE
+
+**NO-GO**
+
+**量化分：93.3 / 100**

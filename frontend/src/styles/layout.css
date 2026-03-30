@@ -1,0 +1,145 @@
+/* Layout structure for AI-Native UI */
+
+.app-layout {
+  display: flex !important;
+  flex-direction: row !important;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background-color: var(--color-background);
+}
+
+.app-sidebar {
+  width: 240px;
+  min-width: 200px;
+  background: var(--color-sidebar-bg); 
+  color: var(--color-sidebar-text);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 12px rgba(44, 39, 55, 0.15);
+  z-index: 50;
+  flex-shrink: 0;
+}
+
+.app-main {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden;
+  position: relative;
+  background: var(--color-background);
+  min-width: 0;
+}
+
+.main-no-padding {
+  padding: 0 !important;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── 顶部导航栏 (Topbar) ── */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px var(--space-2xl);
+  background: var(--color-background);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.topbar h1 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0;
+}
+
+/* 2.5 Column Layout for Modules */
+.layout-25 {
+  display: flex !important;
+  flex-direction: row !important;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.explorer-panel {
+  width: 240px;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.list-panel {
+  width: 300px;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+#root {
+  display: flex !important;
+  flex-direction: row !important;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.detail-panel {
+  flex: 1;
+  background: var(--color-background);
+  overflow-y: auto;
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Responsive Overrides */
+@media (max-width: 1024px) {
+  .explorer-panel {
+    width: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-sidebar {
+    position: absolute;
+    left: -260px;
+    height: 100%;
+  }
+  .app-sidebar.open {
+    left: 0;
+  }
+  .explorer-panel {
+    display: none;
+  }
+}
+
+/* Transitions for navigation */
+.page-fade-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.page-fade-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms, transform 300ms;
+}

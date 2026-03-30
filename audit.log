@@ -1,0 +1,874 @@
+{"event": "auth.register", "actor": "pw_05f37499e2104b2cb2bc3eadb86d843b@example.com", "resource": "user", "resource_id": 2, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "pw_05f37499e2104b2cb2bc3eadb86d843b@example.com", "resource": "password_entry", "resource_id": 1, "status": "ok", "details": {"title": "GitHub"}}
+{"event": "password.create", "actor": "pw_05f37499e2104b2cb2bc3eadb86d843b@example.com", "resource": "password_entry", "resource_id": 2, "status": "ok", "details": {"title": "Gmail"}}
+{"event": "password.batch_delete", "actor": "pw_05f37499e2104b2cb2bc3eadb86d843b@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [1], "missing_ids": [999999]}}
+{"event": "auth.register", "actor": "note_3b6ad26b52c4488886f0a0bf107e80b2@example.com", "resource": "user", "resource_id": 3, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "note_3b6ad26b52c4488886f0a0bf107e80b2@example.com", "resource": "note", "resource_id": 1, "status": "ok", "details": {"title": "Work Plan"}}
+{"event": "note.create", "actor": "note_3b6ad26b52c4488886f0a0bf107e80b2@example.com", "resource": "note", "resource_id": 2, "status": "ok", "details": {"title": "Diary"}}
+{"event": "note.batch_delete", "actor": "note_3b6ad26b52c4488886f0a0bf107e80b2@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [1], "missing_ids": []}}
+{"event": "auth.register", "actor": "todo_1bc55e497c4d474fa13ae7e6cb4744cd@example.com", "resource": "user", "resource_id": 4, "status": "ok", "details": {}}
+{"event": "todo.create", "actor": "todo_1bc55e497c4d474fa13ae7e6cb4744cd@example.com", "resource": "todo", "resource_id": 1, "status": "ok", "details": {"title": "Write report", "is_done": false}}
+{"event": "todo.create", "actor": "todo_1bc55e497c4d474fa13ae7e6cb4744cd@example.com", "resource": "todo", "resource_id": 2, "status": "ok", "details": {"title": "Ship build", "is_done": true}}
+{"event": "todo.toggle", "actor": "todo_1bc55e497c4d474fa13ae7e6cb4744cd@example.com", "resource": "todo", "resource_id": 1, "status": "ok", "details": {"is_done": true}}
+{"event": "todo.batch_delete", "actor": "todo_1bc55e497c4d474fa13ae7e6cb4744cd@example.com", "resource": "todo", "resource_id": null, "status": "ok", "details": {"deleted_ids": [1, 2], "missing_ids": []}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": null, "status": "failed", "details": {}}
+{"event": "auth.register", "actor": "sync_1f7cb9a9993d4393b00c9090615733fa@example.com", "resource": "user", "resource_id": 6, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "sync_1f7cb9a9993d4393b00c9090615733fa@example.com", "resource": "password_entry", "resource_id": 3, "status": "ok", "details": {"title": "Secret Item"}}
+{"event": "auth.register", "actor": "route_46e0a2bd84fc4f86ab8cc381a0cb0fcb@example.com", "resource": "user", "resource_id": 7, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "route_46e0a2bd84fc4f86ab8cc381a0cb0fcb@example.com", "resource": "password_entry", "resource_id": 4, "status": "ok", "details": {"title": "Route Check"}}
+{"event": "note.create", "actor": "route_46e0a2bd84fc4f86ab8cc381a0cb0fcb@example.com", "resource": "note", "resource_id": 3, "status": "ok", "details": {"title": "Route Note"}}
+{"event": "password.batch_delete", "actor": "route_46e0a2bd84fc4f86ab8cc381a0cb0fcb@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [4], "missing_ids": []}}
+{"event": "note.batch_delete", "actor": "route_46e0a2bd84fc4f86ab8cc381a0cb0fcb@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [3], "missing_ids": []}}
+{"event": "auth.register", "actor": "user_7f6bcb96e5374c34a773e9307d794da0@example.com", "resource": "user", "resource_id": 8, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "user_7f6bcb96e5374c34a773e9307d794da0@example.com", "resource": "note", "resource_id": 4, "status": "ok", "details": {"title": "n1"}}
+{"event": "note.update", "actor": "user_7f6bcb96e5374c34a773e9307d794da0@example.com", "resource": "note", "resource_id": 4, "status": "ok", "details": {"title": "n1-updated"}}
+{"event": "todo.create", "actor": "user_7f6bcb96e5374c34a773e9307d794da0@example.com", "resource": "todo", "resource_id": 3, "status": "ok", "details": {"title": "todo1", "is_done": false}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.user_status", "actor": "admin@example.com", "resource": "user", "resource_id": 9, "status": "ok", "details": {"is_active": false}}
+{"event": "auth.login", "actor": "disable_7af8bb0dafea478fbe905313d4589432@example.com", "resource": "user", "resource_id": null, "status": "failed", "details": {}}
+{"event": "auth.register", "actor": "pw_1cbed7847cd74680a35c4299ddc68b9c@example.com", "resource": "user", "resource_id": 10, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "pw_1cbed7847cd74680a35c4299ddc68b9c@example.com", "resource": "password_entry", "resource_id": 5, "status": "ok", "details": {"title": "GitHub"}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.users.list", "actor": "admin@example.com", "resource": "user", "resource_id": null, "status": "ok", "details": {"count": 10, "status_filter": null}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 1}}
+{"event": "password.create", "actor": "pw_1cbed7847cd74680a35c4299ddc68b9c@example.com", "resource": "password_entry", "resource_id": 6, "status": "ok", "details": {"title": "Gmail"}}
+{"event": "password.batch_delete", "actor": "pw_1cbed7847cd74680a35c4299ddc68b9c@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [5], "missing_ids": [999999]}}
+{"event": "auth.register", "actor": "note_646bcf0f37ca48cebe256b8920aea90a@example.com", "resource": "user", "resource_id": 11, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "note_646bcf0f37ca48cebe256b8920aea90a@example.com", "resource": "note", "resource_id": 5, "status": "ok", "details": {"title": "Work Plan"}}
+{"event": "note.create", "actor": "note_646bcf0f37ca48cebe256b8920aea90a@example.com", "resource": "note", "resource_id": 6, "status": "ok", "details": {"title": "Diary"}}
+{"event": "note.batch_delete", "actor": "note_646bcf0f37ca48cebe256b8920aea90a@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [5], "missing_ids": []}}
+{"event": "auth.register", "actor": "batch1_7991fbed7ace4b96889365b917439d73@example.com", "resource": "user", "resource_id": 12, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch1_7991fbed7ace4b96889365b917439d73@example.com", "resource": "password_entry", "resource_id": 7, "status": "ok", "details": {"row_number": 1, "status": "created"}}
+{"event": "password.batch_import.row", "actor": "batch1_7991fbed7ace4b96889365b917439d73@example.com", "resource": "password_entry", "resource_id": 7, "status": "ok", "details": {"row_number": 2, "status": "updated"}}
+{"event": "auth.register", "actor": "todo_1316e39eb48b467eab49557c20ab3e18@example.com", "resource": "user", "resource_id": 13, "status": "ok", "details": {}}
+{"event": "todo.create", "actor": "todo_1316e39eb48b467eab49557c20ab3e18@example.com", "resource": "todo", "resource_id": 4, "status": "ok", "details": {"title": "Write report", "is_done": false}}
+{"event": "todo.create", "actor": "todo_1316e39eb48b467eab49557c20ab3e18@example.com", "resource": "todo", "resource_id": 5, "status": "ok", "details": {"title": "Ship build", "is_done": true}}
+{"event": "todo.toggle", "actor": "todo_1316e39eb48b467eab49557c20ab3e18@example.com", "resource": "todo", "resource_id": 4, "status": "ok", "details": {"is_done": true}}
+{"event": "auth.register", "actor": "batch2_fa4f8e0d53594f9c985fcb43a0c8e560@example.com", "resource": "user", "resource_id": 14, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch2_fa4f8e0d53594f9c985fcb43a0c8e560@example.com", "resource": "password_entry", "resource_id": 8, "status": "ok", "details": {"row_number": 2, "status": "created"}}
+{"event": "todo.batch_delete", "actor": "todo_1316e39eb48b467eab49557c20ab3e18@example.com", "resource": "todo", "resource_id": null, "status": "ok", "details": {"deleted_ids": [4, 5], "missing_ids": []}}
+{"event": "auth.register", "actor": "batch3_53411ebbd145458494fab71c7c6cd076@example.com", "resource": "user", "resource_id": 15, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch3_53411ebbd145458494fab71c7c6cd076@example.com", "resource": "password_entry", "resource_id": 9, "status": "ok", "details": {"row_number": 2, "status": "created"}}
+{"event": "auth.register", "actor": "secretless_20635d22f55840bcae5f6451f1e3261c@example.com", "resource": "user", "resource_id": 17, "status": "ok", "details": {}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": null, "status": "failed", "details": {}}
+{"event": "password.create", "actor": "secretless_20635d22f55840bcae5f6451f1e3261c@example.com", "resource": "password_entry", "resource_id": 10, "status": "ok", "details": {"title": "t"}}
+{"event": "auth.register", "actor": "sync_2a9ad8d5fbd649e09b35f7029ad8b576@example.com", "resource": "user", "resource_id": 19, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "sync_2a9ad8d5fbd649e09b35f7029ad8b576@example.com", "resource": "password_entry", "resource_id": 11, "status": "ok", "details": {"title": "Secret Item"}}
+{"event": "auth.password_reset.confirm", "actor": "reset-target_68538ffc2eea4df09232aacfc7d7715f@example.com", "resource": "reset_token", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "route_949c3e302ea8451dab842aabe7f67263@example.com", "resource": "user", "resource_id": 20, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "route_949c3e302ea8451dab842aabe7f67263@example.com", "resource": "password_entry", "resource_id": 12, "status": "ok", "details": {"title": "Route Check"}}
+{"event": "note.create", "actor": "route_949c3e302ea8451dab842aabe7f67263@example.com", "resource": "note", "resource_id": 7, "status": "ok", "details": {"title": "Route Note"}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "password.batch_delete", "actor": "route_949c3e302ea8451dab842aabe7f67263@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [12], "missing_ids": []}}
+{"event": "note.batch_delete", "actor": "route_949c3e302ea8451dab842aabe7f67263@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [7], "missing_ids": []}}
+{"event": "auth.register", "actor": "user_973e618510e1443a9d741c0cd20f5d16@example.com", "resource": "user", "resource_id": 21, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "pw_3f9375d49d2847469b7db3d1619e3a4f@example.com", "resource": "user", "resource_id": 22, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "user_973e618510e1443a9d741c0cd20f5d16@example.com", "resource": "note", "resource_id": 8, "status": "ok", "details": {"title": "n1"}}
+{"event": "note.update", "actor": "user_973e618510e1443a9d741c0cd20f5d16@example.com", "resource": "note", "resource_id": 8, "status": "ok", "details": {"title": "n1-updated"}}
+{"event": "todo.create", "actor": "user_973e618510e1443a9d741c0cd20f5d16@example.com", "resource": "todo", "resource_id": 6, "status": "ok", "details": {"title": "todo1", "is_done": false}}
+{"event": "password.create", "actor": "pw_3f9375d49d2847469b7db3d1619e3a4f@example.com", "resource": "password_entry", "resource_id": 13, "status": "ok", "details": {"title": "GitHub"}}
+{"event": "password.create", "actor": "pw_3f9375d49d2847469b7db3d1619e3a4f@example.com", "resource": "password_entry", "resource_id": 14, "status": "ok", "details": {"title": "Gmail"}}
+{"event": "password.batch_delete", "actor": "pw_3f9375d49d2847469b7db3d1619e3a4f@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [13], "missing_ids": [999999]}}
+{"event": "auth.register", "actor": "note_60c9bc4f298d43e788acadbc8ba3080c@example.com", "resource": "user", "resource_id": 23, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "note_60c9bc4f298d43e788acadbc8ba3080c@example.com", "resource": "note", "resource_id": 9, "status": "ok", "details": {"title": "Work Plan"}}
+{"event": "note.create", "actor": "note_60c9bc4f298d43e788acadbc8ba3080c@example.com", "resource": "note", "resource_id": 10, "status": "ok", "details": {"title": "Diary"}}
+{"event": "note.batch_delete", "actor": "note_60c9bc4f298d43e788acadbc8ba3080c@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [9], "missing_ids": []}}
+{"event": "auth.register", "actor": "todo_67eaa50c301b4bbea95c18c48d019f95@example.com", "resource": "user", "resource_id": 24, "status": "ok", "details": {}}
+{"event": "todo.create", "actor": "todo_67eaa50c301b4bbea95c18c48d019f95@example.com", "resource": "todo", "resource_id": 7, "status": "ok", "details": {"title": "Write report", "is_done": false}}
+{"event": "todo.create", "actor": "todo_67eaa50c301b4bbea95c18c48d019f95@example.com", "resource": "todo", "resource_id": 8, "status": "ok", "details": {"title": "Ship build", "is_done": true}}
+{"event": "todo.toggle", "actor": "todo_67eaa50c301b4bbea95c18c48d019f95@example.com", "resource": "todo", "resource_id": 7, "status": "ok", "details": {"is_done": true}}
+{"event": "todo.batch_delete", "actor": "todo_67eaa50c301b4bbea95c18c48d019f95@example.com", "resource": "todo", "resource_id": null, "status": "ok", "details": {"deleted_ids": [7, 8], "missing_ids": []}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.user_status", "actor": "admin@example.com", "resource": "user", "resource_id": 25, "status": "ok", "details": {"is_active": false}}
+{"event": "auth.login", "actor": "disable_e46ed0bf784e46838c5889cacb77fdc0@example.com", "resource": "user", "resource_id": null, "status": "failed", "details": {}}
+{"event": "auth.register", "actor": "sync_2fbeb36aebb94f94b51df33a55daa21f@example.com", "resource": "user", "resource_id": 26, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "sync_2fbeb36aebb94f94b51df33a55daa21f@example.com", "resource": "password_entry", "resource_id": 15, "status": "ok", "details": {"title": "Secret Item"}}
+{"event": "auth.register", "actor": "route_92a4b167bce4419489af6dea8f082c9f@example.com", "resource": "user", "resource_id": 27, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "route_92a4b167bce4419489af6dea8f082c9f@example.com", "resource": "password_entry", "resource_id": 16, "status": "ok", "details": {"title": "Route Check"}}
+{"event": "note.create", "actor": "route_92a4b167bce4419489af6dea8f082c9f@example.com", "resource": "note", "resource_id": 11, "status": "ok", "details": {"title": "Route Note"}}
+{"event": "password.batch_delete", "actor": "route_92a4b167bce4419489af6dea8f082c9f@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [16], "missing_ids": []}}
+{"event": "note.batch_delete", "actor": "route_92a4b167bce4419489af6dea8f082c9f@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [11], "missing_ids": []}}
+{"event": "auth.register", "actor": "user_9b05b40f77d548e48c111fcf2f51fb21@example.com", "resource": "user", "resource_id": 28, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "user_9b05b40f77d548e48c111fcf2f51fb21@example.com", "resource": "note", "resource_id": 12, "status": "ok", "details": {"title": "n1"}}
+{"event": "note.update", "actor": "user_9b05b40f77d548e48c111fcf2f51fb21@example.com", "resource": "note", "resource_id": 12, "status": "ok", "details": {"title": "n1-updated"}}
+{"event": "todo.create", "actor": "user_9b05b40f77d548e48c111fcf2f51fb21@example.com", "resource": "todo", "resource_id": 9, "status": "ok", "details": {"title": "todo1", "is_done": false}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.user_status", "actor": "admin@example.com", "resource": "user", "resource_id": 29, "status": "ok", "details": {"is_active": false}}
+{"event": "auth.login", "actor": "disable_6dff473e9dac4be2abf30cc170476c36@example.com", "resource": "user", "resource_id": null, "status": "failed", "details": {}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.users.list", "actor": "admin@example.com", "resource": "user", "resource_id": null, "status": "ok", "details": {"count": 29, "status_filter": null}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 1}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.users.list", "actor": "admin@example.com", "resource": "user", "resource_id": null, "status": "ok", "details": {"count": 29, "status_filter": null}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 1}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.users.list", "actor": "admin@example.com", "resource": "user", "resource_id": null, "status": "ok", "details": {"count": 29, "status_filter": null}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 1}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.users.list", "actor": "admin@example.com", "resource": "user", "resource_id": null, "status": "ok", "details": {"count": 29, "status_filter": null}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 1}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": null, "status": "failed", "details": {}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.users.list", "actor": "admin@example.com", "resource": "user", "resource_id": null, "status": "ok", "details": {"count": 29, "status_filter": null}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 2}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "batch1_5c1b23648f5a44ce86f312d3366cb362@example.com", "resource": "user", "resource_id": 30, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch1_5c1b23648f5a44ce86f312d3366cb362@example.com", "resource": "password_entry", "resource_id": 17, "status": "ok", "details": {"row_number": 1, "status": "created"}}
+{"event": "password.batch_import.row", "actor": "batch1_5c1b23648f5a44ce86f312d3366cb362@example.com", "resource": "password_entry", "resource_id": 17, "status": "ok", "details": {"row_number": 2, "status": "updated"}}
+{"event": "admin.config.update", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"key": "hotfix_a6aabf72bf3844609ec24b4f2a3a3a58"}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 3}}
+{"event": "auth.register", "actor": "batch2_04688555a6f04f299027fb91f80f9a9e@example.com", "resource": "user", "resource_id": 31, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch2_04688555a6f04f299027fb91f80f9a9e@example.com", "resource": "password_entry", "resource_id": 18, "status": "ok", "details": {"row_number": 2, "status": "created"}}
+{"event": "auth.register", "actor": "pw_c33c18a4db544b06b32abd90868ac6c0@example.com", "resource": "user", "resource_id": 32, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "pw_c33c18a4db544b06b32abd90868ac6c0@example.com", "resource": "password_entry", "resource_id": 19, "status": "ok", "details": {"title": "GitHub"}}
+{"event": "password.create", "actor": "pw_c33c18a4db544b06b32abd90868ac6c0@example.com", "resource": "password_entry", "resource_id": 20, "status": "ok", "details": {"title": "Gmail"}}
+{"event": "password.batch_delete", "actor": "pw_c33c18a4db544b06b32abd90868ac6c0@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [19], "missing_ids": [999999]}}
+{"event": "auth.register", "actor": "note_c4b86fbe8e9f4cf482ad887c2bd5f05e@example.com", "resource": "user", "resource_id": 33, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "batch3_e9bec8060861468eab13328e18d6ba20@example.com", "resource": "user", "resource_id": 34, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch3_e9bec8060861468eab13328e18d6ba20@example.com", "resource": "password_entry", "resource_id": 21, "status": "ok", "details": {"row_number": 2, "status": "created"}}
+{"event": "note.create", "actor": "note_c4b86fbe8e9f4cf482ad887c2bd5f05e@example.com", "resource": "note", "resource_id": 13, "status": "ok", "details": {"title": "Work Plan"}}
+{"event": "note.create", "actor": "note_c4b86fbe8e9f4cf482ad887c2bd5f05e@example.com", "resource": "note", "resource_id": 14, "status": "ok", "details": {"title": "Diary"}}
+{"event": "note.batch_delete", "actor": "note_c4b86fbe8e9f4cf482ad887c2bd5f05e@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [13], "missing_ids": []}}
+{"event": "auth.register", "actor": "secretless_e5b07915ee8b44d5b8c55e5a95ecb384@example.com", "resource": "user", "resource_id": 35, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "secretless_e5b07915ee8b44d5b8c55e5a95ecb384@example.com", "resource": "password_entry", "resource_id": 22, "status": "ok", "details": {"title": "t"}}
+{"event": "auth.register", "actor": "todo_132c783966324c34ad500a1aa5f3d2d8@example.com", "resource": "user", "resource_id": 36, "status": "ok", "details": {}}
+{"event": "todo.create", "actor": "todo_132c783966324c34ad500a1aa5f3d2d8@example.com", "resource": "todo", "resource_id": 10, "status": "ok", "details": {"title": "Write report", "is_done": false}}
+{"event": "todo.create", "actor": "todo_132c783966324c34ad500a1aa5f3d2d8@example.com", "resource": "todo", "resource_id": 11, "status": "ok", "details": {"title": "Ship build", "is_done": true}}
+{"event": "todo.toggle", "actor": "todo_132c783966324c34ad500a1aa5f3d2d8@example.com", "resource": "todo", "resource_id": 10, "status": "ok", "details": {"is_done": true}}
+{"event": "todo.batch_delete", "actor": "todo_132c783966324c34ad500a1aa5f3d2d8@example.com", "resource": "todo", "resource_id": null, "status": "ok", "details": {"deleted_ids": [10, 11], "missing_ids": []}}
+{"event": "auth.password_reset.confirm", "actor": "reset-target_fd6cffa85134456d8538e495f9355e2d@example.com", "resource": "reset_token", "resource_id": 2, "status": "ok", "details": {}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.user_status", "actor": "admin@example.com", "resource": "user", "resource_id": 38, "status": "ok", "details": {"is_active": false}}
+{"event": "auth.login", "actor": "disable_3de581e4ba8b48b39104aef1b79b3cdc@example.com", "resource": "user", "resource_id": null, "status": "failed", "details": {}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": null, "status": "failed", "details": {}}
+{"event": "auth.register", "actor": "sync_c8737d93b47d4b89b0249cdc4a1e5f87@example.com", "resource": "user", "resource_id": 39, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "sync_c8737d93b47d4b89b0249cdc4a1e5f87@example.com", "resource": "password_entry", "resource_id": 23, "status": "ok", "details": {"title": "Secret Item"}}
+{"event": "auth.register", "actor": "pw_303eda5fba634597ad5c34b3ed0092fe@example.com", "resource": "user", "resource_id": 40, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "pw_303eda5fba634597ad5c34b3ed0092fe@example.com", "resource": "password_entry", "resource_id": 24, "status": "ok", "details": {"title": "GitHub"}}
+{"event": "password.create", "actor": "pw_303eda5fba634597ad5c34b3ed0092fe@example.com", "resource": "password_entry", "resource_id": 25, "status": "ok", "details": {"title": "Gmail"}}
+{"event": "password.batch_delete", "actor": "pw_303eda5fba634597ad5c34b3ed0092fe@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [24], "missing_ids": [999999]}}
+{"event": "auth.register", "actor": "note_f26f7a5bf8494304945735bd5c9e7a4d@example.com", "resource": "user", "resource_id": 41, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "note_f26f7a5bf8494304945735bd5c9e7a4d@example.com", "resource": "note", "resource_id": 15, "status": "ok", "details": {"title": "Work Plan"}}
+{"event": "note.create", "actor": "note_f26f7a5bf8494304945735bd5c9e7a4d@example.com", "resource": "note", "resource_id": 16, "status": "ok", "details": {"title": "Diary"}}
+{"event": "note.batch_delete", "actor": "note_f26f7a5bf8494304945735bd5c9e7a4d@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [15], "missing_ids": []}}
+{"event": "auth.register", "actor": "route_0df2b58c8af74a85b773fd5ab1f4f440@example.com", "resource": "user", "resource_id": 42, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "route_0df2b58c8af74a85b773fd5ab1f4f440@example.com", "resource": "password_entry", "resource_id": 26, "status": "ok", "details": {"title": "Route Check"}}
+{"event": "note.create", "actor": "route_0df2b58c8af74a85b773fd5ab1f4f440@example.com", "resource": "note", "resource_id": 17, "status": "ok", "details": {"title": "Route Note"}}
+{"event": "password.batch_delete", "actor": "route_0df2b58c8af74a85b773fd5ab1f4f440@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [26], "missing_ids": []}}
+{"event": "note.batch_delete", "actor": "route_0df2b58c8af74a85b773fd5ab1f4f440@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [17], "missing_ids": []}}
+{"event": "auth.register", "actor": "todo_31e913b0d3b541fdbd8430ef935d8d86@example.com", "resource": "user", "resource_id": 43, "status": "ok", "details": {}}
+{"event": "todo.create", "actor": "todo_31e913b0d3b541fdbd8430ef935d8d86@example.com", "resource": "todo", "resource_id": 12, "status": "ok", "details": {"title": "Write report", "is_done": false}}
+{"event": "todo.create", "actor": "todo_31e913b0d3b541fdbd8430ef935d8d86@example.com", "resource": "todo", "resource_id": 13, "status": "ok", "details": {"title": "Ship build", "is_done": true}}
+{"event": "todo.toggle", "actor": "todo_31e913b0d3b541fdbd8430ef935d8d86@example.com", "resource": "todo", "resource_id": 12, "status": "ok", "details": {"is_done": true}}
+{"event": "todo.batch_delete", "actor": "todo_31e913b0d3b541fdbd8430ef935d8d86@example.com", "resource": "todo", "resource_id": null, "status": "ok", "details": {"deleted_ids": [12, 13], "missing_ids": []}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": null, "status": "failed", "details": {}}
+{"event": "auth.register", "actor": "sync_2b0a389bb89a4cd3ade2510e16028211@example.com", "resource": "user", "resource_id": 45, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "sync_2b0a389bb89a4cd3ade2510e16028211@example.com", "resource": "password_entry", "resource_id": 27, "status": "ok", "details": {"title": "Secret Item"}}
+{"event": "auth.register", "actor": "route_25d200bd0b224004b77a770a7deab040@example.com", "resource": "user", "resource_id": 46, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "route_25d200bd0b224004b77a770a7deab040@example.com", "resource": "password_entry", "resource_id": 28, "status": "ok", "details": {"title": "Route Check"}}
+{"event": "note.create", "actor": "route_25d200bd0b224004b77a770a7deab040@example.com", "resource": "note", "resource_id": 18, "status": "ok", "details": {"title": "Route Note"}}
+{"event": "password.batch_delete", "actor": "route_25d200bd0b224004b77a770a7deab040@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [28], "missing_ids": []}}
+{"event": "note.batch_delete", "actor": "route_25d200bd0b224004b77a770a7deab040@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [18], "missing_ids": []}}
+{"event": "auth.register", "actor": "user_0f8ce322c44e406c977d25cae029f297@example.com", "resource": "user", "resource_id": 47, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "user_0f8ce322c44e406c977d25cae029f297@example.com", "resource": "note", "resource_id": 19, "status": "ok", "details": {"title": "n1"}}
+{"event": "note.update", "actor": "user_0f8ce322c44e406c977d25cae029f297@example.com", "resource": "note", "resource_id": 19, "status": "ok", "details": {"title": "n1-updated"}}
+{"event": "todo.create", "actor": "user_0f8ce322c44e406c977d25cae029f297@example.com", "resource": "todo", "resource_id": 14, "status": "ok", "details": {"title": "todo1", "is_done": false}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.users.list", "actor": "admin@example.com", "resource": "user", "resource_id": null, "status": "ok", "details": {"count": 47, "status_filter": null}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.users.list", "actor": "admin@example.com", "resource": "user", "resource_id": null, "status": "ok", "details": {"count": 47, "status_filter": null}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 3}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 3}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.config.update", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"key": "hotfix_3b7ce4030a8840a69d00099a34529a14"}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 4}}
+{"event": "auth.register", "actor": "batch1_df429b59c4d24ee78129d9bd8948a6f3@example.com", "resource": "user", "resource_id": 48, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch1_df429b59c4d24ee78129d9bd8948a6f3@example.com", "resource": "password_entry", "resource_id": 29, "status": "ok", "details": {"row_number": 1, "status": "created"}}
+{"event": "password.batch_import.row", "actor": "batch1_df429b59c4d24ee78129d9bd8948a6f3@example.com", "resource": "password_entry", "resource_id": 29, "status": "ok", "details": {"row_number": 2, "status": "updated"}}
+{"event": "auth.register", "actor": "batch2_713214828e4447a19122c30a62173c9e@example.com", "resource": "user", "resource_id": 50, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch2_713214828e4447a19122c30a62173c9e@example.com", "resource": "password_entry", "resource_id": 30, "status": "ok", "details": {"row_number": 2, "status": "created"}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.user_status", "actor": "admin@example.com", "resource": "user", "resource_id": 49, "status": "ok", "details": {"is_active": false}}
+{"event": "auth.login", "actor": "disable_f75006fd961341ec81270151b25d2567@example.com", "resource": "user", "resource_id": null, "status": "failed", "details": {}}
+{"event": "auth.register", "actor": "batch3_c1bf7d2453b94f3f98c24f7fb2269f34@example.com", "resource": "user", "resource_id": 51, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch3_c1bf7d2453b94f3f98c24f7fb2269f34@example.com", "resource": "password_entry", "resource_id": 31, "status": "ok", "details": {"row_number": 2, "status": "created"}}
+{"event": "auth.register", "actor": "route_337101ec9fb24e779c1aca2bbff17907@example.com", "resource": "user", "resource_id": 52, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "route_337101ec9fb24e779c1aca2bbff17907@example.com", "resource": "password_entry", "resource_id": 32, "status": "ok", "details": {"title": "Route Check"}}
+{"event": "note.create", "actor": "route_337101ec9fb24e779c1aca2bbff17907@example.com", "resource": "note", "resource_id": 20, "status": "ok", "details": {"title": "Route Note"}}
+{"event": "password.batch_delete", "actor": "route_337101ec9fb24e779c1aca2bbff17907@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [32], "missing_ids": []}}
+{"event": "note.batch_delete", "actor": "route_337101ec9fb24e779c1aca2bbff17907@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [20], "missing_ids": []}}
+{"event": "auth.register", "actor": "secretless_e86d82b983c64e77b4a0e19cf98cb99e@example.com", "resource": "user", "resource_id": 53, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "secretless_e86d82b983c64e77b4a0e19cf98cb99e@example.com", "resource": "password_entry", "resource_id": 33, "status": "ok", "details": {"title": "t"}}
+{"event": "auth.password_reset.confirm", "actor": "reset-target_bb6f7bd9e4fa48a69f8ee1f313de73f9@example.com", "resource": "reset_token", "resource_id": 3, "status": "ok", "details": {}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.config.update", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"key": "hotfix_af83760fbbaa4fabba9cad78453e0dab"}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 5}}
+{"event": "auth.register", "actor": "pw_5247aa11e4664e299e11a61e03048ef1@example.com", "resource": "user", "resource_id": 55, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "pw_5247aa11e4664e299e11a61e03048ef1@example.com", "resource": "password_entry", "resource_id": 34, "status": "ok", "details": {"title": "GitHub"}}
+{"event": "password.create", "actor": "pw_5247aa11e4664e299e11a61e03048ef1@example.com", "resource": "password_entry", "resource_id": 35, "status": "ok", "details": {"title": "Gmail"}}
+{"event": "password.batch_delete", "actor": "pw_5247aa11e4664e299e11a61e03048ef1@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [34], "missing_ids": [999999]}}
+{"event": "auth.register", "actor": "note_bb09c7fedc474d06acf9c5aa32e91a92@example.com", "resource": "user", "resource_id": 56, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "note_bb09c7fedc474d06acf9c5aa32e91a92@example.com", "resource": "note", "resource_id": 21, "status": "ok", "details": {"title": "Work Plan"}}
+{"event": "note.create", "actor": "note_bb09c7fedc474d06acf9c5aa32e91a92@example.com", "resource": "note", "resource_id": 22, "status": "ok", "details": {"title": "Diary"}}
+{"event": "note.batch_delete", "actor": "note_bb09c7fedc474d06acf9c5aa32e91a92@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [21], "missing_ids": []}}
+{"event": "auth.register", "actor": "todo_498a0b26a2304f7989ae07e11feefb51@example.com", "resource": "user", "resource_id": 57, "status": "ok", "details": {}}
+{"event": "todo.create", "actor": "todo_498a0b26a2304f7989ae07e11feefb51@example.com", "resource": "todo", "resource_id": 15, "status": "ok", "details": {"title": "Write report", "is_done": false}}
+{"event": "todo.create", "actor": "todo_498a0b26a2304f7989ae07e11feefb51@example.com", "resource": "todo", "resource_id": 16, "status": "ok", "details": {"title": "Ship build", "is_done": true}}
+{"event": "todo.toggle", "actor": "todo_498a0b26a2304f7989ae07e11feefb51@example.com", "resource": "todo", "resource_id": 15, "status": "ok", "details": {"is_done": true}}
+{"event": "todo.batch_delete", "actor": "todo_498a0b26a2304f7989ae07e11feefb51@example.com", "resource": "todo", "resource_id": null, "status": "ok", "details": {"deleted_ids": [15, 16], "missing_ids": []}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.user_status", "actor": "admin@example.com", "resource": "user", "resource_id": 58, "status": "ok", "details": {"is_active": false}}
+{"event": "auth.login", "actor": "disable_18e5a410cd314c69a862bbf2a3080735@example.com", "resource": "user", "resource_id": null, "status": "failed", "details": {}}
+{"event": "auth.register", "actor": "sync_331f4caf48fe480f9fbcf8aab7c3b114@example.com", "resource": "user", "resource_id": 59, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "sync_331f4caf48fe480f9fbcf8aab7c3b114@example.com", "resource": "password_entry", "resource_id": 36, "status": "ok", "details": {"title": "Secret Item"}}
+{"event": "auth.register", "actor": "route_21627280e44d40fb9948d9c6c0c92b1c@example.com", "resource": "user", "resource_id": 60, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "route_21627280e44d40fb9948d9c6c0c92b1c@example.com", "resource": "password_entry", "resource_id": 37, "status": "ok", "details": {"title": "Route Check"}}
+{"event": "note.create", "actor": "route_21627280e44d40fb9948d9c6c0c92b1c@example.com", "resource": "note", "resource_id": 23, "status": "ok", "details": {"title": "Route Note"}}
+{"event": "password.batch_delete", "actor": "route_21627280e44d40fb9948d9c6c0c92b1c@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [37], "missing_ids": []}}
+{"event": "note.batch_delete", "actor": "route_21627280e44d40fb9948d9c6c0c92b1c@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [23], "missing_ids": []}}
+{"event": "auth.register", "actor": "user_ffa7b57936ef417da74185c8b31d79d5@example.com", "resource": "user", "resource_id": 61, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "user_ffa7b57936ef417da74185c8b31d79d5@example.com", "resource": "note", "resource_id": 24, "status": "ok", "details": {"title": "n1"}}
+{"event": "note.update", "actor": "user_ffa7b57936ef417da74185c8b31d79d5@example.com", "resource": "note", "resource_id": 24, "status": "ok", "details": {"title": "n1-updated"}}
+{"event": "todo.create", "actor": "user_ffa7b57936ef417da74185c8b31d79d5@example.com", "resource": "todo", "resource_id": 17, "status": "ok", "details": {"title": "todo1", "is_done": false}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.users.list", "actor": "admin@example.com", "resource": "user", "resource_id": null, "status": "ok", "details": {"count": 61, "status_filter": null}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 5}}
+{"event": "auth.register", "actor": "batch1_d24b112cefd842419509c75df9694015@example.com", "resource": "user", "resource_id": 62, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch1_d24b112cefd842419509c75df9694015@example.com", "resource": "password_entry", "resource_id": 38, "status": "ok", "details": {"row_number": 1, "status": "created"}}
+{"event": "password.batch_import.row", "actor": "batch1_d24b112cefd842419509c75df9694015@example.com", "resource": "password_entry", "resource_id": 38, "status": "ok", "details": {"row_number": 2, "status": "updated"}}
+{"event": "auth.register", "actor": "batch2_55107c8fb5bb42e898a3c4f67fd265df@example.com", "resource": "user", "resource_id": 63, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch2_55107c8fb5bb42e898a3c4f67fd265df@example.com", "resource": "password_entry", "resource_id": 39, "status": "ok", "details": {"row_number": 2, "status": "created"}}
+{"event": "auth.register", "actor": "batch3_b9cda0d01ffd46c180fb45574c9cd537@example.com", "resource": "user", "resource_id": 64, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch3_b9cda0d01ffd46c180fb45574c9cd537@example.com", "resource": "password_entry", "resource_id": 40, "status": "ok", "details": {"row_number": 2, "status": "created"}}
+{"event": "auth.register", "actor": "secretless_dc5a2e360d3f44c88444e718ed32f4a2@example.com", "resource": "user", "resource_id": 65, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "secretless_dc5a2e360d3f44c88444e718ed32f4a2@example.com", "resource": "password_entry", "resource_id": 41, "status": "ok", "details": {"title": "t"}}
+{"event": "auth.password_reset.confirm", "actor": "reset-target_6be1add89c0844c0b20d253a7ae957ec@example.com", "resource": "reset_token", "resource_id": 4, "status": "ok", "details": {}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.config.update", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"key": "hotfix_33134092c412470e8f01a31994a4f740"}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 6}}
+{"event": "auth.register", "actor": "notesp0_947d328f035f4679b04b1859d479ea6b@example.com", "resource": "user", "resource_id": 67, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "notesp0_947d328f035f4679b04b1859d479ea6b@example.com", "resource": "notebook", "resource_id": 1, "status": "ok", "details": {"title": "Work"}}
+{"event": "folder.create", "actor": "notesp0_947d328f035f4679b04b1859d479ea6b@example.com", "resource": "folder", "resource_id": 1, "status": "ok", "details": {"title": "Project A", "notebook_id": 1}}
+{"event": "auth.register", "actor": "scope_9029475170fd4881a2beef3803ff6bec@example.com", "resource": "user", "resource_id": 68, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "scope_9029475170fd4881a2beef3803ff6bec@example.com", "resource": "notebook", "resource_id": 2, "status": "ok", "details": {"title": "Personal"}}
+{"event": "folder.create", "actor": "scope_9029475170fd4881a2beef3803ff6bec@example.com", "resource": "folder", "resource_id": 2, "status": "ok", "details": {"title": "Ideas", "notebook_id": 2}}
+{"event": "auth.register", "actor": "syncp0_e678a80529c646118d4ba271c3684f60@example.com", "resource": "user", "resource_id": 69, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "syncp0_e678a80529c646118d4ba271c3684f60@example.com", "resource": "notebook", "resource_id": 3, "status": "ok", "details": {"title": "Sync Work"}}
+{"event": "folder.create", "actor": "syncp0_e678a80529c646118d4ba271c3684f60@example.com", "resource": "folder", "resource_id": 3, "status": "ok", "details": {"title": "Sync Folder", "notebook_id": 3}}
+{"event": "auth.register", "actor": "pw_f21e1ba692ad4b37b08119ace6da3910@example.com", "resource": "user", "resource_id": 70, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "pw_f21e1ba692ad4b37b08119ace6da3910@example.com", "resource": "password_entry", "resource_id": 42, "status": "ok", "details": {"title": "GitHub"}}
+{"event": "password.create", "actor": "pw_f21e1ba692ad4b37b08119ace6da3910@example.com", "resource": "password_entry", "resource_id": 43, "status": "ok", "details": {"title": "Gmail"}}
+{"event": "password.batch_delete", "actor": "pw_f21e1ba692ad4b37b08119ace6da3910@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [42], "missing_ids": [999999]}}
+{"event": "auth.register", "actor": "note_774458fc86084916b346725e3d76492c@example.com", "resource": "user", "resource_id": 71, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "todo_315185540b654adb8536985d3f7bcef4@example.com", "resource": "user", "resource_id": 72, "status": "ok", "details": {}}
+{"event": "todo.create", "actor": "todo_315185540b654adb8536985d3f7bcef4@example.com", "resource": "todo", "resource_id": 18, "status": "ok", "details": {"title": "Write report", "is_done": false}}
+{"event": "todo.create", "actor": "todo_315185540b654adb8536985d3f7bcef4@example.com", "resource": "todo", "resource_id": 19, "status": "ok", "details": {"title": "Ship build", "is_done": true}}
+{"event": "todo.toggle", "actor": "todo_315185540b654adb8536985d3f7bcef4@example.com", "resource": "todo", "resource_id": 18, "status": "ok", "details": {"is_done": true}}
+{"event": "todo.batch_delete", "actor": "todo_315185540b654adb8536985d3f7bcef4@example.com", "resource": "todo", "resource_id": null, "status": "ok", "details": {"deleted_ids": [18, 19], "missing_ids": []}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.user_status", "actor": "admin@example.com", "resource": "user", "resource_id": 73, "status": "ok", "details": {"is_active": false}}
+{"event": "auth.login", "actor": "disable_4cc653c0135446ad9bacc1bb99d88449@example.com", "resource": "user", "resource_id": null, "status": "failed", "details": {}}
+{"event": "auth.register", "actor": "sync_60d0db0095404fe1b2d2574247f13f99@example.com", "resource": "user", "resource_id": 74, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "sync_60d0db0095404fe1b2d2574247f13f99@example.com", "resource": "password_entry", "resource_id": 44, "status": "ok", "details": {"title": "Secret Item"}}
+{"event": "auth.register", "actor": "route_a4ba8c6fd2214a01b538af08ee99f743@example.com", "resource": "user", "resource_id": 75, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "route_a4ba8c6fd2214a01b538af08ee99f743@example.com", "resource": "password_entry", "resource_id": 45, "status": "ok", "details": {"title": "Route Check"}}
+{"event": "auth.register", "actor": "user_a323f7fffa3040cab0b4c6e8e1f5b1f7@example.com", "resource": "user", "resource_id": 76, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "user_11ec909d65974c0d9fd3009e6bae7362@example.com", "resource": "user", "resource_id": 77, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "pw_b4389135262c42abb51372edfcc4cd8b@example.com", "resource": "user", "resource_id": 78, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "pw_b4389135262c42abb51372edfcc4cd8b@example.com", "resource": "password_entry", "resource_id": 46, "status": "ok", "details": {"title": "GitHub"}}
+{"event": "password.create", "actor": "pw_b4389135262c42abb51372edfcc4cd8b@example.com", "resource": "password_entry", "resource_id": 47, "status": "ok", "details": {"title": "Gmail"}}
+{"event": "password.batch_delete", "actor": "pw_b4389135262c42abb51372edfcc4cd8b@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [46], "missing_ids": [999999]}}
+{"event": "auth.register", "actor": "note_dbbb6ec4499f4f8ba0d96d28cbfd4b03@example.com", "resource": "user", "resource_id": 79, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "todo_93fb25a6fbae4dd48ce6e3f2fc23c973@example.com", "resource": "user", "resource_id": 80, "status": "ok", "details": {}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.user_status", "actor": "admin@example.com", "resource": "user", "resource_id": 81, "status": "ok", "details": {"is_active": false}}
+{"event": "auth.login", "actor": "disable_040da9e33fb34bf39bb08f64612ce0e7@example.com", "resource": "user", "resource_id": null, "status": "failed", "details": {}}
+{"event": "auth.register", "actor": "sync_cd7516bd056e4368aaf41a43979606e4@example.com", "resource": "user", "resource_id": 82, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "sync_cd7516bd056e4368aaf41a43979606e4@example.com", "resource": "password_entry", "resource_id": 48, "status": "ok", "details": {"title": "Secret Item"}}
+{"event": "auth.register", "actor": "route_751532115d634603bf55b6ea37393f6f@example.com", "resource": "user", "resource_id": 83, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "route_751532115d634603bf55b6ea37393f6f@example.com", "resource": "password_entry", "resource_id": 49, "status": "ok", "details": {"title": "Route Check"}}
+{"event": "auth.register", "actor": "notesp0_db56904c4115455a8f45733e9ed99ad2@example.com", "resource": "user", "resource_id": 84, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "scope_8c43b098e59b4e09ac8585930c731cdf@example.com", "resource": "user", "resource_id": 85, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "syncp0_f304d7fedd7445cda7a96311132588e6@example.com", "resource": "user", "resource_id": 86, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "user_00ffe5155d484c939ca2fac5d580f30e@example.com", "resource": "user", "resource_id": 87, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "user_00ffe5155d484c939ca2fac5d580f30e@example.com", "resource": "note", "resource_id": 25, "status": "ok", "details": {"title": "n1"}}
+{"event": "auth.register", "actor": "pw_d96a1133195f4a35890c1ae299291230@example.com", "resource": "user", "resource_id": 88, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "pw_d96a1133195f4a35890c1ae299291230@example.com", "resource": "password_entry", "resource_id": 50, "status": "ok", "details": {"title": "GitHub"}}
+{"event": "password.create", "actor": "pw_d96a1133195f4a35890c1ae299291230@example.com", "resource": "password_entry", "resource_id": 51, "status": "ok", "details": {"title": "Gmail"}}
+{"event": "password.batch_delete", "actor": "pw_d96a1133195f4a35890c1ae299291230@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [50], "missing_ids": [999999]}}
+{"event": "auth.register", "actor": "note_77b1e2604b2147809728e75b5e006e5c@example.com", "resource": "user", "resource_id": 89, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "note_77b1e2604b2147809728e75b5e006e5c@example.com", "resource": "note", "resource_id": 26, "status": "ok", "details": {"title": "Work Plan"}}
+{"event": "auth.register", "actor": "todo_d0f5021b56384c1ebfcd91e308b22ff3@example.com", "resource": "user", "resource_id": 90, "status": "ok", "details": {}}
+{"event": "todo.create", "actor": "todo_d0f5021b56384c1ebfcd91e308b22ff3@example.com", "resource": "todo", "resource_id": 20, "status": "ok", "details": {"title": "Write report", "is_done": false}}
+{"event": "todo.create", "actor": "todo_d0f5021b56384c1ebfcd91e308b22ff3@example.com", "resource": "todo", "resource_id": 21, "status": "ok", "details": {"title": "Ship build", "is_done": true}}
+{"event": "todo.toggle", "actor": "todo_d0f5021b56384c1ebfcd91e308b22ff3@example.com", "resource": "todo", "resource_id": 20, "status": "ok", "details": {"is_done": true}}
+{"event": "todo.batch_delete", "actor": "todo_d0f5021b56384c1ebfcd91e308b22ff3@example.com", "resource": "todo", "resource_id": null, "status": "ok", "details": {"deleted_ids": [20, 21], "missing_ids": []}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.user_status", "actor": "admin@example.com", "resource": "user", "resource_id": 91, "status": "ok", "details": {"is_active": false}}
+{"event": "auth.login", "actor": "disable_ccc5e3f8f869457489c795f7857b157f@example.com", "resource": "user", "resource_id": null, "status": "failed", "details": {}}
+{"event": "auth.register", "actor": "sync_b6f8377223014a3286e343d666d0aceb@example.com", "resource": "user", "resource_id": 92, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "sync_b6f8377223014a3286e343d666d0aceb@example.com", "resource": "password_entry", "resource_id": 52, "status": "ok", "details": {"title": "Secret Item"}}
+{"event": "auth.register", "actor": "route_12c14b51625b4772ba7112dd07de7684@example.com", "resource": "user", "resource_id": 93, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "route_12c14b51625b4772ba7112dd07de7684@example.com", "resource": "password_entry", "resource_id": 53, "status": "ok", "details": {"title": "Route Check"}}
+{"event": "note.create", "actor": "route_12c14b51625b4772ba7112dd07de7684@example.com", "resource": "note", "resource_id": 27, "status": "ok", "details": {"title": "Route Note"}}
+{"event": "auth.register", "actor": "notesp0_56c84c641a8049f58d9ec6c99ed7e935@example.com", "resource": "user", "resource_id": 94, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "notesp0_56c84c641a8049f58d9ec6c99ed7e935@example.com", "resource": "notebook", "resource_id": 4, "status": "ok", "details": {"title": "Work"}}
+{"event": "folder.create", "actor": "notesp0_56c84c641a8049f58d9ec6c99ed7e935@example.com", "resource": "folder", "resource_id": 4, "status": "ok", "details": {"title": "Project A", "notebook_id": 4}}
+{"event": "note.create", "actor": "notesp0_56c84c641a8049f58d9ec6c99ed7e935@example.com", "resource": "note", "resource_id": 28, "status": "ok", "details": {"title": "Plan"}}
+{"event": "auth.register", "actor": "scope_b352785b87d8489e966ab82e7d8a4c87@example.com", "resource": "user", "resource_id": 95, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "scope_b352785b87d8489e966ab82e7d8a4c87@example.com", "resource": "notebook", "resource_id": 5, "status": "ok", "details": {"title": "Personal"}}
+{"event": "folder.create", "actor": "scope_b352785b87d8489e966ab82e7d8a4c87@example.com", "resource": "folder", "resource_id": 5, "status": "ok", "details": {"title": "Ideas", "notebook_id": 5}}
+{"event": "note.create", "actor": "scope_b352785b87d8489e966ab82e7d8a4c87@example.com", "resource": "note", "resource_id": 29, "status": "ok", "details": {"title": "Global note"}}
+{"event": "auth.register", "actor": "syncp0_4a1dedc8311c4dafa33d0c66f640f58a@example.com", "resource": "user", "resource_id": 96, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "syncp0_4a1dedc8311c4dafa33d0c66f640f58a@example.com", "resource": "notebook", "resource_id": 6, "status": "ok", "details": {"title": "Sync Work"}}
+{"event": "folder.create", "actor": "syncp0_4a1dedc8311c4dafa33d0c66f640f58a@example.com", "resource": "folder", "resource_id": 6, "status": "ok", "details": {"title": "Sync Folder", "notebook_id": 6}}
+{"event": "note.create", "actor": "syncp0_4a1dedc8311c4dafa33d0c66f640f58a@example.com", "resource": "note", "resource_id": 30, "status": "ok", "details": {"title": "Sync Note"}}
+{"event": "auth.register", "actor": "user_11d09a26050b4166b85282fc77be26cb@example.com", "resource": "user", "resource_id": 97, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "user_11d09a26050b4166b85282fc77be26cb@example.com", "resource": "note", "resource_id": 31, "status": "ok", "details": {"title": "n1"}}
+{"event": "note.update", "actor": "user_11d09a26050b4166b85282fc77be26cb@example.com", "resource": "note", "resource_id": 31, "status": "ok", "details": {"title": "n1-updated"}}
+{"event": "todo.create", "actor": "user_11d09a26050b4166b85282fc77be26cb@example.com", "resource": "todo", "resource_id": 22, "status": "ok", "details": {"title": "todo1", "is_done": false}}
+{"event": "auth.register", "actor": "pw_43fb58e2f776417785c5d82cc68d4d5d@example.com", "resource": "user", "resource_id": 98, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "pw_43fb58e2f776417785c5d82cc68d4d5d@example.com", "resource": "password_entry", "resource_id": 54, "status": "ok", "details": {"title": "GitHub"}}
+{"event": "password.create", "actor": "pw_43fb58e2f776417785c5d82cc68d4d5d@example.com", "resource": "password_entry", "resource_id": 55, "status": "ok", "details": {"title": "Gmail"}}
+{"event": "password.batch_delete", "actor": "pw_43fb58e2f776417785c5d82cc68d4d5d@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [54], "missing_ids": [999999]}}
+{"event": "auth.register", "actor": "note_611341a7562140979f10425b4060691a@example.com", "resource": "user", "resource_id": 99, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "note_611341a7562140979f10425b4060691a@example.com", "resource": "note", "resource_id": 32, "status": "ok", "details": {"title": "Work Plan"}}
+{"event": "note.create", "actor": "note_611341a7562140979f10425b4060691a@example.com", "resource": "note", "resource_id": 33, "status": "ok", "details": {"title": "Diary"}}
+{"event": "note.batch_delete", "actor": "note_611341a7562140979f10425b4060691a@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [32], "missing_ids": []}}
+{"event": "auth.register", "actor": "todo_40f8b057438c4c73986f05699ffb13f8@example.com", "resource": "user", "resource_id": 100, "status": "ok", "details": {}}
+{"event": "todo.create", "actor": "todo_40f8b057438c4c73986f05699ffb13f8@example.com", "resource": "todo", "resource_id": 23, "status": "ok", "details": {"title": "Write report", "is_done": false}}
+{"event": "todo.create", "actor": "todo_40f8b057438c4c73986f05699ffb13f8@example.com", "resource": "todo", "resource_id": 24, "status": "ok", "details": {"title": "Ship build", "is_done": true}}
+{"event": "todo.toggle", "actor": "todo_40f8b057438c4c73986f05699ffb13f8@example.com", "resource": "todo", "resource_id": 23, "status": "ok", "details": {"is_done": true}}
+{"event": "todo.batch_delete", "actor": "todo_40f8b057438c4c73986f05699ffb13f8@example.com", "resource": "todo", "resource_id": null, "status": "ok", "details": {"deleted_ids": [23, 24], "missing_ids": []}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.user_status", "actor": "admin@example.com", "resource": "user", "resource_id": 101, "status": "ok", "details": {"is_active": false}}
+{"event": "auth.login", "actor": "disable_ccea3f9860154b4f9b0a9bd4c5075551@example.com", "resource": "user", "resource_id": null, "status": "failed", "details": {}}
+{"event": "auth.register", "actor": "sync_f8d2f8b365d64f5b8a643c2294424f26@example.com", "resource": "user", "resource_id": 102, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "sync_f8d2f8b365d64f5b8a643c2294424f26@example.com", "resource": "password_entry", "resource_id": 56, "status": "ok", "details": {"title": "Secret Item"}}
+{"event": "auth.register", "actor": "route_33742bddcaa94447a09ae0d3487aa38b@example.com", "resource": "user", "resource_id": 103, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "route_33742bddcaa94447a09ae0d3487aa38b@example.com", "resource": "password_entry", "resource_id": 57, "status": "ok", "details": {"title": "Route Check"}}
+{"event": "note.create", "actor": "route_33742bddcaa94447a09ae0d3487aa38b@example.com", "resource": "note", "resource_id": 34, "status": "ok", "details": {"title": "Route Note"}}
+{"event": "password.batch_delete", "actor": "route_33742bddcaa94447a09ae0d3487aa38b@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [57], "missing_ids": []}}
+{"event": "note.batch_delete", "actor": "route_33742bddcaa94447a09ae0d3487aa38b@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [34], "missing_ids": []}}
+{"event": "auth.register", "actor": "notesp0_e26b0c43d0064d27b461f9139a443769@example.com", "resource": "user", "resource_id": 104, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "notesp0_e26b0c43d0064d27b461f9139a443769@example.com", "resource": "notebook", "resource_id": 7, "status": "ok", "details": {"title": "Work"}}
+{"event": "folder.create", "actor": "notesp0_e26b0c43d0064d27b461f9139a443769@example.com", "resource": "folder", "resource_id": 7, "status": "ok", "details": {"title": "Project A", "notebook_id": 7}}
+{"event": "note.create", "actor": "notesp0_e26b0c43d0064d27b461f9139a443769@example.com", "resource": "note", "resource_id": 35, "status": "ok", "details": {"title": "Plan"}}
+{"event": "auth.register", "actor": "scope_59ffb7c0dd894beab964ed39b51538ab@example.com", "resource": "user", "resource_id": 105, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "scope_59ffb7c0dd894beab964ed39b51538ab@example.com", "resource": "notebook", "resource_id": 8, "status": "ok", "details": {"title": "Personal"}}
+{"event": "folder.create", "actor": "scope_59ffb7c0dd894beab964ed39b51538ab@example.com", "resource": "folder", "resource_id": 8, "status": "ok", "details": {"title": "Ideas", "notebook_id": 8}}
+{"event": "note.create", "actor": "scope_59ffb7c0dd894beab964ed39b51538ab@example.com", "resource": "note", "resource_id": 36, "status": "ok", "details": {"title": "Global note"}}
+{"event": "note.create", "actor": "scope_59ffb7c0dd894beab964ed39b51538ab@example.com", "resource": "note", "resource_id": 37, "status": "ok", "details": {"title": "Notebook note"}}
+{"event": "auth.register", "actor": "syncp0_c4c37060854b4c88b7db6d15d4a06f0c@example.com", "resource": "user", "resource_id": 106, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "syncp0_c4c37060854b4c88b7db6d15d4a06f0c@example.com", "resource": "notebook", "resource_id": 9, "status": "ok", "details": {"title": "Sync Work"}}
+{"event": "folder.create", "actor": "syncp0_c4c37060854b4c88b7db6d15d4a06f0c@example.com", "resource": "folder", "resource_id": 9, "status": "ok", "details": {"title": "Sync Folder", "notebook_id": 9}}
+{"event": "note.create", "actor": "syncp0_c4c37060854b4c88b7db6d15d4a06f0c@example.com", "resource": "note", "resource_id": 38, "status": "ok", "details": {"title": "Sync Note"}}
+{"event": "sync.push", "actor": "syncp0_c4c37060854b4c88b7db6d15d4a06f0c@example.com", "resource": "sync", "resource_id": null, "status": "ok", "details": {"password_entries": "<redacted>", "notebooks": 1, "folders": 1, "notes": 1, "todos": 0}}
+{"event": "auth.register", "actor": "user_17bde51cf12f4db7bdcfd8a68b9fdce0@example.com", "resource": "user", "resource_id": 107, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "user_17bde51cf12f4db7bdcfd8a68b9fdce0@example.com", "resource": "note", "resource_id": 39, "status": "ok", "details": {"title": "n1", "notebook_id": null, "folder_id": null}}
+{"event": "note.update", "actor": "user_17bde51cf12f4db7bdcfd8a68b9fdce0@example.com", "resource": "note", "resource_id": 39, "status": "ok", "details": {"title": "n1-updated", "notebook_id": null, "folder_id": null}}
+{"event": "todo.create", "actor": "user_17bde51cf12f4db7bdcfd8a68b9fdce0@example.com", "resource": "todo", "resource_id": 25, "status": "ok", "details": {"title": "todo1", "is_done": false}}
+{"event": "auth.register", "actor": "pw_c2d8d0cae6b242208e3bf04c03cebe52@example.com", "resource": "user", "resource_id": 108, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "pw_c2d8d0cae6b242208e3bf04c03cebe52@example.com", "resource": "password_entry", "resource_id": 58, "status": "ok", "details": {"title": "GitHub"}}
+{"event": "password.create", "actor": "pw_c2d8d0cae6b242208e3bf04c03cebe52@example.com", "resource": "password_entry", "resource_id": 59, "status": "ok", "details": {"title": "Gmail"}}
+{"event": "password.batch_delete", "actor": "pw_c2d8d0cae6b242208e3bf04c03cebe52@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [58], "missing_ids": [999999]}}
+{"event": "auth.register", "actor": "note_2c83b1a8d2d44e72bbc6f73f8a1cc3cc@example.com", "resource": "user", "resource_id": 109, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "note_2c83b1a8d2d44e72bbc6f73f8a1cc3cc@example.com", "resource": "note", "resource_id": 40, "status": "ok", "details": {"title": "Work Plan", "notebook_id": null, "folder_id": null}}
+{"event": "note.create", "actor": "note_2c83b1a8d2d44e72bbc6f73f8a1cc3cc@example.com", "resource": "note", "resource_id": 41, "status": "ok", "details": {"title": "Diary", "notebook_id": null, "folder_id": null}}
+{"event": "note.batch_delete", "actor": "note_2c83b1a8d2d44e72bbc6f73f8a1cc3cc@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [40], "missing_ids": []}}
+{"event": "auth.register", "actor": "todo_793ddaa218fd467eb45abf9b948eef8b@example.com", "resource": "user", "resource_id": 110, "status": "ok", "details": {}}
+{"event": "todo.create", "actor": "todo_793ddaa218fd467eb45abf9b948eef8b@example.com", "resource": "todo", "resource_id": 26, "status": "ok", "details": {"title": "Write report", "is_done": false}}
+{"event": "todo.create", "actor": "todo_793ddaa218fd467eb45abf9b948eef8b@example.com", "resource": "todo", "resource_id": 27, "status": "ok", "details": {"title": "Ship build", "is_done": true}}
+{"event": "todo.toggle", "actor": "todo_793ddaa218fd467eb45abf9b948eef8b@example.com", "resource": "todo", "resource_id": 26, "status": "ok", "details": {"is_done": true}}
+{"event": "todo.batch_delete", "actor": "todo_793ddaa218fd467eb45abf9b948eef8b@example.com", "resource": "todo", "resource_id": null, "status": "ok", "details": {"deleted_ids": [26, 27], "missing_ids": []}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.user_status", "actor": "admin@example.com", "resource": "user", "resource_id": 111, "status": "ok", "details": {"is_active": false}}
+{"event": "auth.login", "actor": "disable_16e122bbd4fb4fbc8a8e799d14f5e2bf@example.com", "resource": "user", "resource_id": null, "status": "failed", "details": {}}
+{"event": "auth.register", "actor": "sync_aac39d53678e46aa8b33aaef502bd5c1@example.com", "resource": "user", "resource_id": 112, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "sync_aac39d53678e46aa8b33aaef502bd5c1@example.com", "resource": "password_entry", "resource_id": 60, "status": "ok", "details": {"title": "Secret Item"}}
+{"event": "auth.register", "actor": "route_52764a9684394eab985683a1fc002457@example.com", "resource": "user", "resource_id": 113, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "route_52764a9684394eab985683a1fc002457@example.com", "resource": "password_entry", "resource_id": 61, "status": "ok", "details": {"title": "Route Check"}}
+{"event": "note.create", "actor": "route_52764a9684394eab985683a1fc002457@example.com", "resource": "note", "resource_id": 42, "status": "ok", "details": {"title": "Route Note", "notebook_id": null, "folder_id": null}}
+{"event": "password.batch_delete", "actor": "route_52764a9684394eab985683a1fc002457@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [61], "missing_ids": []}}
+{"event": "note.batch_delete", "actor": "route_52764a9684394eab985683a1fc002457@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [42], "missing_ids": []}}
+{"event": "auth.register", "actor": "notesp0_d48dc466386748f2989ca2b03a54da7d@example.com", "resource": "user", "resource_id": 114, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "notesp0_d48dc466386748f2989ca2b03a54da7d@example.com", "resource": "notebook", "resource_id": 10, "status": "ok", "details": {"title": "Work"}}
+{"event": "folder.create", "actor": "notesp0_d48dc466386748f2989ca2b03a54da7d@example.com", "resource": "folder", "resource_id": 10, "status": "ok", "details": {"title": "Project A", "notebook_id": 10}}
+{"event": "note.create", "actor": "notesp0_d48dc466386748f2989ca2b03a54da7d@example.com", "resource": "note", "resource_id": 43, "status": "ok", "details": {"title": "Plan", "notebook_id": 10, "folder_id": 10}}
+{"event": "note.update", "actor": "notesp0_d48dc466386748f2989ca2b03a54da7d@example.com", "resource": "note", "resource_id": 43, "status": "ok", "details": {"title": "Plan v2", "notebook_id": 10, "folder_id": 10}}
+{"event": "note.move", "actor": "notesp0_d48dc466386748f2989ca2b03a54da7d@example.com", "resource": "note", "resource_id": 43, "status": "ok", "details": {"notebook_id": 10, "folder_id": null}}
+{"event": "note.delete", "actor": "notesp0_d48dc466386748f2989ca2b03a54da7d@example.com", "resource": "note", "resource_id": 43, "status": "ok", "details": {}}
+{"event": "note.restore", "actor": "notesp0_d48dc466386748f2989ca2b03a54da7d@example.com", "resource": "note", "resource_id": 43, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "scope_3c3f3e64875a43ec8e1d0f6abe15d5d1@example.com", "resource": "user", "resource_id": 115, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "scope_3c3f3e64875a43ec8e1d0f6abe15d5d1@example.com", "resource": "notebook", "resource_id": 11, "status": "ok", "details": {"title": "Personal"}}
+{"event": "folder.create", "actor": "scope_3c3f3e64875a43ec8e1d0f6abe15d5d1@example.com", "resource": "folder", "resource_id": 11, "status": "ok", "details": {"title": "Ideas", "notebook_id": 11}}
+{"event": "note.create", "actor": "scope_3c3f3e64875a43ec8e1d0f6abe15d5d1@example.com", "resource": "note", "resource_id": 44, "status": "ok", "details": {"title": "Global note", "notebook_id": null, "folder_id": null}}
+{"event": "note.create", "actor": "scope_3c3f3e64875a43ec8e1d0f6abe15d5d1@example.com", "resource": "note", "resource_id": 45, "status": "ok", "details": {"title": "Notebook note", "notebook_id": 11, "folder_id": 11}}
+{"event": "folder.delete", "actor": "scope_3c3f3e64875a43ec8e1d0f6abe15d5d1@example.com", "resource": "folder", "resource_id": 11, "status": "ok", "details": {}}
+{"event": "folder.restore", "actor": "scope_3c3f3e64875a43ec8e1d0f6abe15d5d1@example.com", "resource": "folder", "resource_id": 11, "status": "ok", "details": {}}
+{"event": "notebook.update", "actor": "scope_3c3f3e64875a43ec8e1d0f6abe15d5d1@example.com", "resource": "notebook", "resource_id": 11, "status": "ok", "details": {"title": "Personal 2"}}
+{"event": "notebook.delete", "actor": "scope_3c3f3e64875a43ec8e1d0f6abe15d5d1@example.com", "resource": "notebook", "resource_id": 11, "status": "ok", "details": {}}
+{"event": "notebook.restore", "actor": "scope_3c3f3e64875a43ec8e1d0f6abe15d5d1@example.com", "resource": "notebook", "resource_id": 11, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "syncp0_45717e51c53b4d2d93c4717e53c1e282@example.com", "resource": "user", "resource_id": 116, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "syncp0_45717e51c53b4d2d93c4717e53c1e282@example.com", "resource": "notebook", "resource_id": 12, "status": "ok", "details": {"title": "Sync Work"}}
+{"event": "folder.create", "actor": "syncp0_45717e51c53b4d2d93c4717e53c1e282@example.com", "resource": "folder", "resource_id": 12, "status": "ok", "details": {"title": "Sync Folder", "notebook_id": 12}}
+{"event": "note.create", "actor": "syncp0_45717e51c53b4d2d93c4717e53c1e282@example.com", "resource": "note", "resource_id": 46, "status": "ok", "details": {"title": "Sync Note", "notebook_id": 12, "folder_id": 12}}
+{"event": "sync.push", "actor": "syncp0_45717e51c53b4d2d93c4717e53c1e282@example.com", "resource": "sync", "resource_id": null, "status": "ok", "details": {"password_entries": "<redacted>", "notebooks": 1, "folders": 1, "notes": 1, "todos": 0}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.users.list", "actor": "admin@example.com", "resource": "user", "resource_id": null, "status": "ok", "details": {"count": 116, "status_filter": null}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 6}}
+{"event": "auth.register", "actor": "batch1_d1d1f37e47bc457ea81ffb68d7dbf078@example.com", "resource": "user", "resource_id": 117, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch1_d1d1f37e47bc457ea81ffb68d7dbf078@example.com", "resource": "password_entry", "resource_id": 62, "status": "ok", "details": {"row_number": 1, "status": "created"}}
+{"event": "password.batch_import.row", "actor": "batch1_d1d1f37e47bc457ea81ffb68d7dbf078@example.com", "resource": "password_entry", "resource_id": 62, "status": "ok", "details": {"row_number": 2, "status": "updated"}}
+{"event": "auth.register", "actor": "batch2_d379a06dda4142aebe4566c4743acb99@example.com", "resource": "user", "resource_id": 118, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch2_d379a06dda4142aebe4566c4743acb99@example.com", "resource": "password_entry", "resource_id": 63, "status": "ok", "details": {"row_number": 2, "status": "created"}}
+{"event": "auth.register", "actor": "batch3_4e78c38f88e649daa85a1c357b9def63@example.com", "resource": "user", "resource_id": 119, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch3_4e78c38f88e649daa85a1c357b9def63@example.com", "resource": "password_entry", "resource_id": 64, "status": "ok", "details": {"row_number": 2, "status": "created"}}
+{"event": "auth.register", "actor": "secretless_d6d6baeba7b940e8b99b679e72739e3c@example.com", "resource": "user", "resource_id": 120, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "secretless_d6d6baeba7b940e8b99b679e72739e3c@example.com", "resource": "password_entry", "resource_id": 65, "status": "ok", "details": {"title": "t"}}
+{"event": "auth.password_reset.confirm", "actor": "reset-target_60d37672daa34fb6b76422209644d13b@example.com", "resource": "reset_token", "resource_id": 5, "status": "ok", "details": {}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.config.update", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"key": "hotfix_9c95f22518e94cddb12620a885ad2b64"}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 7}}
+{"event": "auth.register", "actor": "notesp0_473c2a0dfbf94c0ba89cd3eeaee3c983@example.com", "resource": "user", "resource_id": 122, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "scope_e1b6ca1789dd4da6918e936f6e7060e2@example.com", "resource": "user", "resource_id": 123, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "syncp0_365f77155acf419fa611ed7b42f01c9a@example.com", "resource": "user", "resource_id": 124, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "pw_cfb83c3ad6234d87b3999bb3ec636715@example.com", "resource": "user", "resource_id": 125, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "pw_cfb83c3ad6234d87b3999bb3ec636715@example.com", "resource": "password_entry", "resource_id": 66, "status": "ok", "details": {"title": "GitHub"}}
+{"event": "password.create", "actor": "pw_cfb83c3ad6234d87b3999bb3ec636715@example.com", "resource": "password_entry", "resource_id": 67, "status": "ok", "details": {"title": "Gmail"}}
+{"event": "password.batch_delete", "actor": "pw_cfb83c3ad6234d87b3999bb3ec636715@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [66], "missing_ids": [999999]}}
+{"event": "auth.register", "actor": "note_4906ba5394ae4caeacf9d264d81f0bc0@example.com", "resource": "user", "resource_id": 126, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "note_4906ba5394ae4caeacf9d264d81f0bc0@example.com", "resource": "note", "resource_id": 47, "status": "ok", "details": {"title": "Work Plan", "notebook_id": null, "folder_id": null}}
+{"event": "note.create", "actor": "note_4906ba5394ae4caeacf9d264d81f0bc0@example.com", "resource": "note", "resource_id": 48, "status": "ok", "details": {"title": "Diary", "notebook_id": null, "folder_id": null}}
+{"event": "note.batch_delete", "actor": "note_4906ba5394ae4caeacf9d264d81f0bc0@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [47], "missing_ids": []}}
+{"event": "auth.register", "actor": "todo_ddfc0460098b44ea9e07265f0ee5edb5@example.com", "resource": "user", "resource_id": 127, "status": "ok", "details": {}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.user_status", "actor": "admin@example.com", "resource": "user", "resource_id": 128, "status": "ok", "details": {"is_active": false}}
+{"event": "auth.login", "actor": "disable_834be44a90234642ab596319a2faddb7@example.com", "resource": "user", "resource_id": null, "status": "failed", "details": {}}
+{"event": "auth.register", "actor": "sync_ecf67b8fdb424c8a9e8f73ff5ff0a447@example.com", "resource": "user", "resource_id": 129, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "sync_ecf67b8fdb424c8a9e8f73ff5ff0a447@example.com", "resource": "password_entry", "resource_id": 68, "status": "ok", "details": {"title": "Secret Item"}}
+{"event": "auth.register", "actor": "route_fa7a0486e2d24c5d8f3472fd1b38e04f@example.com", "resource": "user", "resource_id": 130, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "route_fa7a0486e2d24c5d8f3472fd1b38e04f@example.com", "resource": "password_entry", "resource_id": 69, "status": "ok", "details": {"title": "Route Check"}}
+{"event": "note.create", "actor": "route_fa7a0486e2d24c5d8f3472fd1b38e04f@example.com", "resource": "note", "resource_id": 49, "status": "ok", "details": {"title": "Route Note", "notebook_id": null, "folder_id": null}}
+{"event": "password.batch_delete", "actor": "route_fa7a0486e2d24c5d8f3472fd1b38e04f@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [69], "missing_ids": []}}
+{"event": "note.batch_delete", "actor": "route_fa7a0486e2d24c5d8f3472fd1b38e04f@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [49], "missing_ids": []}}
+{"event": "auth.register", "actor": "user_a97745ebd49d482ca5bb9ac604de5048@example.com", "resource": "user", "resource_id": 131, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "user_a97745ebd49d482ca5bb9ac604de5048@example.com", "resource": "note", "resource_id": 50, "status": "ok", "details": {"title": "n1", "notebook_id": null, "folder_id": null}}
+{"event": "note.update", "actor": "user_a97745ebd49d482ca5bb9ac604de5048@example.com", "resource": "note", "resource_id": 50, "status": "ok", "details": {"title": "n1-updated", "notebook_id": null, "folder_id": null}}
+{"event": "auth.register", "actor": "notesp0_5b0e0b3d86504e0da02d33ff3c7db18d@example.com", "resource": "user", "resource_id": 132, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "scope_2d364696f808450996f1fdeab39d341d@example.com", "resource": "user", "resource_id": 133, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "syncp0_a33e76365a3b42118c3b6c6e917f4f24@example.com", "resource": "user", "resource_id": 134, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "user_682e6411f2e84686ad067fb8ba42c514@example.com", "resource": "user", "resource_id": 135, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "user_682e6411f2e84686ad067fb8ba42c514@example.com", "resource": "note", "resource_id": 51, "status": "ok", "details": {"title": "n1", "notebook_id": null, "folder_id": null}}
+{"event": "note.update", "actor": "user_682e6411f2e84686ad067fb8ba42c514@example.com", "resource": "note", "resource_id": 51, "status": "ok", "details": {"title": "n1-updated", "notebook_id": null, "folder_id": null}}
+{"event": "auth.register", "actor": "user_821df9a481f54fe5931bcf284ffd7a65@example.com", "resource": "user", "resource_id": 136, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "user_821df9a481f54fe5931bcf284ffd7a65@example.com", "resource": "note", "resource_id": 52, "status": "ok", "details": {"title": "n1", "notebook_id": null, "folder_id": null}}
+{"event": "note.update", "actor": "user_821df9a481f54fe5931bcf284ffd7a65@example.com", "resource": "note", "resource_id": 52, "status": "ok", "details": {"title": "n1-updated", "notebook_id": null, "folder_id": null}}
+{"event": "auth.register", "actor": "user_1a944c0075654843934c0907d8a26639@example.com", "resource": "user", "resource_id": 137, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "user_1a944c0075654843934c0907d8a26639@example.com", "resource": "note", "resource_id": 53, "status": "ok", "details": {"title": "n1", "notebook_id": null, "folder_id": null}}
+{"event": "note.update", "actor": "user_1a944c0075654843934c0907d8a26639@example.com", "resource": "note", "resource_id": 53, "status": "ok", "details": {"title": "n1-updated", "notebook_id": null, "folder_id": null}}
+{"event": "todo.create", "actor": "user_1a944c0075654843934c0907d8a26639@example.com", "resource": "todo", "resource_id": 28, "status": "ok", "details": {"title": "todo1", "is_done": false}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.users.list", "actor": "admin@example.com", "resource": "user", "resource_id": null, "status": "ok", "details": {"count": 137, "status_filter": null}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 7}}
+{"event": "auth.register", "actor": "batch1_aff9cebc09a24727864de6049f3d50e7@example.com", "resource": "user", "resource_id": 138, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch1_aff9cebc09a24727864de6049f3d50e7@example.com", "resource": "password_entry", "resource_id": 70, "status": "ok", "details": {"row_number": 1, "status": "created"}}
+{"event": "password.batch_import.row", "actor": "batch1_aff9cebc09a24727864de6049f3d50e7@example.com", "resource": "password_entry", "resource_id": 70, "status": "ok", "details": {"row_number": 2, "status": "updated"}}
+{"event": "auth.register", "actor": "batch2_371549bf3d1e41da837f7e4eb749a7f2@example.com", "resource": "user", "resource_id": 139, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch2_371549bf3d1e41da837f7e4eb749a7f2@example.com", "resource": "password_entry", "resource_id": 71, "status": "ok", "details": {"row_number": 2, "status": "created"}}
+{"event": "auth.register", "actor": "batch3_5bbfa223d67b451f88d28f6e7b5407db@example.com", "resource": "user", "resource_id": 140, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch3_5bbfa223d67b451f88d28f6e7b5407db@example.com", "resource": "password_entry", "resource_id": 72, "status": "ok", "details": {"row_number": 2, "status": "created"}}
+{"event": "auth.register", "actor": "secretless_7c76413457f14873884937bbc8a873f7@example.com", "resource": "user", "resource_id": 141, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "secretless_7c76413457f14873884937bbc8a873f7@example.com", "resource": "password_entry", "resource_id": 73, "status": "ok", "details": {"title": "t"}}
+{"event": "auth.password_reset.confirm", "actor": "reset-target_9069e124430f49288115a7405a07d15e@example.com", "resource": "reset_token", "resource_id": 6, "status": "ok", "details": {}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.config.update", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"key": "hotfix_749094b4bd4944b2bb5bfe67b30291d2"}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 8}}
+{"event": "auth.register", "actor": "notesp0_99e300f852cc4b49ada5ab6cd18b4371@example.com", "resource": "user", "resource_id": 143, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "notesp0_99e300f852cc4b49ada5ab6cd18b4371@example.com", "resource": "notebook", "resource_id": 13, "status": "ok", "details": {"title": "Work"}}
+{"event": "auth.register", "actor": "scope_40d29b07ab50412c8ede0c3d93f1dfca@example.com", "resource": "user", "resource_id": 144, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "scope_40d29b07ab50412c8ede0c3d93f1dfca@example.com", "resource": "notebook", "resource_id": 14, "status": "ok", "details": {"title": "Personal"}}
+{"event": "auth.register", "actor": "syncp0_ac5faebaba93429fa31b4fb1b681ebd5@example.com", "resource": "user", "resource_id": 145, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "syncp0_ac5faebaba93429fa31b4fb1b681ebd5@example.com", "resource": "notebook", "resource_id": 15, "status": "ok", "details": {"title": "Sync Work"}}
+{"event": "auth.register", "actor": "pw_8e64b7afeea34abda66dafdb3f338c91@example.com", "resource": "user", "resource_id": 146, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "pw_8e64b7afeea34abda66dafdb3f338c91@example.com", "resource": "password_entry", "resource_id": 74, "status": "ok", "details": {"title": "GitHub"}}
+{"event": "password.create", "actor": "pw_8e64b7afeea34abda66dafdb3f338c91@example.com", "resource": "password_entry", "resource_id": 75, "status": "ok", "details": {"title": "Gmail"}}
+{"event": "password.batch_delete", "actor": "pw_8e64b7afeea34abda66dafdb3f338c91@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [74], "missing_ids": [999999]}}
+{"event": "auth.register", "actor": "note_12f9bebc3e0a475295f10e31518a84f0@example.com", "resource": "user", "resource_id": 147, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "note_12f9bebc3e0a475295f10e31518a84f0@example.com", "resource": "note", "resource_id": 54, "status": "ok", "details": {"title": "Work Plan", "notebook_id": null, "folder_id": null}}
+{"event": "note.create", "actor": "note_12f9bebc3e0a475295f10e31518a84f0@example.com", "resource": "note", "resource_id": 55, "status": "ok", "details": {"title": "Diary", "notebook_id": null, "folder_id": null}}
+{"event": "note.batch_delete", "actor": "note_12f9bebc3e0a475295f10e31518a84f0@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [54], "missing_ids": []}}
+{"event": "auth.register", "actor": "todo_2d28f8d14a214c1b9289b6f3fd31e40c@example.com", "resource": "user", "resource_id": 148, "status": "ok", "details": {}}
+{"event": "todo.create", "actor": "todo_2d28f8d14a214c1b9289b6f3fd31e40c@example.com", "resource": "todo", "resource_id": 29, "status": "ok", "details": {"title": "Write report", "is_done": false}}
+{"event": "todo.create", "actor": "todo_2d28f8d14a214c1b9289b6f3fd31e40c@example.com", "resource": "todo", "resource_id": 30, "status": "ok", "details": {"title": "Ship build", "is_done": true}}
+{"event": "todo.toggle", "actor": "todo_2d28f8d14a214c1b9289b6f3fd31e40c@example.com", "resource": "todo", "resource_id": 29, "status": "ok", "details": {"is_done": true}}
+{"event": "todo.batch_delete", "actor": "todo_2d28f8d14a214c1b9289b6f3fd31e40c@example.com", "resource": "todo", "resource_id": null, "status": "ok", "details": {"deleted_ids": [29, 30], "missing_ids": []}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.user_status", "actor": "admin@example.com", "resource": "user", "resource_id": 149, "status": "ok", "details": {"is_active": false}}
+{"event": "auth.login", "actor": "disable_b87be11e947049e282f5ab74c1829f24@example.com", "resource": "user", "resource_id": null, "status": "failed", "details": {}}
+{"event": "auth.register", "actor": "sync_c5763da587e94e2a826f63549600dc43@example.com", "resource": "user", "resource_id": 150, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "sync_c5763da587e94e2a826f63549600dc43@example.com", "resource": "password_entry", "resource_id": 76, "status": "ok", "details": {"title": "Secret Item"}}
+{"event": "auth.register", "actor": "route_edd013e7e22642a1856f6d43a00bd1a8@example.com", "resource": "user", "resource_id": 151, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "route_edd013e7e22642a1856f6d43a00bd1a8@example.com", "resource": "password_entry", "resource_id": 77, "status": "ok", "details": {"title": "Route Check"}}
+{"event": "note.create", "actor": "route_edd013e7e22642a1856f6d43a00bd1a8@example.com", "resource": "note", "resource_id": 56, "status": "ok", "details": {"title": "Route Note", "notebook_id": null, "folder_id": null}}
+{"event": "password.batch_delete", "actor": "route_edd013e7e22642a1856f6d43a00bd1a8@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [77], "missing_ids": []}}
+{"event": "note.batch_delete", "actor": "route_edd013e7e22642a1856f6d43a00bd1a8@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [56], "missing_ids": []}}
+{"event": "auth.register", "actor": "user_d70aa4c1eeeb410292252232004c47ed@example.com", "resource": "user", "resource_id": 152, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "user_d70aa4c1eeeb410292252232004c47ed@example.com", "resource": "note", "resource_id": 57, "status": "ok", "details": {"title": "n1", "notebook_id": null, "folder_id": null}}
+{"event": "note.update", "actor": "user_d70aa4c1eeeb410292252232004c47ed@example.com", "resource": "note", "resource_id": 57, "status": "ok", "details": {"title": "n1-updated", "notebook_id": null, "folder_id": null}}
+{"event": "todo.create", "actor": "user_d70aa4c1eeeb410292252232004c47ed@example.com", "resource": "todo", "resource_id": 31, "status": "ok", "details": {"title": "todo1", "is_done": false}}
+{"event": "auth.register", "actor": "notesp0_4fa104f072e5466badde688a10c8c837@example.com", "resource": "user", "resource_id": 153, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "notesp0_4fa104f072e5466badde688a10c8c837@example.com", "resource": "notebook", "resource_id": 16, "status": "ok", "details": {"title": "Work"}}
+{"event": "folder.create", "actor": "notesp0_4fa104f072e5466badde688a10c8c837@example.com", "resource": "folder", "resource_id": 13, "status": "ok", "details": {"title": "Project A", "notebook_id": 16}}
+{"event": "note.create", "actor": "notesp0_4fa104f072e5466badde688a10c8c837@example.com", "resource": "note", "resource_id": 58, "status": "ok", "details": {"title": "Plan", "notebook_id": 16, "folder_id": 13}}
+{"event": "note.update", "actor": "notesp0_4fa104f072e5466badde688a10c8c837@example.com", "resource": "note", "resource_id": 58, "status": "ok", "details": {"title": "Plan v2", "notebook_id": 16, "folder_id": 13}}
+{"event": "note.move", "actor": "notesp0_4fa104f072e5466badde688a10c8c837@example.com", "resource": "note", "resource_id": 58, "status": "ok", "details": {"notebook_id": 16, "folder_id": null}}
+{"event": "note.delete", "actor": "notesp0_4fa104f072e5466badde688a10c8c837@example.com", "resource": "note", "resource_id": 58, "status": "ok", "details": {}}
+{"event": "note.restore", "actor": "notesp0_4fa104f072e5466badde688a10c8c837@example.com", "resource": "note", "resource_id": 58, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "scope_e5f22f8c366f40978e00dfdb8be1be7b@example.com", "resource": "user", "resource_id": 154, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "scope_e5f22f8c366f40978e00dfdb8be1be7b@example.com", "resource": "notebook", "resource_id": 17, "status": "ok", "details": {"title": "Personal"}}
+{"event": "folder.create", "actor": "scope_e5f22f8c366f40978e00dfdb8be1be7b@example.com", "resource": "folder", "resource_id": 14, "status": "ok", "details": {"title": "Ideas", "notebook_id": 17}}
+{"event": "note.create", "actor": "scope_e5f22f8c366f40978e00dfdb8be1be7b@example.com", "resource": "note", "resource_id": 59, "status": "ok", "details": {"title": "Global note", "notebook_id": null, "folder_id": null}}
+{"event": "note.create", "actor": "scope_e5f22f8c366f40978e00dfdb8be1be7b@example.com", "resource": "note", "resource_id": 60, "status": "ok", "details": {"title": "Notebook note", "notebook_id": 17, "folder_id": 14}}
+{"event": "folder.delete", "actor": "scope_e5f22f8c366f40978e00dfdb8be1be7b@example.com", "resource": "folder", "resource_id": 14, "status": "ok", "details": {}}
+{"event": "folder.restore", "actor": "scope_e5f22f8c366f40978e00dfdb8be1be7b@example.com", "resource": "folder", "resource_id": 14, "status": "ok", "details": {}}
+{"event": "notebook.update", "actor": "scope_e5f22f8c366f40978e00dfdb8be1be7b@example.com", "resource": "notebook", "resource_id": 17, "status": "ok", "details": {"title": "Personal 2"}}
+{"event": "notebook.delete", "actor": "scope_e5f22f8c366f40978e00dfdb8be1be7b@example.com", "resource": "notebook", "resource_id": 17, "status": "ok", "details": {}}
+{"event": "notebook.restore", "actor": "scope_e5f22f8c366f40978e00dfdb8be1be7b@example.com", "resource": "notebook", "resource_id": 17, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "syncp0_fa6e4ad982b04a2ea44ef3cc77425544@example.com", "resource": "user", "resource_id": 155, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "syncp0_fa6e4ad982b04a2ea44ef3cc77425544@example.com", "resource": "notebook", "resource_id": 18, "status": "ok", "details": {"title": "Sync Work"}}
+{"event": "folder.create", "actor": "syncp0_fa6e4ad982b04a2ea44ef3cc77425544@example.com", "resource": "folder", "resource_id": 15, "status": "ok", "details": {"title": "Sync Folder", "notebook_id": 18}}
+{"event": "note.create", "actor": "syncp0_fa6e4ad982b04a2ea44ef3cc77425544@example.com", "resource": "note", "resource_id": 61, "status": "ok", "details": {"title": "Sync Note", "notebook_id": 18, "folder_id": 15}}
+{"event": "sync.push", "actor": "syncp0_fa6e4ad982b04a2ea44ef3cc77425544@example.com", "resource": "sync", "resource_id": null, "status": "ok", "details": {"password_entries": "<redacted>", "notebooks": 1, "folders": 1, "notes": 1, "todos": 0}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.users.list", "actor": "admin@example.com", "resource": "user", "resource_id": null, "status": "ok", "details": {"count": 155, "status_filter": null}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 8}}
+{"event": "auth.register", "actor": "batch1_610919c2ec084760a2a4a6d570d7b3ea@example.com", "resource": "user", "resource_id": 156, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch1_610919c2ec084760a2a4a6d570d7b3ea@example.com", "resource": "password_entry", "resource_id": 78, "status": "ok", "details": {"row_number": 1, "status": "created"}}
+{"event": "password.batch_import.row", "actor": "batch1_610919c2ec084760a2a4a6d570d7b3ea@example.com", "resource": "password_entry", "resource_id": 78, "status": "ok", "details": {"row_number": 2, "status": "updated"}}
+{"event": "auth.register", "actor": "batch2_72781db433d848ebaa940139b291b121@example.com", "resource": "user", "resource_id": 157, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch2_72781db433d848ebaa940139b291b121@example.com", "resource": "password_entry", "resource_id": 79, "status": "ok", "details": {"row_number": 2, "status": "created"}}
+{"event": "auth.register", "actor": "batch3_f4d511763d5e435e8ae9ef44e9ade925@example.com", "resource": "user", "resource_id": 158, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch3_f4d511763d5e435e8ae9ef44e9ade925@example.com", "resource": "password_entry", "resource_id": 80, "status": "ok", "details": {"row_number": 2, "status": "created"}}
+{"event": "auth.register", "actor": "secretless_b8185e3b33bb4586a9439a8122e40a7d@example.com", "resource": "user", "resource_id": 159, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "secretless_b8185e3b33bb4586a9439a8122e40a7d@example.com", "resource": "password_entry", "resource_id": 81, "status": "ok", "details": {"title": "t"}}
+{"event": "auth.password_reset.confirm", "actor": "reset-target_d9505f52408942419db0b0696ec98276@example.com", "resource": "reset_token", "resource_id": 7, "status": "ok", "details": {}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.config.update", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"key": "hotfix_e9c58c08f82e4e9c810ee4d4e06e2729"}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 9}}
+{"event": "auth.register", "actor": "notesp0_785326cb31fa46ddb8e34e132d94eec2@example.com", "resource": "user", "resource_id": 161, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "notesp0_785326cb31fa46ddb8e34e132d94eec2@example.com", "resource": "notebook", "resource_id": 19, "status": "ok", "details": {"title": "Work"}}
+{"event": "folder.create", "actor": "notesp0_785326cb31fa46ddb8e34e132d94eec2@example.com", "resource": "folder", "resource_id": 16, "status": "ok", "details": {"title": "Project A", "notebook_id": 19}}
+{"event": "note.create", "actor": "notesp0_785326cb31fa46ddb8e34e132d94eec2@example.com", "resource": "note", "resource_id": 62, "status": "ok", "details": {"title": "Plan", "notebook_id": 19, "folder_id": 16}}
+{"event": "note.update", "actor": "notesp0_785326cb31fa46ddb8e34e132d94eec2@example.com", "resource": "note", "resource_id": 62, "status": "ok", "details": {"title": "Plan v2", "notebook_id": 19, "folder_id": 16}}
+{"event": "note.move", "actor": "notesp0_785326cb31fa46ddb8e34e132d94eec2@example.com", "resource": "note", "resource_id": 62, "status": "ok", "details": {"notebook_id": 19, "folder_id": null}}
+{"event": "note.delete", "actor": "notesp0_785326cb31fa46ddb8e34e132d94eec2@example.com", "resource": "note", "resource_id": 62, "status": "ok", "details": {}}
+{"event": "note.restore", "actor": "notesp0_785326cb31fa46ddb8e34e132d94eec2@example.com", "resource": "note", "resource_id": 62, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "scope_fb583ef8524c4b39897c5efba38267d3@example.com", "resource": "user", "resource_id": 162, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "scope_fb583ef8524c4b39897c5efba38267d3@example.com", "resource": "notebook", "resource_id": 20, "status": "ok", "details": {"title": "Personal"}}
+{"event": "folder.create", "actor": "scope_fb583ef8524c4b39897c5efba38267d3@example.com", "resource": "folder", "resource_id": 17, "status": "ok", "details": {"title": "Ideas", "notebook_id": 20}}
+{"event": "note.create", "actor": "scope_fb583ef8524c4b39897c5efba38267d3@example.com", "resource": "note", "resource_id": 63, "status": "ok", "details": {"title": "Global note", "notebook_id": null, "folder_id": null}}
+{"event": "note.create", "actor": "scope_fb583ef8524c4b39897c5efba38267d3@example.com", "resource": "note", "resource_id": 64, "status": "ok", "details": {"title": "Notebook note", "notebook_id": 20, "folder_id": 17}}
+{"event": "folder.delete", "actor": "scope_fb583ef8524c4b39897c5efba38267d3@example.com", "resource": "folder", "resource_id": 17, "status": "ok", "details": {}}
+{"event": "folder.restore", "actor": "scope_fb583ef8524c4b39897c5efba38267d3@example.com", "resource": "folder", "resource_id": 17, "status": "ok", "details": {}}
+{"event": "notebook.update", "actor": "scope_fb583ef8524c4b39897c5efba38267d3@example.com", "resource": "notebook", "resource_id": 20, "status": "ok", "details": {"title": "Personal 2"}}
+{"event": "notebook.delete", "actor": "scope_fb583ef8524c4b39897c5efba38267d3@example.com", "resource": "notebook", "resource_id": 20, "status": "ok", "details": {}}
+{"event": "notebook.restore", "actor": "scope_fb583ef8524c4b39897c5efba38267d3@example.com", "resource": "notebook", "resource_id": 20, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "syncp0_753f7714e04c4ed6a809888b59488602@example.com", "resource": "user", "resource_id": 163, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "syncp0_753f7714e04c4ed6a809888b59488602@example.com", "resource": "notebook", "resource_id": 21, "status": "ok", "details": {"title": "Sync Work"}}
+{"event": "folder.create", "actor": "syncp0_753f7714e04c4ed6a809888b59488602@example.com", "resource": "folder", "resource_id": 18, "status": "ok", "details": {"title": "Sync Folder", "notebook_id": 21}}
+{"event": "note.create", "actor": "syncp0_753f7714e04c4ed6a809888b59488602@example.com", "resource": "note", "resource_id": 65, "status": "ok", "details": {"title": "Sync Note", "notebook_id": 21, "folder_id": 18}}
+{"event": "sync.push", "actor": "syncp0_753f7714e04c4ed6a809888b59488602@example.com", "resource": "sync", "resource_id": null, "status": "ok", "details": {"password_entries": "<redacted>", "notebooks": 1, "folders": 1, "notes": 1, "todos": 0}}
+{"event": "auth.register", "actor": "pw_e4ff1c0b49104c0392ec9768e6a6b64c@example.com", "resource": "user", "resource_id": 164, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "pw_e4ff1c0b49104c0392ec9768e6a6b64c@example.com", "resource": "password_entry", "resource_id": 82, "status": "ok", "details": {"title": "GitHub"}}
+{"event": "password.create", "actor": "pw_e4ff1c0b49104c0392ec9768e6a6b64c@example.com", "resource": "password_entry", "resource_id": 83, "status": "ok", "details": {"title": "Gmail"}}
+{"event": "password.batch_delete", "actor": "pw_e4ff1c0b49104c0392ec9768e6a6b64c@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [82], "missing_ids": [999999]}}
+{"event": "auth.register", "actor": "note_75eaa8fb8ed24458a13f933d60aa0ec8@example.com", "resource": "user", "resource_id": 165, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "note_75eaa8fb8ed24458a13f933d60aa0ec8@example.com", "resource": "note", "resource_id": 66, "status": "ok", "details": {"title": "Work Plan", "notebook_id": null, "folder_id": null}}
+{"event": "note.create", "actor": "note_75eaa8fb8ed24458a13f933d60aa0ec8@example.com", "resource": "note", "resource_id": 67, "status": "ok", "details": {"title": "Diary", "notebook_id": null, "folder_id": null}}
+{"event": "note.batch_delete", "actor": "note_75eaa8fb8ed24458a13f933d60aa0ec8@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [66], "missing_ids": []}}
+{"event": "auth.register", "actor": "todo_0e83e74d2c5e4078a79a4bf1e850e87f@example.com", "resource": "user", "resource_id": 166, "status": "ok", "details": {}}
+{"event": "todo.create", "actor": "todo_0e83e74d2c5e4078a79a4bf1e850e87f@example.com", "resource": "todo", "resource_id": 32, "status": "ok", "details": {"title": "Write report", "is_done": false}}
+{"event": "todo.create", "actor": "todo_0e83e74d2c5e4078a79a4bf1e850e87f@example.com", "resource": "todo", "resource_id": 33, "status": "ok", "details": {"title": "Ship build", "is_done": true}}
+{"event": "todo.toggle", "actor": "todo_0e83e74d2c5e4078a79a4bf1e850e87f@example.com", "resource": "todo", "resource_id": 32, "status": "ok", "details": {"is_done": true}}
+{"event": "todo.batch_delete", "actor": "todo_0e83e74d2c5e4078a79a4bf1e850e87f@example.com", "resource": "todo", "resource_id": null, "status": "ok", "details": {"deleted_ids": [32, 33], "missing_ids": []}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.user_status", "actor": "admin@example.com", "resource": "user", "resource_id": 167, "status": "ok", "details": {"is_active": false}}
+{"event": "auth.login", "actor": "disable_16af25faa2d84cd8a3ef03a1fc90f050@example.com", "resource": "user", "resource_id": null, "status": "failed", "details": {}}
+{"event": "auth.register", "actor": "sync_0fc3a0e6f613481c8b86abfd9c3e1dad@example.com", "resource": "user", "resource_id": 168, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "sync_0fc3a0e6f613481c8b86abfd9c3e1dad@example.com", "resource": "password_entry", "resource_id": 84, "status": "ok", "details": {"title": "Secret Item"}}
+{"event": "auth.register", "actor": "route_1cb024d59884417197504a5f0c1f4019@example.com", "resource": "user", "resource_id": 169, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "route_1cb024d59884417197504a5f0c1f4019@example.com", "resource": "password_entry", "resource_id": 85, "status": "ok", "details": {"title": "Route Check"}}
+{"event": "note.create", "actor": "route_1cb024d59884417197504a5f0c1f4019@example.com", "resource": "note", "resource_id": 68, "status": "ok", "details": {"title": "Route Note", "notebook_id": null, "folder_id": null}}
+{"event": "password.batch_delete", "actor": "route_1cb024d59884417197504a5f0c1f4019@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [85], "missing_ids": []}}
+{"event": "note.batch_delete", "actor": "route_1cb024d59884417197504a5f0c1f4019@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [68], "missing_ids": []}}
+{"event": "auth.register", "actor": "user_244949da19764a4db29bdb9a562304e3@example.com", "resource": "user", "resource_id": 170, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "user_244949da19764a4db29bdb9a562304e3@example.com", "resource": "note", "resource_id": 69, "status": "ok", "details": {"title": "n1", "notebook_id": null, "folder_id": null}}
+{"event": "note.update", "actor": "user_244949da19764a4db29bdb9a562304e3@example.com", "resource": "note", "resource_id": 69, "status": "ok", "details": {"title": "n1-updated", "notebook_id": null, "folder_id": null}}
+{"event": "todo.create", "actor": "user_244949da19764a4db29bdb9a562304e3@example.com", "resource": "todo", "resource_id": 34, "status": "ok", "details": {"title": "todo1", "is_done": false}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.users.list", "actor": "admin@example.com", "resource": "user", "resource_id": null, "status": "ok", "details": {"count": 170, "status_filter": null}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 9}}
+{"event": "auth.register", "actor": "batch1_033c78a37fce41468ad723a0ba457d39@example.com", "resource": "user", "resource_id": 171, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch1_033c78a37fce41468ad723a0ba457d39@example.com", "resource": "password_entry", "resource_id": 86, "status": "ok", "details": {"row_number": 1, "status": "created"}}
+{"event": "password.batch_import.row", "actor": "batch1_033c78a37fce41468ad723a0ba457d39@example.com", "resource": "password_entry", "resource_id": 86, "status": "ok", "details": {"row_number": 2, "status": "updated"}}
+{"event": "auth.register", "actor": "batch2_a9cd4d0573a54fde9ec7bf0c794a0c41@example.com", "resource": "user", "resource_id": 172, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch2_a9cd4d0573a54fde9ec7bf0c794a0c41@example.com", "resource": "password_entry", "resource_id": 87, "status": "ok", "details": {"row_number": 2, "status": "created"}}
+{"event": "auth.register", "actor": "batch3_5919e6e289d747b29a3e1aa356b38f0c@example.com", "resource": "user", "resource_id": 173, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch3_5919e6e289d747b29a3e1aa356b38f0c@example.com", "resource": "password_entry", "resource_id": 88, "status": "ok", "details": {"row_number": 2, "status": "created"}}
+{"event": "auth.register", "actor": "secretless_56410e3ce42b4f5b8844f7da84892cae@example.com", "resource": "user", "resource_id": 174, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "secretless_56410e3ce42b4f5b8844f7da84892cae@example.com", "resource": "password_entry", "resource_id": 89, "status": "ok", "details": {"title": "t"}}
+{"event": "auth.password_reset.confirm", "actor": "reset-target_b29a90d2dd514692975a7fcd16f201a8@example.com", "resource": "reset_token", "resource_id": 8, "status": "ok", "details": {}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.config.update", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"key": "hotfix_a58f92daa7fc4151a3777d0cdfa0be3c"}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 10}}
+{"event": "auth.register", "actor": "notesp0_9d3a1dbe94934b549a34de88cc8e02d5@example.com", "resource": "user", "resource_id": 176, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "notesp0_9d3a1dbe94934b549a34de88cc8e02d5@example.com", "resource": "notebook", "resource_id": 22, "status": "ok", "details": {"title": "Work"}}
+{"event": "folder.create", "actor": "notesp0_9d3a1dbe94934b549a34de88cc8e02d5@example.com", "resource": "folder", "resource_id": 19, "status": "ok", "details": {"title": "Project A", "notebook_id": 22}}
+{"event": "note.create", "actor": "notesp0_9d3a1dbe94934b549a34de88cc8e02d5@example.com", "resource": "note", "resource_id": 70, "status": "ok", "details": {"title": "Plan", "notebook_id": 22, "folder_id": 19}}
+{"event": "note.update", "actor": "notesp0_9d3a1dbe94934b549a34de88cc8e02d5@example.com", "resource": "note", "resource_id": 70, "status": "ok", "details": {"title": "Plan v2", "notebook_id": 22, "folder_id": 19}}
+{"event": "note.move", "actor": "notesp0_9d3a1dbe94934b549a34de88cc8e02d5@example.com", "resource": "note", "resource_id": 70, "status": "ok", "details": {"notebook_id": 22, "folder_id": null}}
+{"event": "note.delete", "actor": "notesp0_9d3a1dbe94934b549a34de88cc8e02d5@example.com", "resource": "note", "resource_id": 70, "status": "ok", "details": {}}
+{"event": "note.restore", "actor": "notesp0_9d3a1dbe94934b549a34de88cc8e02d5@example.com", "resource": "note", "resource_id": 70, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "scope_463acea5d2644edaae92ff15f342af7a@example.com", "resource": "user", "resource_id": 177, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "scope_463acea5d2644edaae92ff15f342af7a@example.com", "resource": "notebook", "resource_id": 23, "status": "ok", "details": {"title": "Personal"}}
+{"event": "folder.create", "actor": "scope_463acea5d2644edaae92ff15f342af7a@example.com", "resource": "folder", "resource_id": 20, "status": "ok", "details": {"title": "Ideas", "notebook_id": 23}}
+{"event": "note.create", "actor": "scope_463acea5d2644edaae92ff15f342af7a@example.com", "resource": "note", "resource_id": 71, "status": "ok", "details": {"title": "Global note", "notebook_id": null, "folder_id": null}}
+{"event": "note.create", "actor": "scope_463acea5d2644edaae92ff15f342af7a@example.com", "resource": "note", "resource_id": 72, "status": "ok", "details": {"title": "Notebook note", "notebook_id": 23, "folder_id": 20}}
+{"event": "folder.delete", "actor": "scope_463acea5d2644edaae92ff15f342af7a@example.com", "resource": "folder", "resource_id": 20, "status": "ok", "details": {}}
+{"event": "folder.restore", "actor": "scope_463acea5d2644edaae92ff15f342af7a@example.com", "resource": "folder", "resource_id": 20, "status": "ok", "details": {}}
+{"event": "notebook.update", "actor": "scope_463acea5d2644edaae92ff15f342af7a@example.com", "resource": "notebook", "resource_id": 23, "status": "ok", "details": {"title": "Personal 2"}}
+{"event": "notebook.delete", "actor": "scope_463acea5d2644edaae92ff15f342af7a@example.com", "resource": "notebook", "resource_id": 23, "status": "ok", "details": {}}
+{"event": "notebook.restore", "actor": "scope_463acea5d2644edaae92ff15f342af7a@example.com", "resource": "notebook", "resource_id": 23, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "syncp0_80008e68abc848579d7fa309f2d024d8@example.com", "resource": "user", "resource_id": 178, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "syncp0_80008e68abc848579d7fa309f2d024d8@example.com", "resource": "notebook", "resource_id": 24, "status": "ok", "details": {"title": "Sync Work"}}
+{"event": "folder.create", "actor": "syncp0_80008e68abc848579d7fa309f2d024d8@example.com", "resource": "folder", "resource_id": 21, "status": "ok", "details": {"title": "Sync Folder", "notebook_id": 24}}
+{"event": "note.create", "actor": "syncp0_80008e68abc848579d7fa309f2d024d8@example.com", "resource": "note", "resource_id": 73, "status": "ok", "details": {"title": "Sync Note", "notebook_id": 24, "folder_id": 21}}
+{"event": "sync.push", "actor": "syncp0_80008e68abc848579d7fa309f2d024d8@example.com", "resource": "sync", "resource_id": null, "status": "ok", "details": {"password_entries": "<redacted>", "notebooks": 1, "folders": 1, "notes": 1, "todos": 0}}
+{"event": "auth.register", "actor": "pw_c0b8f154526449408941dee4bf63aea6@example.com", "resource": "user", "resource_id": 179, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "pw_c0b8f154526449408941dee4bf63aea6@example.com", "resource": "password_entry", "resource_id": 90, "status": "ok", "details": {"title": "GitHub"}}
+{"event": "password.create", "actor": "pw_c0b8f154526449408941dee4bf63aea6@example.com", "resource": "password_entry", "resource_id": 91, "status": "ok", "details": {"title": "Gmail"}}
+{"event": "password.batch_delete", "actor": "pw_c0b8f154526449408941dee4bf63aea6@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [90], "missing_ids": [999999]}}
+{"event": "auth.register", "actor": "note_86accea5a4cb4718bcb731a64f5f81d2@example.com", "resource": "user", "resource_id": 180, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "note_86accea5a4cb4718bcb731a64f5f81d2@example.com", "resource": "note", "resource_id": 74, "status": "ok", "details": {"title": "Work Plan", "notebook_id": null, "folder_id": null}}
+{"event": "note.create", "actor": "note_86accea5a4cb4718bcb731a64f5f81d2@example.com", "resource": "note", "resource_id": 75, "status": "ok", "details": {"title": "Diary", "notebook_id": null, "folder_id": null}}
+{"event": "note.batch_delete", "actor": "note_86accea5a4cb4718bcb731a64f5f81d2@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [74], "missing_ids": []}}
+{"event": "auth.register", "actor": "todo_543f3f26778b4f6a93093f9099286530@example.com", "resource": "user", "resource_id": 181, "status": "ok", "details": {}}
+{"event": "todo.create", "actor": "todo_543f3f26778b4f6a93093f9099286530@example.com", "resource": "todo", "resource_id": 35, "status": "ok", "details": {"title": "Write report", "is_done": false}}
+{"event": "todo.create", "actor": "todo_543f3f26778b4f6a93093f9099286530@example.com", "resource": "todo", "resource_id": 36, "status": "ok", "details": {"title": "Ship build", "is_done": true}}
+{"event": "todo.toggle", "actor": "todo_543f3f26778b4f6a93093f9099286530@example.com", "resource": "todo", "resource_id": 35, "status": "ok", "details": {"is_done": true}}
+{"event": "todo.batch_delete", "actor": "todo_543f3f26778b4f6a93093f9099286530@example.com", "resource": "todo", "resource_id": null, "status": "ok", "details": {"deleted_ids": [35, 36], "missing_ids": []}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.user_status", "actor": "admin@example.com", "resource": "user", "resource_id": 182, "status": "ok", "details": {"is_active": false}}
+{"event": "auth.login", "actor": "disable_78bd47aca6ee47eeaca62fd92f279152@example.com", "resource": "user", "resource_id": null, "status": "failed", "details": {}}
+{"event": "auth.register", "actor": "sync_bf3d05dc2c9248c7a957f46405aefe63@example.com", "resource": "user", "resource_id": 183, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "sync_bf3d05dc2c9248c7a957f46405aefe63@example.com", "resource": "password_entry", "resource_id": 92, "status": "ok", "details": {"title": "Secret Item"}}
+{"event": "auth.register", "actor": "route_5e743d674a8d475fba4bd8c4b5888d51@example.com", "resource": "user", "resource_id": 184, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "route_5e743d674a8d475fba4bd8c4b5888d51@example.com", "resource": "password_entry", "resource_id": 93, "status": "ok", "details": {"title": "Route Check"}}
+{"event": "note.create", "actor": "route_5e743d674a8d475fba4bd8c4b5888d51@example.com", "resource": "note", "resource_id": 76, "status": "ok", "details": {"title": "Route Note", "notebook_id": null, "folder_id": null}}
+{"event": "password.batch_delete", "actor": "route_5e743d674a8d475fba4bd8c4b5888d51@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [93], "missing_ids": []}}
+{"event": "note.batch_delete", "actor": "route_5e743d674a8d475fba4bd8c4b5888d51@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [76], "missing_ids": []}}
+{"event": "auth.register", "actor": "user_5e78becdf2b143c59058f3b88ac88b7c@example.com", "resource": "user", "resource_id": 185, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "user_5e78becdf2b143c59058f3b88ac88b7c@example.com", "resource": "note", "resource_id": 77, "status": "ok", "details": {"title": "n1", "notebook_id": null, "folder_id": null}}
+{"event": "note.update", "actor": "user_5e78becdf2b143c59058f3b88ac88b7c@example.com", "resource": "note", "resource_id": 77, "status": "ok", "details": {"title": "n1-updated", "notebook_id": null, "folder_id": null}}
+{"event": "todo.create", "actor": "user_5e78becdf2b143c59058f3b88ac88b7c@example.com", "resource": "todo", "resource_id": 37, "status": "ok", "details": {"title": "todo1", "is_done": false}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.users.list", "actor": "admin@example.com", "resource": "user", "resource_id": null, "status": "ok", "details": {"count": 185, "status_filter": null}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 10}}
+{"event": "auth.register", "actor": "batch1_e94f90fe899641d780f2d6251cfd38c0@example.com", "resource": "user", "resource_id": 186, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch1_e94f90fe899641d780f2d6251cfd38c0@example.com", "resource": "password_entry", "resource_id": 94, "status": "ok", "details": {"row_number": 1, "status": "created"}}
+{"event": "password.batch_import.row", "actor": "batch1_e94f90fe899641d780f2d6251cfd38c0@example.com", "resource": "password_entry", "resource_id": 94, "status": "ok", "details": {"row_number": 2, "status": "updated"}}
+{"event": "auth.register", "actor": "batch2_0d51a9c5382641128ad98b8bf7661605@example.com", "resource": "user", "resource_id": 187, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch2_0d51a9c5382641128ad98b8bf7661605@example.com", "resource": "password_entry", "resource_id": 95, "status": "ok", "details": {"row_number": 2, "status": "created"}}
+{"event": "auth.register", "actor": "batch3_809c68d7917d4c97b122162adbd9ce2b@example.com", "resource": "user", "resource_id": 188, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch3_809c68d7917d4c97b122162adbd9ce2b@example.com", "resource": "password_entry", "resource_id": 96, "status": "ok", "details": {"row_number": 2, "status": "created"}}
+{"event": "auth.register", "actor": "secretless_285f91da4ac44f29973790f3fc557f93@example.com", "resource": "user", "resource_id": 189, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "secretless_285f91da4ac44f29973790f3fc557f93@example.com", "resource": "password_entry", "resource_id": 97, "status": "ok", "details": {"title": "t"}}
+{"event": "auth.password_reset.confirm", "actor": "reset-target_7d7f6fb20fb64aa4a7a1d3df3bfad424@example.com", "resource": "reset_token", "resource_id": 9, "status": "ok", "details": {}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.config.update", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"key": "hotfix_6efa1c62c8624692885b5dc002a1ceda"}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 11}}
+{"event": "auth.register", "actor": "notesp0_eb27ec806a804b7baf1ced8890cdda27@example.com", "resource": "user", "resource_id": 191, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "notesp0_eb27ec806a804b7baf1ced8890cdda27@example.com", "resource": "notebook", "resource_id": 25, "status": "ok", "details": {"title": "Work"}}
+{"event": "folder.create", "actor": "notesp0_eb27ec806a804b7baf1ced8890cdda27@example.com", "resource": "folder", "resource_id": 22, "status": "ok", "details": {"title": "Project A", "notebook_id": 25}}
+{"event": "note.create", "actor": "notesp0_eb27ec806a804b7baf1ced8890cdda27@example.com", "resource": "note", "resource_id": 78, "status": "ok", "details": {"title": "Plan", "notebook_id": 25, "folder_id": 22}}
+{"event": "note.update", "actor": "notesp0_eb27ec806a804b7baf1ced8890cdda27@example.com", "resource": "note", "resource_id": 78, "status": "ok", "details": {"title": "Plan v2", "notebook_id": 25, "folder_id": 22}}
+{"event": "note.move", "actor": "notesp0_eb27ec806a804b7baf1ced8890cdda27@example.com", "resource": "note", "resource_id": 78, "status": "ok", "details": {"notebook_id": 25, "folder_id": null}}
+{"event": "note.delete", "actor": "notesp0_eb27ec806a804b7baf1ced8890cdda27@example.com", "resource": "note", "resource_id": 78, "status": "ok", "details": {}}
+{"event": "note.restore", "actor": "notesp0_eb27ec806a804b7baf1ced8890cdda27@example.com", "resource": "note", "resource_id": 78, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "scope_93c3676a49ff429898bbab28f32c319e@example.com", "resource": "user", "resource_id": 192, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "scope_93c3676a49ff429898bbab28f32c319e@example.com", "resource": "notebook", "resource_id": 26, "status": "ok", "details": {"title": "Personal"}}
+{"event": "folder.create", "actor": "scope_93c3676a49ff429898bbab28f32c319e@example.com", "resource": "folder", "resource_id": 23, "status": "ok", "details": {"title": "Ideas", "notebook_id": 26}}
+{"event": "note.create", "actor": "scope_93c3676a49ff429898bbab28f32c319e@example.com", "resource": "note", "resource_id": 79, "status": "ok", "details": {"title": "Global note", "notebook_id": null, "folder_id": null}}
+{"event": "note.create", "actor": "scope_93c3676a49ff429898bbab28f32c319e@example.com", "resource": "note", "resource_id": 80, "status": "ok", "details": {"title": "Notebook note", "notebook_id": 26, "folder_id": 23}}
+{"event": "folder.delete", "actor": "scope_93c3676a49ff429898bbab28f32c319e@example.com", "resource": "folder", "resource_id": 23, "status": "ok", "details": {}}
+{"event": "folder.restore", "actor": "scope_93c3676a49ff429898bbab28f32c319e@example.com", "resource": "folder", "resource_id": 23, "status": "ok", "details": {}}
+{"event": "notebook.update", "actor": "scope_93c3676a49ff429898bbab28f32c319e@example.com", "resource": "notebook", "resource_id": 26, "status": "ok", "details": {"title": "Personal 2"}}
+{"event": "notebook.delete", "actor": "scope_93c3676a49ff429898bbab28f32c319e@example.com", "resource": "notebook", "resource_id": 26, "status": "ok", "details": {}}
+{"event": "notebook.restore", "actor": "scope_93c3676a49ff429898bbab28f32c319e@example.com", "resource": "notebook", "resource_id": 26, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "syncp0_f972974620ce4c9280e55035aafb2dc8@example.com", "resource": "user", "resource_id": 193, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "syncp0_f972974620ce4c9280e55035aafb2dc8@example.com", "resource": "notebook", "resource_id": 27, "status": "ok", "details": {"title": "Sync Work"}}
+{"event": "folder.create", "actor": "syncp0_f972974620ce4c9280e55035aafb2dc8@example.com", "resource": "folder", "resource_id": 24, "status": "ok", "details": {"title": "Sync Folder", "notebook_id": 27}}
+{"event": "note.create", "actor": "syncp0_f972974620ce4c9280e55035aafb2dc8@example.com", "resource": "note", "resource_id": 81, "status": "ok", "details": {"title": "Sync Note", "notebook_id": 27, "folder_id": 24}}
+{"event": "sync.push", "actor": "syncp0_f972974620ce4c9280e55035aafb2dc8@example.com", "resource": "sync", "resource_id": null, "status": "ok", "details": {"password_entries": "<redacted>", "notebooks": 1, "folders": 1, "notes": 1, "todos": 0}}
+{"event": "auth.register", "actor": "pw_00b1734e9fdc4765ac2c07fff8626631@example.com", "resource": "user", "resource_id": 194, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "pw_00b1734e9fdc4765ac2c07fff8626631@example.com", "resource": "password_entry", "resource_id": 98, "status": "ok", "details": {"title": "GitHub"}}
+{"event": "password.create", "actor": "pw_00b1734e9fdc4765ac2c07fff8626631@example.com", "resource": "password_entry", "resource_id": 99, "status": "ok", "details": {"title": "Gmail"}}
+{"event": "password.batch_delete", "actor": "pw_00b1734e9fdc4765ac2c07fff8626631@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [98], "missing_ids": [999999]}}
+{"event": "auth.register", "actor": "note_03a26a10637a4c54b5fafce2832f3b18@example.com", "resource": "user", "resource_id": 195, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "note_03a26a10637a4c54b5fafce2832f3b18@example.com", "resource": "note", "resource_id": 82, "status": "ok", "details": {"title": "Work Plan", "notebook_id": null, "folder_id": null}}
+{"event": "note.create", "actor": "note_03a26a10637a4c54b5fafce2832f3b18@example.com", "resource": "note", "resource_id": 83, "status": "ok", "details": {"title": "Diary", "notebook_id": null, "folder_id": null}}
+{"event": "note.batch_delete", "actor": "note_03a26a10637a4c54b5fafce2832f3b18@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [82], "missing_ids": []}}
+{"event": "auth.register", "actor": "todo_7131455cdacb433ba417dc658036e56c@example.com", "resource": "user", "resource_id": 196, "status": "ok", "details": {}}
+{"event": "todo.create", "actor": "todo_7131455cdacb433ba417dc658036e56c@example.com", "resource": "todo", "resource_id": 38, "status": "ok", "details": {"title": "Write report", "is_done": false}}
+{"event": "todo.create", "actor": "todo_7131455cdacb433ba417dc658036e56c@example.com", "resource": "todo", "resource_id": 39, "status": "ok", "details": {"title": "Ship build", "is_done": true}}
+{"event": "todo.toggle", "actor": "todo_7131455cdacb433ba417dc658036e56c@example.com", "resource": "todo", "resource_id": 38, "status": "ok", "details": {"is_done": true}}
+{"event": "todo.batch_delete", "actor": "todo_7131455cdacb433ba417dc658036e56c@example.com", "resource": "todo", "resource_id": null, "status": "ok", "details": {"deleted_ids": [38, 39], "missing_ids": []}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.user_status", "actor": "admin@example.com", "resource": "user", "resource_id": 197, "status": "ok", "details": {"is_active": false}}
+{"event": "auth.login", "actor": "disable_a890a8fc649d487889289fc6fcae4ab0@example.com", "resource": "user", "resource_id": null, "status": "failed", "details": {}}
+{"event": "auth.register", "actor": "sync_605e3e32a8784664bae412cc133f5d44@example.com", "resource": "user", "resource_id": 198, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "sync_605e3e32a8784664bae412cc133f5d44@example.com", "resource": "password_entry", "resource_id": 100, "status": "ok", "details": {"title": "Secret Item"}}
+{"event": "auth.register", "actor": "route_7e586da14a334688832c2112062b7072@example.com", "resource": "user", "resource_id": 199, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "route_7e586da14a334688832c2112062b7072@example.com", "resource": "password_entry", "resource_id": 101, "status": "ok", "details": {"title": "Route Check"}}
+{"event": "note.create", "actor": "route_7e586da14a334688832c2112062b7072@example.com", "resource": "note", "resource_id": 84, "status": "ok", "details": {"title": "Route Note", "notebook_id": null, "folder_id": null}}
+{"event": "password.batch_delete", "actor": "route_7e586da14a334688832c2112062b7072@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [101], "missing_ids": []}}
+{"event": "note.batch_delete", "actor": "route_7e586da14a334688832c2112062b7072@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [84], "missing_ids": []}}
+{"event": "auth.register", "actor": "user_f33fa9e1079e407dba97349e6493b013@example.com", "resource": "user", "resource_id": 200, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "user_f33fa9e1079e407dba97349e6493b013@example.com", "resource": "note", "resource_id": 85, "status": "ok", "details": {"title": "n1", "notebook_id": null, "folder_id": null}}
+{"event": "note.update", "actor": "user_f33fa9e1079e407dba97349e6493b013@example.com", "resource": "note", "resource_id": 85, "status": "ok", "details": {"title": "n1-updated", "notebook_id": null, "folder_id": null}}
+{"event": "todo.create", "actor": "user_f33fa9e1079e407dba97349e6493b013@example.com", "resource": "todo", "resource_id": 40, "status": "ok", "details": {"title": "todo1", "is_done": false}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.users.list", "actor": "admin@example.com", "resource": "user", "resource_id": null, "status": "ok", "details": {"count": 200, "status_filter": null}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 11}}
+{"event": "auth.register", "actor": "batch1_826c360453a14c7387de1041be6e6764@example.com", "resource": "user", "resource_id": 201, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch1_826c360453a14c7387de1041be6e6764@example.com", "resource": "password_entry", "resource_id": 102, "status": "ok", "details": {"row_number": 1, "status": "created"}}
+{"event": "password.batch_import.row", "actor": "batch1_826c360453a14c7387de1041be6e6764@example.com", "resource": "password_entry", "resource_id": 102, "status": "ok", "details": {"row_number": 2, "status": "updated"}}
+{"event": "auth.register", "actor": "batch2_8b8f1336929d4a92b0745154f0339dab@example.com", "resource": "user", "resource_id": 202, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch2_8b8f1336929d4a92b0745154f0339dab@example.com", "resource": "password_entry", "resource_id": 103, "status": "ok", "details": {"row_number": 2, "status": "created"}}
+{"event": "auth.register", "actor": "batch3_c3e7c626839e49d5ab493ade2c24ed47@example.com", "resource": "user", "resource_id": 203, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch3_c3e7c626839e49d5ab493ade2c24ed47@example.com", "resource": "password_entry", "resource_id": 104, "status": "ok", "details": {"row_number": 2, "status": "created"}}
+{"event": "auth.register", "actor": "secretless_d814bab5039f4a4b97e388bded0a29e4@example.com", "resource": "user", "resource_id": 204, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "secretless_d814bab5039f4a4b97e388bded0a29e4@example.com", "resource": "password_entry", "resource_id": 105, "status": "ok", "details": {"title": "t"}}
+{"event": "auth.password_reset.confirm", "actor": "reset-target_f6976bd01c1044c182913630c310366e@example.com", "resource": "reset_token", "resource_id": 10, "status": "ok", "details": {}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.config.update", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"key": "hotfix_e7276ac5bb0c4c1da37c1e9f0bb36627"}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 12}}
+{"event": "auth.register", "actor": "notesp0_af2dbf22a6c54efdb5b111a9e6698cd6@example.com", "resource": "user", "resource_id": 206, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "notesp0_af2dbf22a6c54efdb5b111a9e6698cd6@example.com", "resource": "notebook", "resource_id": 28, "status": "ok", "details": {"title": "Work"}}
+{"event": "folder.create", "actor": "notesp0_af2dbf22a6c54efdb5b111a9e6698cd6@example.com", "resource": "folder", "resource_id": 25, "status": "ok", "details": {"title": "Project A", "notebook_id": 28}}
+{"event": "note.create", "actor": "notesp0_af2dbf22a6c54efdb5b111a9e6698cd6@example.com", "resource": "note", "resource_id": 86, "status": "ok", "details": {"title": "Plan", "notebook_id": 28, "folder_id": 25}}
+{"event": "note.update", "actor": "notesp0_af2dbf22a6c54efdb5b111a9e6698cd6@example.com", "resource": "note", "resource_id": 86, "status": "ok", "details": {"title": "Plan v2", "notebook_id": 28, "folder_id": 25}}
+{"event": "note.move", "actor": "notesp0_af2dbf22a6c54efdb5b111a9e6698cd6@example.com", "resource": "note", "resource_id": 86, "status": "ok", "details": {"notebook_id": 28, "folder_id": null}}
+{"event": "note.delete", "actor": "notesp0_af2dbf22a6c54efdb5b111a9e6698cd6@example.com", "resource": "note", "resource_id": 86, "status": "ok", "details": {}}
+{"event": "note.restore", "actor": "notesp0_af2dbf22a6c54efdb5b111a9e6698cd6@example.com", "resource": "note", "resource_id": 86, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "scope_f244c18215bb43a0abccdd7ba8c9db89@example.com", "resource": "user", "resource_id": 207, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "scope_f244c18215bb43a0abccdd7ba8c9db89@example.com", "resource": "notebook", "resource_id": 29, "status": "ok", "details": {"title": "Personal"}}
+{"event": "folder.create", "actor": "scope_f244c18215bb43a0abccdd7ba8c9db89@example.com", "resource": "folder", "resource_id": 26, "status": "ok", "details": {"title": "Ideas", "notebook_id": 29}}
+{"event": "note.create", "actor": "scope_f244c18215bb43a0abccdd7ba8c9db89@example.com", "resource": "note", "resource_id": 87, "status": "ok", "details": {"title": "Global note", "notebook_id": null, "folder_id": null}}
+{"event": "note.create", "actor": "scope_f244c18215bb43a0abccdd7ba8c9db89@example.com", "resource": "note", "resource_id": 88, "status": "ok", "details": {"title": "Notebook note", "notebook_id": 29, "folder_id": 26}}
+{"event": "folder.delete", "actor": "scope_f244c18215bb43a0abccdd7ba8c9db89@example.com", "resource": "folder", "resource_id": 26, "status": "ok", "details": {}}
+{"event": "folder.restore", "actor": "scope_f244c18215bb43a0abccdd7ba8c9db89@example.com", "resource": "folder", "resource_id": 26, "status": "ok", "details": {}}
+{"event": "notebook.update", "actor": "scope_f244c18215bb43a0abccdd7ba8c9db89@example.com", "resource": "notebook", "resource_id": 29, "status": "ok", "details": {"title": "Personal 2"}}
+{"event": "notebook.delete", "actor": "scope_f244c18215bb43a0abccdd7ba8c9db89@example.com", "resource": "notebook", "resource_id": 29, "status": "ok", "details": {}}
+{"event": "notebook.restore", "actor": "scope_f244c18215bb43a0abccdd7ba8c9db89@example.com", "resource": "notebook", "resource_id": 29, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "syncp0_05f24a4f4d9c4eccbaa69e7aa175f8fb@example.com", "resource": "user", "resource_id": 208, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "syncp0_05f24a4f4d9c4eccbaa69e7aa175f8fb@example.com", "resource": "notebook", "resource_id": 30, "status": "ok", "details": {"title": "Sync Work"}}
+{"event": "folder.create", "actor": "syncp0_05f24a4f4d9c4eccbaa69e7aa175f8fb@example.com", "resource": "folder", "resource_id": 27, "status": "ok", "details": {"title": "Sync Folder", "notebook_id": 30}}
+{"event": "note.create", "actor": "syncp0_05f24a4f4d9c4eccbaa69e7aa175f8fb@example.com", "resource": "note", "resource_id": 89, "status": "ok", "details": {"title": "Sync Note", "notebook_id": 30, "folder_id": 27}}
+{"event": "sync.push", "actor": "syncp0_05f24a4f4d9c4eccbaa69e7aa175f8fb@example.com", "resource": "sync", "resource_id": null, "status": "ok", "details": {"password_entries": "<redacted>", "notebooks": 1, "folders": 1, "notes": 1, "todos": 0}}
+{"event": "auth.register", "actor": "pw_f349b16795d542f8930343adbbbc354f@example.com", "resource": "user", "resource_id": 209, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "pw_f349b16795d542f8930343adbbbc354f@example.com", "resource": "password_entry", "resource_id": 106, "status": "ok", "details": {"title": "GitHub"}}
+{"event": "password.create", "actor": "pw_f349b16795d542f8930343adbbbc354f@example.com", "resource": "password_entry", "resource_id": 107, "status": "ok", "details": {"title": "Gmail"}}
+{"event": "password.batch_delete", "actor": "pw_f349b16795d542f8930343adbbbc354f@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [106], "missing_ids": [999999]}}
+{"event": "auth.register", "actor": "note_1e3a2434eeb6445fbd7fd2a023a176eb@example.com", "resource": "user", "resource_id": 210, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "note_1e3a2434eeb6445fbd7fd2a023a176eb@example.com", "resource": "note", "resource_id": 90, "status": "ok", "details": {"title": "Work Plan", "notebook_id": null, "folder_id": null}}
+{"event": "note.create", "actor": "note_1e3a2434eeb6445fbd7fd2a023a176eb@example.com", "resource": "note", "resource_id": 91, "status": "ok", "details": {"title": "Diary", "notebook_id": null, "folder_id": null}}
+{"event": "note.batch_delete", "actor": "note_1e3a2434eeb6445fbd7fd2a023a176eb@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [90], "missing_ids": []}}
+{"event": "auth.register", "actor": "todo_473d3a9114dd4052bc4b0412116aa0cd@example.com", "resource": "user", "resource_id": 211, "status": "ok", "details": {}}
+{"event": "todo.create", "actor": "todo_473d3a9114dd4052bc4b0412116aa0cd@example.com", "resource": "todo", "resource_id": 41, "status": "ok", "details": {"title": "Write report", "is_done": false}}
+{"event": "todo.create", "actor": "todo_473d3a9114dd4052bc4b0412116aa0cd@example.com", "resource": "todo", "resource_id": 42, "status": "ok", "details": {"title": "Ship build", "is_done": true}}
+{"event": "todo.toggle", "actor": "todo_473d3a9114dd4052bc4b0412116aa0cd@example.com", "resource": "todo", "resource_id": 41, "status": "ok", "details": {"is_done": true}}
+{"event": "todo.batch_delete", "actor": "todo_473d3a9114dd4052bc4b0412116aa0cd@example.com", "resource": "todo", "resource_id": null, "status": "ok", "details": {"deleted_ids": [41, 42], "missing_ids": []}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.user_status", "actor": "admin@example.com", "resource": "user", "resource_id": 212, "status": "ok", "details": {"is_active": false}}
+{"event": "auth.login", "actor": "disable_ddac1cf4f87f41caafd032f2d7067a29@example.com", "resource": "user", "resource_id": null, "status": "failed", "details": {}}
+{"event": "auth.register", "actor": "sync_90d161ced77c4ec7965a5f8369fcf4cb@example.com", "resource": "user", "resource_id": 213, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "sync_90d161ced77c4ec7965a5f8369fcf4cb@example.com", "resource": "password_entry", "resource_id": 108, "status": "ok", "details": {"title": "Secret Item"}}
+{"event": "auth.register", "actor": "route_621e6611244142639ac5c12f1b6edf6f@example.com", "resource": "user", "resource_id": 214, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "route_621e6611244142639ac5c12f1b6edf6f@example.com", "resource": "password_entry", "resource_id": 109, "status": "ok", "details": {"title": "Route Check"}}
+{"event": "note.create", "actor": "route_621e6611244142639ac5c12f1b6edf6f@example.com", "resource": "note", "resource_id": 92, "status": "ok", "details": {"title": "Route Note", "notebook_id": null, "folder_id": null}}
+{"event": "password.batch_delete", "actor": "route_621e6611244142639ac5c12f1b6edf6f@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [109], "missing_ids": []}}
+{"event": "note.batch_delete", "actor": "route_621e6611244142639ac5c12f1b6edf6f@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [92], "missing_ids": []}}
+{"event": "auth.register", "actor": "user_1836018e74e04b93be8414f2f27247d4@example.com", "resource": "user", "resource_id": 215, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "user_1836018e74e04b93be8414f2f27247d4@example.com", "resource": "note", "resource_id": 93, "status": "ok", "details": {"title": "n1", "notebook_id": null, "folder_id": null}}
+{"event": "note.update", "actor": "user_1836018e74e04b93be8414f2f27247d4@example.com", "resource": "note", "resource_id": 93, "status": "ok", "details": {"title": "n1-updated", "notebook_id": null, "folder_id": null}}
+{"event": "todo.create", "actor": "user_1836018e74e04b93be8414f2f27247d4@example.com", "resource": "todo", "resource_id": 43, "status": "ok", "details": {"title": "todo1", "is_done": false}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.users.list", "actor": "admin@example.com", "resource": "user", "resource_id": null, "status": "ok", "details": {"count": 215, "status_filter": null}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 12}}
+{"event": "auth.register", "actor": "batch1_c30b8704580242d5ae5dee023342dc1f@example.com", "resource": "user", "resource_id": 216, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch1_c30b8704580242d5ae5dee023342dc1f@example.com", "resource": "password_entry", "resource_id": 110, "status": "ok", "details": {"row_number": 1, "status": "created"}}
+{"event": "password.batch_import.row", "actor": "batch1_c30b8704580242d5ae5dee023342dc1f@example.com", "resource": "password_entry", "resource_id": 110, "status": "ok", "details": {"row_number": 2, "status": "updated"}}
+{"event": "auth.register", "actor": "batch2_166d45a0e1104ffb8a3fee70fea2dd11@example.com", "resource": "user", "resource_id": 217, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch2_166d45a0e1104ffb8a3fee70fea2dd11@example.com", "resource": "password_entry", "resource_id": 111, "status": "ok", "details": {"row_number": 2, "status": "created"}}
+{"event": "auth.register", "actor": "batch3_da25e2795e334081981a35f6ef5c0edb@example.com", "resource": "user", "resource_id": 218, "status": "ok", "details": {}}
+{"event": "password.batch_import.row", "actor": "batch3_da25e2795e334081981a35f6ef5c0edb@example.com", "resource": "password_entry", "resource_id": 112, "status": "ok", "details": {"row_number": 2, "status": "created"}}
+{"event": "auth.register", "actor": "secretless_8cde09154aee46ea873a5cf0789d39e8@example.com", "resource": "user", "resource_id": 219, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "secretless_8cde09154aee46ea873a5cf0789d39e8@example.com", "resource": "password_entry", "resource_id": 113, "status": "ok", "details": {"title": "t"}}
+{"event": "auth.password_reset.confirm", "actor": "reset-target_8802466bf1024217854107aa0efe792d@example.com", "resource": "reset_token", "resource_id": 11, "status": "ok", "details": {}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.config.update", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"key": "hotfix_b7f93649750d4815b47f30b38fefd332"}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 13}}
+{"event": "auth.register", "actor": "notesp0_034e180c9c6e4fab8907ba2459e10945@example.com", "resource": "user", "resource_id": 221, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "notesp0_034e180c9c6e4fab8907ba2459e10945@example.com", "resource": "notebook", "resource_id": 31, "status": "ok", "details": {"title": "Work"}}
+{"event": "folder.create", "actor": "notesp0_034e180c9c6e4fab8907ba2459e10945@example.com", "resource": "folder", "resource_id": 28, "status": "ok", "details": {"title": "Project A", "notebook_id": 31}}
+{"event": "note.create", "actor": "notesp0_034e180c9c6e4fab8907ba2459e10945@example.com", "resource": "note", "resource_id": 94, "status": "ok", "details": {"title": "Plan", "notebook_id": 31, "folder_id": 28}}
+{"event": "note.update", "actor": "notesp0_034e180c9c6e4fab8907ba2459e10945@example.com", "resource": "note", "resource_id": 94, "status": "ok", "details": {"title": "Plan v2", "notebook_id": 31, "folder_id": 28}}
+{"event": "note.move", "actor": "notesp0_034e180c9c6e4fab8907ba2459e10945@example.com", "resource": "note", "resource_id": 94, "status": "ok", "details": {"notebook_id": 31, "folder_id": null}}
+{"event": "note.delete", "actor": "notesp0_034e180c9c6e4fab8907ba2459e10945@example.com", "resource": "note", "resource_id": 94, "status": "ok", "details": {}}
+{"event": "note.restore", "actor": "notesp0_034e180c9c6e4fab8907ba2459e10945@example.com", "resource": "note", "resource_id": 94, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "scope_ab3a57b7d4cc459ba94a98eb3fcab335@example.com", "resource": "user", "resource_id": 222, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "scope_ab3a57b7d4cc459ba94a98eb3fcab335@example.com", "resource": "notebook", "resource_id": 32, "status": "ok", "details": {"title": "Personal"}}
+{"event": "folder.create", "actor": "scope_ab3a57b7d4cc459ba94a98eb3fcab335@example.com", "resource": "folder", "resource_id": 29, "status": "ok", "details": {"title": "Ideas", "notebook_id": 32}}
+{"event": "note.create", "actor": "scope_ab3a57b7d4cc459ba94a98eb3fcab335@example.com", "resource": "note", "resource_id": 95, "status": "ok", "details": {"title": "Global note", "notebook_id": null, "folder_id": null}}
+{"event": "note.create", "actor": "scope_ab3a57b7d4cc459ba94a98eb3fcab335@example.com", "resource": "note", "resource_id": 96, "status": "ok", "details": {"title": "Notebook note", "notebook_id": 32, "folder_id": 29}}
+{"event": "folder.delete", "actor": "scope_ab3a57b7d4cc459ba94a98eb3fcab335@example.com", "resource": "folder", "resource_id": 29, "status": "ok", "details": {}}
+{"event": "folder.restore", "actor": "scope_ab3a57b7d4cc459ba94a98eb3fcab335@example.com", "resource": "folder", "resource_id": 29, "status": "ok", "details": {}}
+{"event": "notebook.update", "actor": "scope_ab3a57b7d4cc459ba94a98eb3fcab335@example.com", "resource": "notebook", "resource_id": 32, "status": "ok", "details": {"title": "Personal 2"}}
+{"event": "notebook.delete", "actor": "scope_ab3a57b7d4cc459ba94a98eb3fcab335@example.com", "resource": "notebook", "resource_id": 32, "status": "ok", "details": {}}
+{"event": "notebook.restore", "actor": "scope_ab3a57b7d4cc459ba94a98eb3fcab335@example.com", "resource": "notebook", "resource_id": 32, "status": "ok", "details": {}}
+{"event": "auth.register", "actor": "syncp0_667620150aef45edadbb34b44a898a18@example.com", "resource": "user", "resource_id": 223, "status": "ok", "details": {}}
+{"event": "notebook.create", "actor": "syncp0_667620150aef45edadbb34b44a898a18@example.com", "resource": "notebook", "resource_id": 33, "status": "ok", "details": {"title": "Sync Work"}}
+{"event": "folder.create", "actor": "syncp0_667620150aef45edadbb34b44a898a18@example.com", "resource": "folder", "resource_id": 30, "status": "ok", "details": {"title": "Sync Folder", "notebook_id": 33}}
+{"event": "note.create", "actor": "syncp0_667620150aef45edadbb34b44a898a18@example.com", "resource": "note", "resource_id": 97, "status": "ok", "details": {"title": "Sync Note", "notebook_id": 33, "folder_id": 30}}
+{"event": "sync.push", "actor": "syncp0_667620150aef45edadbb34b44a898a18@example.com", "resource": "sync", "resource_id": null, "status": "ok", "details": {"password_entries": "<redacted>", "notebooks": 1, "folders": 1, "notes": 1, "todos": 0}}
+{"event": "auth.register", "actor": "pw_74b1914b70df4b8ab8afda53e67fb9fd@example.com", "resource": "user", "resource_id": 224, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "pw_74b1914b70df4b8ab8afda53e67fb9fd@example.com", "resource": "password_entry", "resource_id": 114, "status": "ok", "details": {"title": "GitHub"}}
+{"event": "password.create", "actor": "pw_74b1914b70df4b8ab8afda53e67fb9fd@example.com", "resource": "password_entry", "resource_id": 115, "status": "ok", "details": {"title": "Gmail"}}
+{"event": "password.batch_delete", "actor": "pw_74b1914b70df4b8ab8afda53e67fb9fd@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [114], "missing_ids": [999999]}}
+{"event": "auth.register", "actor": "note_a2d5a498b1d548bb9dcd5c792ac4bc81@example.com", "resource": "user", "resource_id": 225, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "note_a2d5a498b1d548bb9dcd5c792ac4bc81@example.com", "resource": "note", "resource_id": 98, "status": "ok", "details": {"title": "Work Plan", "notebook_id": null, "folder_id": null}}
+{"event": "note.create", "actor": "note_a2d5a498b1d548bb9dcd5c792ac4bc81@example.com", "resource": "note", "resource_id": 99, "status": "ok", "details": {"title": "Diary", "notebook_id": null, "folder_id": null}}
+{"event": "note.batch_delete", "actor": "note_a2d5a498b1d548bb9dcd5c792ac4bc81@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [98], "missing_ids": []}}
+{"event": "auth.register", "actor": "todo_af47f5fa41524202a169b76fae58d68c@example.com", "resource": "user", "resource_id": 226, "status": "ok", "details": {}}
+{"event": "todo.create", "actor": "todo_af47f5fa41524202a169b76fae58d68c@example.com", "resource": "todo", "resource_id": 44, "status": "ok", "details": {"title": "Write report", "is_done": false}}
+{"event": "todo.create", "actor": "todo_af47f5fa41524202a169b76fae58d68c@example.com", "resource": "todo", "resource_id": 45, "status": "ok", "details": {"title": "Ship build", "is_done": true}}
+{"event": "todo.toggle", "actor": "todo_af47f5fa41524202a169b76fae58d68c@example.com", "resource": "todo", "resource_id": 44, "status": "ok", "details": {"is_done": true}}
+{"event": "todo.batch_delete", "actor": "todo_af47f5fa41524202a169b76fae58d68c@example.com", "resource": "todo", "resource_id": null, "status": "ok", "details": {"deleted_ids": [44, 45], "missing_ids": []}}
+{"event": "admin.login", "actor": "admin@example.com", "resource": "admin", "resource_id": 1, "status": "ok", "details": {}}
+{"event": "admin.user_status", "actor": "admin@example.com", "resource": "user", "resource_id": 227, "status": "ok", "details": {"is_active": false}}
+{"event": "auth.login", "actor": "disable_33415b2663354e0889ed0a3ee8448c13@example.com", "resource": "user", "resource_id": null, "status": "failed", "details": {}}
+{"event": "auth.register", "actor": "sync_21776d59109e444cb9bf0972132d69ae@example.com", "resource": "user", "resource_id": 228, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "sync_21776d59109e444cb9bf0972132d69ae@example.com", "resource": "password_entry", "resource_id": 116, "status": "ok", "details": {"title": "Secret Item"}}
+{"event": "auth.register", "actor": "route_bdd6c22ea19b4ad8b61245674dbd80fd@example.com", "resource": "user", "resource_id": 229, "status": "ok", "details": {}}
+{"event": "password.create", "actor": "route_bdd6c22ea19b4ad8b61245674dbd80fd@example.com", "resource": "password_entry", "resource_id": 117, "status": "ok", "details": {"title": "Route Check"}}
+{"event": "note.create", "actor": "route_bdd6c22ea19b4ad8b61245674dbd80fd@example.com", "resource": "note", "resource_id": 100, "status": "ok", "details": {"title": "Route Note", "notebook_id": null, "folder_id": null}}
+{"event": "password.batch_delete", "actor": "route_bdd6c22ea19b4ad8b61245674dbd80fd@example.com", "resource": "password_entry", "resource_id": null, "status": "ok", "details": {"deleted_ids": [117], "missing_ids": []}}
+{"event": "note.batch_delete", "actor": "route_bdd6c22ea19b4ad8b61245674dbd80fd@example.com", "resource": "note", "resource_id": null, "status": "ok", "details": {"deleted_ids": [100], "missing_ids": []}}
+{"event": "auth.register", "actor": "user_47198fca01e745b2a10ab70e7f100dee@example.com", "resource": "user", "resource_id": 230, "status": "ok", "details": {}}
+{"event": "note.create", "actor": "user_47198fca01e745b2a10ab70e7f100dee@example.com", "resource": "note", "resource_id": 101, "status": "ok", "details": {"title": "n1", "notebook_id": null, "folder_id": null}}
+{"event": "note.update", "actor": "user_47198fca01e745b2a10ab70e7f100dee@example.com", "resource": "note", "resource_id": 101, "status": "ok", "details": {"title": "n1-updated", "notebook_id": null, "folder_id": null}}
+{"event": "todo.create", "actor": "user_47198fca01e745b2a10ab70e7f100dee@example.com", "resource": "todo", "resource_id": 46, "status": "ok", "details": {"title": "todo1", "is_done": false}}

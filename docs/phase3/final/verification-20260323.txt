@@ -1,0 +1,55 @@
+﻿[TIME] 2026-03-23 07:29:13
+
+[STARTUP_HANDLER_CHECK]
+34: app = FastAPI(title=settings.app_name, lifespan=lifespan)
+
+[BACKEND_TEST]
+..................                                                       [100%]
+============================== warnings summary ===============================
+backend/tests/test_admin.py: 1 warning
+backend/tests/test_batch_import.py: 13 warnings
+backend/tests/test_hotfix_95.py: 10 warnings
+backend/tests/test_notes_p0.py: 43 warnings
+backend/tests/test_phase2_backend.py: 44 warnings
+backend/tests/test_smoke.py: 9 warnings
+  D:\ocean\create_project\win11-productivity-passman\backend\.venv\Lib\site-packages\sqlalchemy\sql\schema.py:3596: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+backend/tests/test_admin.py: 2 warnings
+backend/tests/test_batch_import.py: 5 warnings
+backend/tests/test_hotfix_95.py: 5 warnings
+backend/tests/test_notes_p0.py: 25 warnings
+backend/tests/test_phase2_backend.py: 27 warnings
+backend/tests/test_smoke.py: 4 warnings
+  D:\ocean\create_project\win11-productivity-passman\backend\.venv\Lib\site-packages\jose\jwt.py:311: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    now = timegm(datetime.utcnow().utctimetuple())
+
+backend/tests/test_batch_import.py::test_batch_import_csv_text_raw_body
+  D:\ocean\create_project\win11-productivity-passman\backend\.venv\Lib\site-packages\httpx\_models.py:408: DeprecationWarning: Use 'content=<...>' to upload raw bytes/text content.
+    headers, stream = encode_request(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+
+[ROOT_BUILD]
+
+> win11-productivity-passman@1.0.0 build
+> vite build
+
+node.exe : [33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cj
+s-node-api-deprecated for more details.[39m
+所在位置 行:1 字符: 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Users\18306\AppData\Roaming\ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([33mThe CJS bu...e details.[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[36mvite v5.4.21 [32mbuilding for production...[36m[39m
+transforming...
+[32m鉁?[39m 33 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist-renderer/[22m[32mindex.html                 [39m[1m[2m  0.53 kB[22m[1m[22m[2m 鈹?gzip:  0.36 kB[22m
+[2mdist-renderer/[22m[35massets/index-CN-9QLYT.css  [39m[1m[2m 10.10 kB[22m[1m[22m[2m 鈹?gzip:  2.73 kB[22m
+[2mdist-renderer/[22m[36massets/index-cEAaLISz.js   [39m[1m[2m205.56 kB[22m[1m[22m[2m 鈹?gzip: 63.34 kB[22m
+[32m鉁?built in 419ms[39m
+

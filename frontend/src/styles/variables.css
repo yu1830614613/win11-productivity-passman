@@ -1,0 +1,138 @@
+/* Standard Design System Tokens */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* ── 默认主题 (Warm) ── */
+  --color-sidebar-bg:   #2c3e50;
+  --color-primary:      #2c3e50;
+  --color-secondary:    #546e7a;
+  --color-sidebar-text: #ffffff;
+  --color-sidebar-hover: rgba(255, 255, 255, 0.1);
+
+  --color-cta:          #6d4c41;
+  --color-cta-hover:    #5d4037;
+  --color-text-on-cta:  #fff8f1;
+
+  --color-background:   #fefefe;
+  --color-surface:      #f7f4f1;
+  --color-surface-2:    #efe9e2;
+
+  --color-border:       #e0d6ce;
+  --color-border-strong:#c5b9ae;
+
+  --color-text:         #2c2937;
+  --color-text-muted:   #7d6e63;
+
+  /* 功能色 */
+  --color-danger:       #c0392b;
+  --color-success:      #2e7d52;
+  --color-warn:         #d4840a;
+
+  /* ── 字体大小基准 ── */
+  --font-size-base: 14px;
+
+  /* ── 字体 ── */
+  --font-heading: 'Caveat', 'Segoe UI', sans-serif;
+  --font-body:    'Quicksand', 'Segoe UI', system-ui, sans-serif;
+  --font-mono:    'Fira Code', 'Cascadia Code', monospace;
+
+  /* ── 间距 ── */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  32px;
+  --space-2xl: 48px;
+
+  /* ── 阴影 ── */
+  --shadow-sm: 0 1px 3px rgba(44, 39, 55, 0.07);
+  --shadow-md: 0 4px 10px rgba(44, 39, 55, 0.10);
+  --shadow-lg: 0 10px 24px rgba(44, 39, 55, 0.13);
+  --shadow-xl: 0 20px 40px rgba(44, 39, 55, 0.15);
+
+  /* ── 圆角 ── */
+  --radius-sm:   3px;
+  --radius-md:   6px;
+  --radius-lg:   10px;
+  --radius-xl:   16px;
+  --radius-full: 9999px;
+
+  /* ── 过渡 ── */
+  --transition-fast:   150ms ease;
+  --transition-normal: 260ms ease;
+}
+
+/* ── 主题: 纯白明亮 (Light) ── */
+:root[data-theme="light"] {
+  --color-sidebar-bg:   #ffffff;
+  --color-primary:      #202124;
+  --color-secondary:    #f1f3f4;
+  --color-sidebar-text: #202124;
+  --color-sidebar-hover: rgba(0, 0, 0, 0.05);
+
+  --color-cta:          #1a73e8;
+  --color-cta-hover:    #1557b0;
+  --color-text-on-cta:  #ffffff;
+
+  --color-background:   #f8f9fa;
+  --color-surface:      #ffffff;
+  --color-surface-2:    #f1f3f4;
+
+  --color-border:       #dadce0;
+  --color-border-strong:#bdc1c6;
+
+  --color-text:         #202124;
+  --color-text-muted:   #5f6368;
+}
+
+/* ── 主题: 深邃暗黑 (Dark) ── */
+:root[data-theme="dark"] {
+  --color-sidebar-bg:   #1a1b1e;
+  --color-primary:      #2c2e33;
+  --color-secondary:    #373a40;
+  --color-sidebar-text: #e9ecef;
+  --color-sidebar-hover: rgba(255, 255, 255, 0.1);
+
+  --color-cta:          #339af0;
+  --color-cta-hover:    #228be6;
+  --color-text-on-cta:  #ffffff;
+
+  --color-background:   #141517;
+  --color-surface:      #25262b;
+  --color-surface-2:    #2c2e33;
+
+  --color-border:       #373a40;
+  --color-border-strong:#5c5f66;
+
+  --color-text:         #c1c2c5;
+  --color-text-muted:   #909296;
+}
+
+/* ── 主题: 森林护眼 (Forest) ── */
+:root[data-theme="forest"] {
+  --color-sidebar-bg:   #2b3a31;
+  --color-primary:      #405448;
+  --color-secondary:    #405448;
+  --color-sidebar-text: #eaf1ec;
+  --color-sidebar-hover: rgba(255, 255, 255, 0.1);
+
+  --color-cta:          #4a7c59;
+  --color-cta-hover:    #3e684a;
+  --color-text-on-cta:  #ffffff;
+
+  --color-background:   #f1f5f2;
+  --color-surface:      #e8efe9;
+  --color-surface-2:    #dfebdf;
+
+  --color-border:       #cbdcce;
+  --color-border-strong:#b0c5b3;
+
+  --color-text:         #2d3f32;
+  --color-text-muted:   #68826d;
+}
+
+/* ── 字号枚举 ── */
+:root[data-font-size="small"] { --font-size-base: 13px; }
+:root[data-font-size="medium"] { --font-size-base: 15px; }
+:root[data-font-size="large"] { --font-size-base: 17px; }
+:root[data-font-size="xlarge"] { --font-size-base: 19px; }

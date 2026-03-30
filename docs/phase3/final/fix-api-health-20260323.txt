@@ -1,0 +1,4 @@
+﻿[TIME] 2026-03-23 07:46:15
+[CHECK] /health => 200
+[CHECK] /api/health => 200
+[CHANGE] Added @app.get('/api/health') in backend/app/main.py

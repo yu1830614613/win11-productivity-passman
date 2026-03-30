@@ -1,0 +1,103 @@
+/* src/styles/modules/lists.css */
+
+/* ── Utility Layout ── */
+.native-form-content { width: 100%; padding: 40px 32px; }
+.native-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+.field-group.full-width { grid-column: 1 / -1; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.actions.top-actions {
+  margin-top: 0; margin-bottom: 24px;
+  position: sticky; top: 0; z-index: 15;
+  padding: 16px 0;
+  background: var(--bg-page);
+  border-bottom: 1px solid transparent;
+}
+.list-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--clr-muted); font-size: 13px; margin: 0 0 16px; flex-wrap: wrap; }
+
+/* ── Pager ── */
+.pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+.pager-actions { display: flex; gap: 8px; align-items: center; }
+.pager-total { font-size: 13px; color: var(--clr-muted); font-weight: 500; }
+.pager-state { padding: 6px 12px; border-radius: var(--radius-sm); border: 1px solid var(--clr-border); background: var(--clr-surface-2); font-size: 13px; font-weight: 600; }
+
+/* ── Lists & Grids ── */
+.list { display: grid; gap: 16px; }
+.grid { display: grid; gap: 24px; }
+.grid.two { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+
+/* ── Category Chips ── */
+.category-chips, .quick-categories { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.chip { 
+  border-radius: var(--radius-md); 
+  padding: 6px 14px; 
+  background: var(--clr-surface-2); 
+  border: 1px solid var(--clr-border); 
+  font-size: 13px; 
+  font-weight: 600; 
+  color: var(--clr-muted); 
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.chip:hover { background: var(--clr-surface-3); color: var(--clr-text); border-color: var(--clr-border-hover); }
+.chip.active { background: var(--clr-text); border-color: var(--clr-text); color: #fff; }
+
+/* ── Sync Page ── */
+.sync-hero {
+  display: flex; align-items: center; gap: 20px;
+  padding: 32px;
+  border-radius: var(--radius-xl);
+  background: var(--clr-surface-2);
+  border: 1px solid var(--clr-border);
+  margin-bottom: 24px;
+}
+.sync-status-ring {
+  width: 72px; height: 72px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 4px solid var(--clr-border); flex-shrink: 0;
+  background: var(--clr-surface); color: var(--clr-muted);
+}
+.sync-status-ring.success { border-color: var(--clr-success); color: var(--clr-success); }
+.sync-status-ring.danger { border-color: var(--clr-danger); color: var(--clr-danger); }
+
+.sync-status-text { font-size: 20px; font-weight: 700; margin-bottom: 4px; font-family: var(--font-display); }
+.sync-details { padding: 24px; border-radius: var(--radius-xl); background: var(--clr-surface); border: 1px solid var(--clr-border); display: grid; gap: 16px; box-shadow: var(--shadow-sm); }
+
+/* ── Admin Page ── */
+.config-item {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 20px; border-radius: var(--radius-lg);
+  background: var(--clr-surface-2); border: 1px solid var(--clr-border);
+}
+.config-item-icon {
+  width: 40px; height: 40px; border-radius: var(--radius-md);
+  background: var(--clr-surface); border: 1px solid var(--clr-border);
+  display: grid; place-items: center; color: var(--clr-text); flex-shrink: 0;
+}
+.config-item-label { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+.config-item-desc { font-size: 13px; color: var(--clr-muted); line-height: 1.5; }
+
+/* Toggle Button */
+.toggle-btn {
+  position: relative; width: 44px; height: 24px;
+  border-radius: 999px; background: var(--color-border-strong);
+  border: none !important; padding: 0 !important;
+  cursor: pointer; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.toggle-btn.active { background: var(--color-cta); }
+.toggle-knob {
+  position: absolute; top: 2px; left: 2px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: #fff; transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+.toggle-btn.active .toggle-knob { transform: translateX(20px); }
+
+/* ── Todos Adjustments ── */
+.todo-done .card-name { text-decoration: line-through; color: var(--clr-muted); }
+.todo-overdue { border-color: #fca5a5 !important; background: #fff1f2 !important; }
+.todo-overdue .cardhead::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 4px; border-radius: var(--radius-xl) 0 0 var(--radius-xl); background: var(--clr-danger);
+}
+.card.todo-card { position: relative; overflow: hidden; }

@@ -1,0 +1,2 @@
+{"event": "admin.users.list", "actor": "admin@example.com", "resource": "user", "resource_id": null, "status": "ok", "details": {"count": 1, "status_filter": null}}
+{"event": "admin.config.list", "actor": "admin@example.com", "resource": "system_config", "resource_id": null, "status": "ok", "details": {"count": 3}}

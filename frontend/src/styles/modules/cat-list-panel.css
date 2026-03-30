@@ -1,0 +1,387 @@
+/* src/styles/modules/cat-list-panel.css
+   合并的分类树 + 列表面板样式
+   严格使用 variables.css 中定义的变量
+*/
+
+/* ─────────────────────────────────────────────
+   主容器
+───────────────────────────────────────────── */
+.cat-list-panel {
+  width: 265px;
+  min-width: 220px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+/* ─── 顶部搜索框 ─── */
+.cat-list-header {
+  padding: 8px;
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+  background: var(--color-surface);
+}
+
+.cat-list-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cat-search-icon {
+  position: absolute;
+  left: 9px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.cat-search-input {
+  width: 100%;
+  padding: 6px 28px 6px 30px;
+  font-size: 0.83rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  color: var(--color-text);
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  box-shadow: none;
+}
+
+.cat-search-input:focus {
+  border-color: var(--color-cta);
+  box-shadow: 0 0 0 2px rgba(9, 132, 227, 0.1);
+}
+
+.cat-search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.cat-search-clear {
+  position: absolute;
+  right: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border-radius: 50%;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.cat-search-clear:hover {
+  background: var(--color-border);
+  color: var(--color-text);
+}
+
+/* ─── 搜索结果区 ─── */
+.cat-search-results {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+.cat-search-hint {
+  padding: 5px 12px;
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ─── 树滚动区域 ─── */
+.cat-tree-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+/* ─── 树节点组 ─── */
+.cat-tree-group {
+  user-select: none;
+}
+
+/* ─── 分类/文件夹行 ─── */
+.cat-tree-folder {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  cursor: pointer;
+  font-size: 0.855rem;
+  font-weight: 500;
+  color: var(--color-text);
+  border-left: 2px solid transparent;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 1px 4px 1px 0;
+}
+
+.cat-tree-folder:hover {
+  background: rgba(45, 52, 54, 0.05);
+}
+
+.cat-tree-folder.selected {
+  background: rgba(9, 132, 227, 0.09);
+  border-left-color: var(--color-cta);
+  color: var(--color-cta);
+  font-weight: 600;
+}
+
+.cat-tree-folder.drag-over {
+  background: rgba(9, 132, 227, 0.14);
+  border-left-color: var(--color-cta);
+  outline: 1.5px dashed rgba(9, 132, 227, 0.5);
+  outline-offset: -1px;
+}
+
+.cat-tree-chevron {
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.cat-tree-icon {
+  display: flex;
+  align-items: center;
+  color: var(--color-cta);
+  flex-shrink: 0;
+}
+
+.cat-tree-folder.selected .cat-tree-icon {
+  color: var(--color-cta);
+}
+
+.cat-tree-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cat-tree-badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background: var(--color-border);
+  border-radius: 999px;
+  padding: 1px 5px;
+  flex-shrink: 0;
+  min-width: 18px;
+  text-align: center;
+}
+
+.cat-tree-folder.selected .cat-tree-badge {
+  background: rgba(9, 132, 227, 0.15);
+  color: var(--color-cta);
+}
+
+/* ─── 树展开子区 ─── */
+.cat-tree-items {
+  /* 子项 padding 由 JS paddingLeft 控制 */
+}
+
+/* ─── 空内容提示 ─── */
+.cat-tree-empty {
+  font-size: 0.76rem;
+  color: var(--color-text-muted);
+  padding: 4px 0 6px;
+  font-style: italic;
+  opacity: 0.65;
+}
+
+.cat-empty-tip {
+  font-size: 0.79rem;
+  color: var(--color-text-muted);
+  padding: 24px 16px;
+  text-align: center;
+  opacity: 0.55;
+  line-height: 1.6;
+}
+
+/* ─── 条目行 ─── */
+.cat-item-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  border-left: 2px solid transparent;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 1px 4px 1px 0;
+}
+
+.cat-item-row:hover {
+  background: rgba(45, 52, 54, 0.04);
+}
+
+.cat-item-row.active {
+  background: rgba(9, 132, 227, 0.07);
+  border-left-color: var(--color-cta);
+}
+
+.cat-item-icon {
+  display: flex;
+  align-items: center;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.cat-item-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.cat-item-name {
+  font-size: 0.81rem;
+  font-weight: 500;
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+  line-height: 1.4;
+}
+
+.cat-item-row.active .cat-item-name {
+  color: var(--color-cta);
+  font-weight: 600;
+}
+
+.cat-item-sub {
+  font-size: 0.71rem;
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+  line-height: 1.3;
+}
+
+/* ─── 底部工具栏 ─── */
+.cat-list-footer {
+  display: flex;
+  gap: 6px;
+  padding: 7px 8px;
+  border-top: 1px solid var(--color-border);
+  flex-shrink: 0;
+  background: var(--color-surface);
+}
+
+.cat-footer-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 6px;
+  font-size: 0.77rem;
+  font-weight: 500;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.cat-footer-btn:hover {
+  border-color: var(--color-border-strong);
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.cat-footer-btn.primary {
+  background: var(--color-cta);
+  border-color: var(--color-cta);
+  color: var(--color-text-on-cta);
+  font-weight: 600;
+}
+
+.cat-footer-btn.primary:hover {
+  background: var(--color-cta-hover);
+  border-color: var(--color-cta-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ─── 字段标签 ─── */
+.field-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 6px;
+}
+
+/* ─── 右键菜单重写（覆盖 components.css 的旧版） ─── */
+.context-menu {
+  position: fixed;
+  z-index: 10000;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg), 0 2px 8px rgba(45, 52, 54, 0.08);
+  padding: 4px;
+  min-width: 178px;
+  animation: ctxMenuIn 110ms ease;
+}
+
+@keyframes ctxMenuIn {
+  from { opacity: 0; transform: scale(0.97) translateY(-3px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.context-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.84rem;
+  color: var(--color-text);
+  transition: background var(--transition-fast);
+}
+
+.context-menu-item:hover {
+  background: var(--color-surface);
+}
+
+.context-menu-item.danger {
+  color: var(--color-danger);
+}
+
+.context-menu-item.danger:hover {
+  background: rgba(214, 48, 49, 0.05);
+}
+
+.context-menu-divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: 3px 8px;
+}
+
+/* ─── Dialog 输入框自动 focus 样式 ─── */
+.dialog-modal input {
+  margin-top: 10px;
+  width: 100%;
+  padding: 9px 12px;
+}

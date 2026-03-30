@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Win11 Passman - Light Wireframe v2</title>
+  <style>
+    :root{--bg:#f5f7fb;--panel:#fff;--line:#e6ebf2;--txt:#1f2937;--muted:#667085;--blue:#2563eb;--blue-weak:#eef4ff;--green:#16a34a;--danger:#dc2626}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);font-family:"Segoe UI","Microsoft YaHei UI",sans-serif;color:var(--txt)}
+    .wrap{padding:20px 24px}
+    .head{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+    .h1{font-size:26px;font-weight:700}
+    .sub{color:var(--muted);font-size:14px;margin-top:4px}
+    .tag{font-size:12px;padding:6px 10px;border-radius:999px;background:var(--blue-weak);color:var(--blue);border:1px solid #d9e6ff;margin-left:8px}
+
+    .app{height:980px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:68px 260px 1fr}
+
+    /* rail */
+    .rail{background:#fbfcff;border-right:1px solid var(--line);padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:10px}
+    .dot{width:38px;height:38px;border-radius:10px;background:#edf2ff;border:1px solid #dbe6ff}
+    .dot.active{background:#e6efff;border-color:#bfd4ff;position:relative}
+    .dot.active::before{content:"";position:absolute;left:-8px;top:8px;bottom:8px;width:3px;border-radius:3px;background:#2b6bf3}
+
+    /* page menu */
+    .menu{border-right:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+    .menu-head{padding:16px;border-bottom:1px solid var(--line)}
+    .menu-head h3{margin:0 0 4px;font-size:16px}
+    .search{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:#98a2b3;background:#fafbff}
+    .menu-list{padding:12px;display:grid;gap:8px}
+    .item{padding:10px 12px;border-radius:10px;border:1px solid transparent;color:#344054;background:transparent}
+    .item.active{background:#eef4ff;border-color:#d8e7ff;color:#1d4ed8;font-weight:600}
+
+    /* workspace */
+    .work{display:grid;grid-template-rows:56px 1fr}
+    .topbar{border-bottom:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+    .actions{display:flex;gap:8px}
+    .btn{padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:13px}
+    .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+
+    .main{display:grid;grid-template-columns:420px 1fr;background:var(--bg)}
+    .list{border-right:1px solid var(--line);background:#fff;display:grid;grid-template-rows:auto 1fr auto}
+    .list-toolbar{padding:12px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 110px;gap:8px}
+    .inp,.sel{border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px 10px;font-size:13px;color:#98a2b3}
+    .rows{padding:10px;display:grid;gap:8px;overflow:auto}
+    .row{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}
+    .row.active{border-color:#b9d3ff;background:#f7faff}
+    .r1{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+    .r2{font-size:12px;color:var(--muted)}
+    .pager{padding:10px 12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+
+    .detail{padding:16px 18px;background:#fff}
+    .title{font-size:24px;font-weight:700;margin-bottom:14px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .field{border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:#98a2b3;background:#fff;font-size:13px}
+    .field.full{grid-column:1 / -1;min-height:120px}
+    .quick{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+    .pill{padding:7px 10px;border:1px solid #dbe6ff;background:#f3f8ff;color:#2454c6;border-radius:999px;font-size:12px}
+    .status{margin-top:16px;border:1px solid #d9efdf;background:#f3fcf6;color:#166534;border-radius:10px;padding:10px 12px;font-size:13px}
+
+    .judge{margin-top:12px;border:1px dashed #cfd8e6;background:#f8fbff;border-radius:10px;padding:12px}
+    .judge h4{margin:0 0 8px;font-size:14px}
+    .judge li{font-size:13px;color:#475467;line-height:1.7}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="h1">Win11 Passman（白色方案 · 布局重构 v2）</div>
+        <div class="sub">从“生硬三栏”改为：左侧功能导航 + 中间任务列表 + 右侧上下文编辑（主次更清晰）</div>
+      </div>
+      <div>
+        <span class="tag">C/S 桌面习惯</span>
+        <span class="tag">中文办公场景</span>
+        <span class="tag">高频操作就近</span>
+      </div>
+    </div>
+
+    <div class="app">
+      <div class="rail">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+
+      <div class="menu">
+        <div class="menu-head">
+          <h3>密码库</h3>
+          <div style="color:#667085;font-size:12px">先筛选，再处理；减少来回跳转</div>
+          <div class="search">搜索条目名称 / 账号 / 网址</div>
+        </div>
+        <div class="menu-list">
+          <div class="item active">全部（218）</div>
+          <div class="item">工作（72）</div>
+          <div class="item">个人（54）</div>
+          <div class="item">财务（23）</div>
+          <div class="item">开发（41）</div>
+          <div class="item">高风险提醒（6）</div>
+        </div>
+      </div>
+
+      <div class="work">
+        <div class="topbar">
+          <div style="font-size:14px;color:#344054">密码库 / 工作 / GitHub 企业账号</div>
+          <div class="actions">
+            <button class="btn">批量复制</button>
+            <button class="btn">批量删除</button>
+            <button class="btn">导入 CSV</button>
+            <button class="btn primary">+ 新增条目</button>
+          </div>
+        </div>
+
+        <div class="main">
+          <div class="list">
+            <div class="list-toolbar">
+              <div class="inp">快速筛选：最近修改 / 弱密码 / 重复账号</div>
+              <div class="sel">每页 10 条</div>
+            </div>
+            <div class="rows">
+              <div class="row active"><div class="r1"><b>GitHub 企业账号</b><span style="color:#16a34a">已同步</span></div><div class="r2">admin@corp.cn · 2分钟前更新</div></div>
+              <div class="row"><div class="r1"><b>飞书管理后台</b><span style="color:#16a34a">已同步</span></div><div class="r2">ops@corp.cn · 5分钟前更新</div></div>
+              <div class="row"><div class="r1"><b>阿里云控制台</b><span style="color:#ca8a04">待同步</span></div><div class="r2">cloud@corp.cn · 12分钟前更新</div></div>
+              <div class="row"><div class="r1"><b>企业微信管理</b><span style="color:#dc2626">弱密码</span></div><div class="r2">security@corp.cn · 1天前更新</div></div>
+            </div>
+            <div class="pager"><span>第 1 / 22 页</span><span>共 218 条</span></div>
+          </div>
+
+          <div class="detail">
+            <div class="title">GitHub 企业账号</div>
+            <div class="grid">
+              <div class="field">账号：admin@corp.cn</div>
+              <div class="field">密码：••••••••••••  [显示/隐藏]</div>
+              <div class="field">网址：https://github.com</div>
+              <div class="field">分类：工作</div>
+              <div class="field full">备注：用于 CI/CD 仓库管理，建议每 30 天轮换一次。</div>
+            </div>
+            <div class="quick">
+              <span class="pill">一键复制账号密码</span>
+              <span class="pill">生成强密码</span>
+              <span class="pill">保存并同步</span>
+              <span class="pill" style="border-color:#ffd5d5;background:#fff5f5;color:#b42318">删除条目</span>
+            </div>
+            <div class="status">本地已保存 · 云端同步成功（18:23:17）</div>
+
+            <div class="judge">
+              <h4>本次修正（针对你的反馈）</h4>
+              <ul>
+                <li>改成白色基调，减少压抑感，符合办公软件视觉预期。</li>
+                <li>不再“硬三栏平均分”，改为 <b>68 / 260 / 自适应</b>，主编辑区占比最大。</li>
+                <li>把高频动作放到右上工具区与详情区，减少鼠标移动路径。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
