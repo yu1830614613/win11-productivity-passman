@@ -264,6 +264,7 @@ export const api = {
       return raw.startsWith('/') ? `${origin}${raw}` : `${API_BASE_URL}/${raw.replace(/^\/+/, '')}`
     },
   },
+  search: async (q) => request(`/search?q=${encodeURIComponent(q)}`),
   auth: {
     remembered: () => readRememberedAuth(),
     saveRemembered: ({ identifier = '', rememberAccount = false, staySignedIn = true } = {}) => {
@@ -378,12 +379,30 @@ export const api = {
         previewUrl: toAbsoluteApiUrl(item.url),
       })),
       upload: async (noteId, file) => {
+        let finalNoteId = noteId
+        // If it's a local offline note, we MUST create it on the backend FIRST before uploading attachments
+        // Otherwise the backend will reject with Validation Failed (422) since it expects an integer/UUID
+        if (String(noteId).startsWith('local_')) {
+          const item = getLocalItems('notes').find(i => i.id === noteId)
+          if (!item) throw new Error('附着的本地笔记记录被意外丢失，拒绝上传！')
+          
+          const apiData = uiNoteToApi(item)
+          const res = await request('/notes', { method: 'POST', body: JSON.stringify(apiData) })
+          const uiRes = noteToUi(res)
+          finalNoteId = uiRes.id
+          
+          const updatedLocal = getLocalItems('notes').map(i => i.id === noteId ? { ...uiRes, _dirty: false } : i)
+          setLocalItems('notes', updatedLocal)
+        }
+        
         const formData = new FormData()
         formData.append('file', file)
-        const res = await request(`/notes/${noteId}/attachments`, { method: 'POST', body: formData })
+        const res = await request(`/notes/${finalNoteId}/attachments`, { method: 'POST', body: formData })
+        
         return {
           ...noteAttachmentToUi(res),
           previewUrl: toAbsoluteApiUrl(res.url),
+          newNoteId: finalNoteId !== noteId ? finalNoteId : undefined
         }
       },
       remove: async (noteId, attachmentId) => request(`/notes/${noteId}/attachments/${attachmentId}`, { method: 'DELETE' }),

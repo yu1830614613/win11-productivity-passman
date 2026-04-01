@@ -798,6 +798,22 @@ def restore_note(item_id: int, user=Depends(get_current_user), db: Session = Dep
     return _note_out(row)
 
 
+@app.get('/api/search')
+def global_search(q: str = Query(''), user=Depends(get_current_user), db: Session = Depends(get_db)):
+    if not q:
+        return {'passwords': [], 'notes': [], 'todos': []}
+    
+    passwords = service.list_passwords(db, user.id, query=q)
+    notes = service.list_notes(db, user.id, query=q)
+    todos = service.list_todos(db, user.id, query=q)
+    
+    return {
+        'passwords': [_password_out(x) for x in passwords[:10]],
+        'notes': [_note_out(x) for x in notes[:10]],
+        'todos': [_todo_out(x) for x in todos[:10]]
+    }
+
+
 @app.put('/api/notes/{item_id}/move', response_model=schemas.NoteOut)
 def move_note(item_id: int, payload: schemas.NoteUpdate, user=Depends(get_current_user), db: Session = Depends(get_db)):
     row = db.get(models.Note, item_id)

@@ -3,8 +3,17 @@ import React, { useEffect } from 'react'
 export function DialogModal({ dialog, value, setValue, onCancel, onConfirm }) {
   useEffect(() => {
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') onCancel()
-      if (event.key === 'Enter' && !event.shiftKey) onConfirm()
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        onCancel()
+      }
+      
+      const isInput = document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)
+      
+      if ((event.key === 'Enter' || (event.key === ' ' && !isInput)) && !event.shiftKey) {
+        event.preventDefault()
+        onConfirm()
+      }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)

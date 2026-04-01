@@ -1,13 +1,42 @@
 /* =====================================================
    APP STYLES ENTRY
-   Ultra-Refined Minimalist Light Theme
+   Ultra-Refined Minimalist Light Theme with Tailwind
    ===================================================== */
 @import './styles/variables.css';
 @import './styles/base.css';
 @import './styles/layout.css';
 @import './styles/components.css';
-@import './styles/modules/auth.css';
+
 @import './styles/modules/notes.css';
 @import './styles/modules/lists.css';
 @import './styles/modules/features.css';
 @import './styles/modules/cat-list-panel.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  .asymmetric-shape {
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 40%;
+  }
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: theme('colors.background');
+  color: theme('colors.on-surface');
+}
+
+.font-headline {
+  font-family: 'Manrope', sans-serif;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}

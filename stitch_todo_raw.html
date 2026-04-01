@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Passman AI - 任务编排</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary-fixed": "#0b1c30",
+                        "surface-container-low": "#f2f4f6",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#191c1e",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#0054d6",
+                        "surface-dim": "#d8dadc",
+                        "on-tertiary-fixed": "#351000",
+                        "tertiary-fixed-dim": "#ffb595",
+                        "secondary": "#505f76",
+                        "tertiary": "#9e3d00",
+                        "surface-variant": "#e0e3e5",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffdbcc",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary": "#0052d1",
+                        "on-surface": "#191c1e",
+                        "outline": "#717786",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "primary-container": "#156aff",
+                        "secondary-container": "#d0e1fb",
+                        "on-tertiary-fixed-variant": "#7c2e00",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#fffbff",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#b3c5ff",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c1c6d7",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "secondary-fixed": "#d3e4fe",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-secondary-container": "#54647a",
+                        "surface-container-high": "#e6e8ea",
+                        "on-surface-variant": "#414755",
+                        "surface-container": "#eceef0",
+                        "tertiary-container": "#c64f00",
+                        "on-primary-fixed": "#001849",
+                        "on-primary-fixed-variant": "#003fa4",
+                        "surface": "#f7f9fb",
+                        "background": "#f7f9fb",
+                        "on-primary-container": "#fefcff",
+                        "primary-fixed": "#dae1ff",
+                        "inverse-surface": "#2d3133",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f7f9fb"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        .headline-font { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="text-on-surface selection:bg-secondary-container">
+<!-- SideNavBar Component -->
+<aside class="fixed left-0 top-0 h-full z-40 flex flex-col items-center py-6 h-screen w-20 border-r border-transparent bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-xl font-manrope text-sm tracking-tight">
+<div class="mb-10">
+<span class="text-xl font-bold text-slate-900 dark:text-white">P</span>
+</div>
+<nav class="flex flex-col gap-6 flex-1">
+<button class="flex items-center justify-center w-12 h-12 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-300 scale-95 active:scale-90" title="仪表盘">
+<span class="material-symbols-outlined">dashboard</span>
+</button>
+<button class="flex items-center justify-center w-12 h-12 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-300 scale-95 active:scale-90" title="密码库">
+<span class="material-symbols-outlined">lock</span>
+</button>
+<button class="flex items-center justify-center w-12 h-12 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-300 scale-95 active:scale-90" title="笔记">
+<span class="material-symbols-outlined">description</span>
+</button>
+<!-- Active Tab: 任务 -->
+<button class="flex items-center justify-center w-12 h-12 rounded-xl bg-blue-600/10 text-blue-600 dark:text-blue-400 shadow-[0_0_15px_rgba(0,82,209,0.2)] scale-95 active:scale-90 transition-all duration-300" title="任务">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment</span>
+</button>
+<button class="flex items-center justify-center w-12 h-12 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-300 scale-95 active:scale-90" title="云同步">
+<span class="material-symbols-outlined">sync</span>
+</button>
+</nav>
+<div class="flex flex-col gap-6 mt-auto">
+<button class="flex items-center justify-center w-12 h-12 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-200 transition-all" title="设置">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden border-2 border-white shadow-sm">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="minimalist 3D avatar profile picture of a young professional with clean lighting and neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtaTY-AQmuYp14a6DYeRT0dVr_rzv222AqXbvdcEZlGkOKhhqjcfqpThbtGqu_YqQ9EudEitMXBSqXnJsory0wDxcT33VSQNkAilDrIrRVma2ZAF78t7ggvk57ZltfiEXaJ2YlXbCPYYkohnPM4U-dXu7LryzeI0QYEP_z5Dt0bath01r-Ng7RtVv62_CHtCRQuZoLG38k6BeVJHhUjf6xc-8Vae9Pd9hYuyOTbOM1U215HQmDVjd6hXCEoYLIcWZUAfxbIb3cFw"/>
+</div>
+</div>
+</aside>
+<!-- TopAppBar Component -->
+<header class="fixed top-0 right-0 left-20 z-30 flex justify-between items-center px-8 h-16 bg-white/50 dark:bg-slate-950/50 backdrop-blur-md font-manrope font-semibold text-lg no-border tonal-shift">
+<div class="flex items-center gap-2">
+<span class="text-on-surface">任务编排</span>
+<span class="text-xs font-normal text-outline px-2 py-0.5 bg-surface-container rounded-full">Pro</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container-low border-none rounded-lg text-sm focus:ring-2 focus:ring-primary/20 w-64 transition-all" placeholder="搜索任务或背景..." type="text"/>
+</div>
+<button class="text-slate-400 hover:opacity-80 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-20 mt-16 p-8 min-h-[calc(100vh-4rem)]">
+<div class="max-w-5xl mx-auto">
+<!-- Page Header -->
+<div class="mb-10">
+<h1 class="headline-font text-4xl font-extrabold tracking-tight text-on-surface mb-2">编排新的核心任务</h1>
+<p class="text-outline text-lg font-normal">通过智能拆解与时间锁定，将宏大目标转化为可执行的原子行动。</p>
+</div>
+<!-- Orchestration Grid -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Form Section -->
+<div class="col-span-12 lg:col-span-8">
+<div class="bg-surface-container-lowest/80 backdrop-blur-xl p-8 rounded-xl shadow-sm border border-outline-variant/10">
+<form class="space-y-8">
+<!-- Action Description -->
+<div class="space-y-3">
+<label class="block text-sm font-semibold text-on-surface tracking-wide">主体行动描述</label>
+<input class="w-full bg-surface-container-highest/50 border-none rounded-xl p-4 text-on-surface placeholder:text-outline/50 focus:ring-2 focus:ring-primary/40 transition-all text-lg" placeholder="例如：完成下一季度的市场调研报告初稿" type="text"/>
+</div>
+<!-- Date & Time Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-3">
+<label class="block text-sm font-semibold text-on-surface tracking-wide">截止日期</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">calendar_today</span>
+<input class="w-full bg-surface-container-highest/50 border-none rounded-xl py-4 pl-12 pr-4 text-on-surface focus:ring-2 focus:ring-primary/40 transition-all" type="date"/>
+</div>
+</div>
+<div class="space-y-3">
+<label class="block text-sm font-semibold text-on-surface tracking-wide">到期提醒时刻</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">alarm</span>
+<input class="w-full bg-surface-container-highest/50 border-none rounded-xl py-4 pl-12 pr-4 text-on-surface focus:ring-2 focus:ring-primary/40 transition-all" type="time"/>
+</div>
+</div>
+</div>
+<!-- Breakdown / Context -->
+<div class="space-y-3">
+<label class="block text-sm font-semibold text-on-surface tracking-wide">行动拆解或背景资料</label>
+<textarea class="w-full bg-surface-container-highest/50 border-none rounded-xl p-4 text-on-surface placeholder:text-outline/50 focus:ring-2 focus:ring-primary/40 transition-all resize-none" placeholder="输入相关链接、参考资料或将任务拆解为更小的步骤..." rows="6"></textarea>
+</div>
+<!-- Submit Button -->
+<div class="flex justify-end pt-4">
+<button class="flex items-center gap-2 px-8 py-4 bg-gradient-to-br from-primary to-primary-container text-white font-bold rounded-xl hover:shadow-lg hover:shadow-primary/20 transition-all active:scale-95 group" type="submit">
+<span>登记新行动</span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">send</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Secondary Info Section -->
+<div class="col-span-12 lg:col-span-4 space-y-6">
+<!-- Efficiency Baseline Card -->
+<div class="bg-gradient-to-br from-surface-container-low to-surface-container p-6 rounded-xl border border-outline-variant/10">
+<div class="flex items-center justify-between mb-4">
+<h3 class="headline-font font-bold text-on-surface">效率基准</h3>
+<span class="material-symbols-outlined text-primary">insights</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-end gap-2">
+<span class="text-3xl font-extrabold headline-font">84%</span>
+<span class="text-xs text-outline mb-1">完成率 (过去7天)</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 84%"></div>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">您的专注时间多集中在早间 9:00 - 11:00，建议将复杂核心任务排期在此段。</p>
+</div>
+</div>
+<!-- Recent Actions List -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10">
+<h3 class="headline-font font-bold text-on-surface mb-4">最近行动</h3>
+<div class="space-y-4">
+<div class="flex items-start gap-3 group cursor-pointer">
+<div class="mt-1 w-2 h-2 rounded-full bg-primary flex-shrink-0"></div>
+<div>
+<p class="text-sm font-medium group-hover:text-primary transition-colors">优化AI模型Prompt</p>
+<p class="text-[10px] text-outline uppercase tracking-widest mt-0.5">2小时前 · 已完成</p>
+</div>
+</div>
+<div class="flex items-start gap-3 group cursor-pointer">
+<div class="mt-1 w-2 h-2 rounded-full bg-surface-container-highest flex-shrink-0"></div>
+<div>
+<p class="text-sm font-medium group-hover:text-primary transition-colors">准备周一同步会议</p>
+<p class="text-[10px] text-outline uppercase tracking-widest mt-0.5">昨天 · 待办</p>
+</div>
+</div>
+<div class="flex items-start gap-3 group cursor-pointer">
+<div class="mt-1 w-2 h-2 rounded-full bg-surface-container-highest flex-shrink-0"></div>
+<div>
+<p class="text-sm font-medium group-hover:text-primary transition-colors">更新隐私权政策文档</p>
+<p class="text-[10px] text-outline uppercase tracking-widest mt-0.5">3天前 · 待办</p>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Helper Tooltip (Contextual) -->
+<div class="bg-primary/5 p-4 rounded-xl border border-primary/10 flex gap-3">
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<p class="text-xs text-on-primary-fixed-variant leading-relaxed">
+<span class="font-bold">Passman AI 提示：</span>
+                            您似乎在计划一个大型项目。是否需要我为您自动生成任务子步骤建议？
+                        </p>
+</div>
+</div>
+</div>
+<!-- Footer Baseline Decoration -->
+<div class="mt-16 pt-8 border-t border-outline-variant/10 flex justify-between items-center opacity-40">
+<div class="flex gap-4">
+<span class="text-[10px] font-bold tracking-[0.2em] uppercase">Security Level: Grade A</span>
+<span class="text-[10px] font-bold tracking-[0.2em] uppercase">Cloud Sync: Active</span>
+</div>
+<div class="text-[10px] font-bold tracking-[0.2em] uppercase text-right">
+                    Passman AI Suite © 2024
+                </div>
+</div>
+</div>
+</main>
+<!-- Visual Polish: Ambient background glow -->
+<div class="fixed top-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary/5 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+<div class="fixed bottom-[-5%] left-[10%] w-[30%] h-[30%] bg-secondary-container/20 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+</body></html>

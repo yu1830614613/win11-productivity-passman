@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary-fixed": "#0b1c30",
+              "surface-container-low": "#f2f4f6",
+              "on-tertiary": "#ffffff",
+              "on-background": "#191c1e",
+              "on-secondary-fixed-variant": "#38485d",
+              "on-error-container": "#93000a",
+              "surface-tint": "#0054d6",
+              "surface-dim": "#d8dadc",
+              "on-tertiary-fixed": "#351000",
+              "tertiary-fixed-dim": "#ffb595",
+              "secondary": "#505f76",
+              "tertiary": "#9e3d00",
+              "surface-variant": "#e0e3e5",
+              "on-error": "#ffffff",
+              "tertiary-fixed": "#ffdbcc",
+              "surface-container-highest": "#e0e3e5",
+              "primary": "#0052d1",
+              "on-surface": "#191c1e",
+              "outline": "#717786",
+              "surface-container-lowest": "#ffffff",
+              "inverse-on-surface": "#eff1f3",
+              "primary-container": "#156aff",
+              "secondary-container": "#d0e1fb",
+              "on-tertiary-fixed-variant": "#7c2e00",
+              "on-secondary": "#ffffff",
+              "on-tertiary-container": "#fffbff",
+              "error-container": "#ffdad6",
+              "inverse-primary": "#b3c5ff",
+              "on-primary": "#ffffff",
+              "outline-variant": "#c1c6d7",
+              "primary-fixed-dim": "#b3c5ff",
+              "secondary-fixed": "#d3e4fe",
+              "secondary-fixed-dim": "#b7c8e1",
+              "on-secondary-container": "#54647a",
+              "surface-container-high": "#e6e8ea",
+              "on-surface-variant": "#414755",
+              "surface-container": "#eceef0",
+              "tertiary-container": "#c64f00",
+              "on-primary-fixed": "#001849",
+              "on-primary-fixed-variant": "#003fa4",
+              "surface": "#f7f9fb",
+              "background": "#f7f9fb",
+              "on-primary-container": "#fefcff",
+              "primary-fixed": "#dae1ff",
+              "inverse-surface": "#2d3133",
+              "error": "#ba1a1a",
+              "surface-bright": "#f7f9fb"
+            },
+            fontFamily: {
+              "headline": ["Manrope", "sans-serif"],
+              "body": ["Inter", "sans-serif"],
+              "label": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, #0052d1 0%, #156aff 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- SideNavBar Rail -->
+<aside class="fixed left-0 top-0 h-full z-40 flex flex-col items-center py-6 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-xl h-screen w-20 flex flex-col border-r border-transparent">
+<div class="mb-10 text-xl font-bold text-slate-900 dark:text-white font-headline">
+            P
+        </div>
+<nav class="flex flex-col gap-6 flex-1">
+<!-- 仪表盘 -->
+<button class="flex items-center justify-center w-12 h-12 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-200 transition-all duration-300 scale-95 active:scale-90" title="仪表盘">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+</button>
+<!-- 密码库 -->
+<button class="flex items-center justify-center w-12 h-12 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-200 transition-all duration-300 scale-95 active:scale-90" title="密码库">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+</button>
+<!-- 笔记 -->
+<button class="flex items-center justify-center w-12 h-12 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-200 transition-all duration-300 scale-95 active:scale-90" title="笔记">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</button>
+<!-- 任务 -->
+<button class="flex items-center justify-center w-12 h-12 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-200 transition-all duration-300 scale-95 active:scale-90" title="任务">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+</button>
+<!-- 云端同步 (Active) -->
+<button class="flex items-center justify-center w-12 h-12 rounded-xl bg-blue-600/10 text-blue-600 shadow-[0_0_15px_rgba(0,82,209,0.2)] transition-all duration-300 scale-95 active:scale-90" title="云端同步">
+<span class="material-symbols-outlined" data-icon="sync" style="font-variation-settings: 'FILL' 1;">sync</span>
+</button>
+</nav>
+<div class="flex flex-col gap-6 mt-auto">
+<button class="flex items-center justify-center w-12 h-12 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-200 transition-all duration-300" title="设置">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="professional male portrait with neutral background soft studio lighting for user profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWHXv9mwq8f2SQiC9q2Rx7FhDCwOu_t-28moQS889QZ2y-XFH8SFFa7k5NrIKiOgOSZzNn6fBL7bs82VlTHgiQbFZ54cQJkYpwiTOCvQXLQteAYvSRmRVRWezTBYG8qGvcqOAlbM6Ki-1UWz9G7KL-E4nOGs9hakHd4O3MEBEDvms3clrBif-4vnXP2JBY8pgwoQwxB6Gf4fetLxEGnR-dfoIdpsc3HsDDDfWmm8Hh1-8Bp4tl5MNXQULY2LCX-7dzap-0rLMJpA"/>
+</div>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-20 z-30 flex justify-between items-center px-8 bg-white/50 dark:bg-slate-950/50 backdrop-blur-md w-full h-16">
+<div class="flex items-center gap-4">
+<h1 class="font-headline font-extrabold text-lg tracking-tight text-on-surface">Passman AI Suite</h1>
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest">Cloud Sync</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors" data-icon="notifications">notifications</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</div>
+<div class="h-8 w-px bg-outline-variant/30"></div>
+<div class="flex items-center gap-2 cursor-pointer group">
+<span class="text-sm font-medium text-on-surface-variant group-hover:text-primary transition-colors">系统管理员</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pl-20 pt-16 min-h-screen bg-surface flex flex-col items-center justify-center px-12 pb-20">
+<!-- Status Header Section -->
+<div class="max-w-4xl w-full text-center mb-16">
+<div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-primary/5 mb-8 relative">
+<div class="absolute inset-0 rounded-full border border-primary/20 animate-pulse"></div>
+<span class="material-symbols-outlined text-primary text-5xl" data-icon="cloud_done" style="font-variation-settings: 'FILL' 1;">cloud_done</span>
+</div>
+<h2 class="font-headline text-5xl font-extrabold text-on-surface tracking-tight mb-4">
+                数据库已实时对齐
+            </h2>
+<p class="text-on-surface-variant text-lg font-medium flex items-center justify-center gap-2 opacity-70">
+<span class="material-symbols-outlined text-base" data-icon="schedule">schedule</span>
+                最后同步时间：2026/3/30 16:56:44
+            </p>
+<div class="mt-12 flex flex-col items-center gap-4">
+<button class="bg-gradient-primary text-white px-10 py-4 rounded-xl font-bold text-lg shadow-[0_10px_30px_-10px_rgba(0,82,209,0.5)] hover:shadow-[0_15px_35px_-10px_rgba(0,82,209,0.6)] transition-all duration-300 transform hover:-translate-y-1 active:scale-95 flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="sync">sync</span>
+                    立即全域同步
+                </button>
+<span class="text-xs text-outline font-medium tracking-wide">已连接到全球 12 个边缘节点</span>
+</div>
+</div>
+<!-- Bento Grid Info Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl w-full">
+<!-- Bank Grade Security -->
+<div class="glass-panel p-8 rounded-3xl border border-white/40 shadow-sm flex flex-col items-start gap-4 hover:shadow-xl hover:bg-white/90 transition-all duration-500">
+<div class="w-12 h-12 rounded-2xl bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+</div>
+<div>
+<h3 class="font-headline text-xl font-bold text-on-surface mb-2">银行级安全同步协议</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">
+                        采用端到端 AES-256 军事级加密，所有同步数据在离开您的设备前均已加密。我们从不掌握您的私钥，确保云端数据的绝对隐私。
+                    </p>
+</div>
+</div>
+<!-- Conflict Resolution -->
+<div class="glass-panel p-8 rounded-3xl border border-white/40 shadow-sm flex flex-col items-start gap-4 hover:shadow-xl hover:bg-white/90 transition-all duration-500">
+<div class="w-12 h-12 rounded-2xl bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+</div>
+<div>
+<h3 class="font-headline text-xl font-bold text-on-surface mb-2">冲突消除策略</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">
+                        基于“本地优先”原则的智能同步引擎。在多设备同时修改时，Passman 会自动进行语义化比对，确保您的更改永不丢失并保持版本一致性。
+                    </p>
+</div>
+</div>
+<!-- Streaming Updates -->
+<div class="glass-panel p-8 rounded-3xl border border-white/40 shadow-sm flex flex-col items-start gap-4 hover:shadow-xl hover:bg-white/90 transition-all duration-500">
+<div class="w-12 h-12 rounded-2xl bg-primary-fixed flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+</div>
+<div>
+<h3 class="font-headline text-xl font-bold text-on-surface mb-2">流式自动更新</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">
+                        后台静默同步技术，通过 WebSockets 实现亚秒级状态推送。无需手动干预，所有设备之间的数据变更实时可见，体验流畅无阻。
+                    </p>
+</div>
+</div>
+</div>
+<!-- Decorative Background Element -->
+<div class="fixed -bottom-48 -right-48 w-96 h-96 bg-primary/5 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+<div class="fixed -top-48 -left-24 w-80 h-80 bg-tertiary/5 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+</main>
+</body></html>

@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react'
 import * as Lucide from 'lucide-react'
 import { api } from './api'
-import MarkdownNoteEditor from './MarkdownNoteEditor'
+import WangEditorArea, { WangEditorToolbar } from './MarkdownNoteEditor'
 import ContextMenu from './components/ContextMenu'
 
 const DEFAULT_NOTEBOOK_ID = 'nb_default'
@@ -18,84 +18,50 @@ const readWorkspace = (storageKey) => {
   catch { return emptyWorkspace() }
 }
 
-/* ─── 笔记树节点 ─── */
-function NoteTreeNode({ node, level = 0, expanded, onToggle, selectedId, onSelect, onContextMenu, notes, noteForm, onNoteSelect, onNoteContextMenu, onDragNote, dragOverId, setDragOverId }) {
-  const isExpanded = expanded.has(node.id)
-  const isSelected = selectedId === node.id
-  const isNotebook = node.type === 'notebook'
-  const isDragOver = dragOverId === node.id
-
-  const myNotes = useMemo(() => notes.filter(n =>
-    isNotebook ? (n.notebookId === node.id && !n.folderId) : (n.folderId === node.id)
-  ), [notes, node.id, isNotebook])
-
-  const Icon = isNotebook ? (isExpanded ? Lucide.BookOpen : Lucide.Book) : (isExpanded ? Lucide.FolderOpen : Lucide.Folder)
-
-  return (
-    <div className="cat-tree-group">
-      <div
-        className={`cat-tree-folder${isSelected ? ' selected' : ''}${isDragOver ? ' drag-over' : ''}`}
-        style={{ paddingLeft: level * 14 + 10 }}
-        onClick={() => { onToggle(node.id); onSelect(node) }}
-        onContextMenu={(e) => { e.preventDefault(); e.stopPropagation(); onContextMenu(e, node) }}
-        onDragOver={(e) => { e.preventDefault(); setDragOverId(node.id) }}
-        onDragLeave={() => setDragOverId(null)}
-        onDrop={(e) => { e.preventDefault(); setDragOverId(null); onDragNote(node) }}
-      >
-        <span className="cat-tree-chevron">
-          {isExpanded ? <Lucide.ChevronDown size={12} /> : <Lucide.ChevronRight size={12} />}
-        </span>
-        <span className="cat-tree-icon" style={{ color: isNotebook ? 'var(--color-cta)' : undefined }}>
-          <Icon size={15} />
-        </span>
-        <span className="cat-tree-label truncate">{node.name || node.title || '未命名'}</span>
-        {myNotes.length > 0 && <span className="cat-tree-badge">{myNotes.length}</span>}
-      </div>
-
-      {isExpanded && (
-        <div className="cat-tree-items">
-          {myNotes.length === 0 && (
-            <div className="cat-tree-empty" style={{ paddingLeft: (level + 1) * 14 + 22 }}>暂无笔记，右键新建</div>
-          )}
-          {myNotes.map(note => (
-            <div key={note.id}
-              className={`cat-item-row${noteForm?.id === note.id ? ' active' : ''}`}
-              style={{ paddingLeft: (level + 1) * 14 + 22, cursor: 'grab' }}
-              draggable
-              onDragStart={(e) => { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(note.id)); e.currentTarget.closest('.cat-tree-scroll').__dragNoteId = String(note.id) }}
-              onClick={() => onNoteSelect(note)}
-              onContextMenu={(e) => { e.preventDefault(); e.stopPropagation(); onNoteContextMenu(e, note) }}
-            >
-              <span className="cat-item-icon" style={{ display:'flex', alignItems:'center', gap:2 }}><Lucide.GripVertical size={11} style={{ opacity: 0.3 }}/><Lucide.FileText size={14} /></span>
-              <span className="cat-item-content">
-                <span className="cat-item-name truncate">{note.title || '无标题'}</span>
-                <span className="cat-item-sub truncate">{note.content?.replace(/[#*`>_\[\]!]/g, '').slice(0, 30) || '无内容'}</span>
-              </span>
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  )
-}
-
-
 export default function NotesWorkspace({ notes, setNotes, folders, setFolders, noteForm, setNoteForm, busy, notify, handleError, withBusy, confirmDialog, promptDialog, userKey }) {
   const storageKey = useMemo(() => `${NOTE_STORAGE_PREFIX}${String(userKey || 'guest')}`, [userKey])
   const [workspace, setWorkspace] = useState(emptyWorkspace())
-  const [selectedFolderId, setSelectedFolderId] = useState(DEFAULT_NOTEBOOK_ID)
+  const [activeTab, setActiveTab] = useState('all') // 'all', 'favorites', or folder.id
   const [search, setSearch] = useState('')
   const [contextMenu, setContextMenu] = useState(null)
-  const [expanded, setExpanded] = useState(new Set([DEFAULT_NOTEBOOK_ID]))
+
+  // --- 全选 / 批量删除 ---
+  const [selectedIds, setSelectedIds] = useState(new Set())
+  const [selectMode, setSelectMode] = useState(false)
+
+  // --- 新建文件夹内联输入 ---
+  const [creatingFolder, setCreatingFolder] = useState(false)
+  const [newFolderName, setNewFolderName] = useState('')
+  const newFolderInputRef = useRef(null)
+
   const editorRef = useRef(null)
+  const fileInputRef = useRef(null)
   const autoSaveTimerRef = useRef(null)
   const [saveStatus, setSaveStatus] = useState('')
   const [imageBusy, setImageBusy] = useState(false)
-  const [dragOverId, setDragOverId] = useState(null)
-  const draggingNoteIdRef = useRef(null)
+  const [isPreviewMode, setIsPreviewMode] = useState(false)
+  const [editor, setEditor] = useState(null)
+
+  // 用 ref 保存最新的 noteForm.id，专门解决图片上传闭包捕获旧值问题
+  const noteFormRef = useRef(noteForm)
+  useEffect(() => { noteFormRef.current = noteForm }, [noteForm])
 
   useEffect(() => { setWorkspace(readWorkspace(storageKey)) }, [storageKey])
+  
+  useEffect(() => {
+    return () => {
+      if (editor == null) return
+      editor.destroy()
+      setEditor(null)
+    }
+  }, [editor])
   useEffect(() => { localStorage.setItem(storageKey, JSON.stringify(workspace)) }, [workspace, storageKey])
+
+  // 切换 Tab 时清空多选状态
+  useEffect(() => {
+    setSelectedIds(new Set())
+    setSelectMode(false)
+  }, [activeTab, search])
 
   const noteWithLocation = useMemo(() => notes.map(n => {
     const tags = Array.isArray(n.tags) ? n.tags : []
@@ -104,23 +70,24 @@ export default function NotesWorkspace({ notes, setNotes, folders, setFolders, n
     return { ...n, notebookId: nbTag, folderId: fdTag }
   }), [notes])
 
-  const searchedNotes = useMemo(() => {
-    if (!search.trim()) return noteWithLocation
-    const q = search.trim().toLowerCase()
-    return noteWithLocation.filter(n => [n.title, n.content?.replace(/<[^>]*>/g, '')].join(' ').toLowerCase().includes(q))
-  }, [noteWithLocation, search])
+  const displayedNotes = useMemo(() => {
+    let list = noteWithLocation
+    if (activeTab === 'favorites') {
+      list = list.filter(n => workspace.noteMeta[n.id]?.favorite)
+    } else if (activeTab !== 'all') {
+      list = list.filter(n => n.folderId === activeTab || n.notebookId === activeTab)
+    }
+    if (search.trim()) {
+      const q = search.trim().toLowerCase()
+      list = list.filter(n => [n.title, n.content?.replace(/<[^>]*>/g, '')].join(' ').toLowerCase().includes(q))
+    }
+    return list.sort((a,b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0))
+  }, [noteWithLocation, search, activeTab, workspace.noteMeta])
 
-  const treeNodes = useMemo(() => {
-    const nodes = [{ id: DEFAULT_NOTEBOOK_ID, name: '默认笔记本', title: '默认笔记本', type: 'notebook' }]
-    folders.filter(f => f.kind === 'note').forEach(f => nodes.push({ ...f, type: 'folder', name: f.name || f.title }))
-    return nodes
-  }, [folders])
-
-  const toggleExpand = useCallback((id) => {
-    setExpanded(prev => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n })
-  }, [])
+  const viewFolders = useMemo(() => folders.filter(f => f.kind === 'note'), [folders])
 
   const selectNote = (note) => {
+    if (selectMode) return // 多选模式下点击走切换逻辑
     setNoteForm({
       id: note.id, title: note.title || '', content: note.content || '',
       notebookId: note.notebookId, folderId: note.folderId, tags: note.tags || [],
@@ -128,40 +95,15 @@ export default function NotesWorkspace({ notes, setNotes, folders, setFolders, n
     })
   }
 
-  // 拖拽笔记到目标文件夹/笔记本
-  const handleDragNote = useCallback(async (targetNode) => {
-    const noteId = draggingNoteIdRef.current
-    if (!noteId) return
-    draggingNoteIdRef.current = null
-    const note = noteWithLocation.find(n => String(n.id) === String(noteId))
-    if (!note) return
-    const isNotebook = targetNode.type === 'notebook'
-    const newNotebookId = isNotebook ? targetNode.id : (targetNode.notebookId || DEFAULT_NOTEBOOK_ID)
-    const newFolderId = isNotebook ? '' : targetNode.id
-    if (note.notebookId === newNotebookId && note.folderId === newFolderId) return
-    const updatedTags = [
-      ...(note.tags || []).filter(t => !t.startsWith('nb:') && !t.startsWith('fd:')),
-      `nb:${newNotebookId}`,
-      ...(newFolderId ? [`fd:${newFolderId}`] : [])
-    ]
-    try {
-      await api.notes.upsert({ id: note.id, title: note.title, content: note.content, tags: updatedTags })
-      setNotes(await api.notes.list())
-      notify(`笔记已移动到「${targetNode.name || targetNode.title}」`, 'success')
-      setExpanded(prev => new Set([...prev, targetNode.id]))
-    } catch (err) {
-      handleError(err, '移动失败')
-    }
-  }, [noteWithLocation, handleError, notify])
-
   const silentSaveNote = async (currentForm) => {
+    if (!currentForm.title && !currentForm.content) return
     const title = currentForm.title.trim() || '未命名笔记'
     const finalTags = [
       ...(currentForm.tags || []).filter(t => !t.includes(':')),
       `nb:${currentForm.notebookId || DEFAULT_NOTEBOOK_ID}`,
       ...(currentForm.folderId ? [`fd:${currentForm.folderId}`] : [])
     ]
-    setSaveStatus('保存中...')
+    setSaveStatus('自动保存中...')
     try {
       const res = await api.notes.upsert({ id: currentForm.id || undefined, title, content: currentForm.content, tags: finalTags })
       if (!currentForm.id && res.id) {
@@ -177,13 +119,15 @@ export default function NotesWorkspace({ notes, setNotes, folders, setFolders, n
   useEffect(() => {
     if (autoSaveTimerRef.current) clearTimeout(autoSaveTimerRef.current)
     if (noteForm.title !== undefined || noteForm.content !== undefined) {
-       setSaveStatus('编辑中...')
-       autoSaveTimerRef.current = setTimeout(() => {
-          if (noteForm.title || noteForm.content) silentSaveNote(noteForm)
-       }, 1500)
+       if (noteForm.id) {
+         setSaveStatus('编辑中...')
+         autoSaveTimerRef.current = setTimeout(() => {
+            if (noteForm.title || noteForm.content) silentSaveNote(noteForm)
+         }, 1500)
+       }
     }
     return () => clearTimeout(autoSaveTimerRef.current)
-  }, [noteForm.title, noteForm.content])
+  }, [noteForm.title, noteForm.content, noteForm.id])
 
   const saveNote = async () => {
     if (busy) return
@@ -193,26 +137,52 @@ export default function NotesWorkspace({ notes, setNotes, folders, setFolders, n
     })
   }
 
-  const handleImageUpload = async (file) => {
-    let targetId = noteForm.id
+  // 将文件读取为 base64 Data URL，用于内嵌在编辑器中（避免 img 标签无法携带 Auth Token 的问题）
+  const fileToDataUrl = (file) => new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(reader.result)
+    reader.onerror = () => reject(new Error('文件读取失败'))
+    reader.readAsDataURL(file)
+  })
+
+  // 图片上传：先将文件转为 base64 立即插入编辑器（无鉴权问题），同时异步上传到服务器备份
+  const handleImageUpload = useCallback(async (file, insertFn = null) => {
+    let targetId = noteFormRef.current.id
     if (!targetId) {
        setSaveStatus('分配ID中...')
-       const res = await api.notes.upsert({ title: noteForm.title || '未命名笔记', content: noteForm.content, tags: [] })
+       const curForm = noteFormRef.current
+       const tags = [`nb:${curForm.notebookId || DEFAULT_NOTEBOOK_ID}`]
+       if (curForm.folderId) tags.push(`fd:${curForm.folderId}`)
+       const res = await api.notes.upsert({ title: curForm.title || '未命名笔记', content: curForm.content, tags })
        targetId = res.id
        setNoteForm(prev => ({...prev, id: targetId}))
     }
     try {
       setImageBusy(true)
       const uploaded = await api.notes.attachments.upload(targetId, file)
-      editorRef.current?.insertImage(uploaded.previewUrl, file.name)
+      
+      let finalTargetId = targetId
+      if (uploaded.newNoteId) {
+        finalTargetId = uploaded.newNoteId
+        setNoteForm(prev => ({ ...prev, id: finalTargetId }))
+        setNotes(await api.notes.list())
+      }
+      
+      // 用 base64 Data URL 插入，保证图片在 <img> 中能正常显示（不依赖后端鉴权）
+      const dataUrl = await fileToDataUrl(file)
+      if (insertFn) {
+        insertFn(dataUrl, file.name, dataUrl)
+      } else {
+        editorRef.current?.insertImage(dataUrl, file.name)
+      }
       notify('图片已插入', 'success')
-      silentSaveNote({ ...noteForm, id: targetId, content: editorRef.current?.getHTML() || noteForm.content })
+      silentSaveNote({ ...noteFormRef.current, id: finalTargetId, content: editorRef.current?.getHTML() || noteFormRef.current.content })
     } catch(err) {
       handleError(err, '图片上传失败')
     } finally {
       setImageBusy(false)
     }
-  }
+  }, []) // 依赖为空，始终通过 noteFormRef 读取最新值
 
   const deleteNote = async (id) => {
     if (!id) return
@@ -226,60 +196,73 @@ export default function NotesWorkspace({ notes, setNotes, folders, setFolders, n
     } catch (err) { handleError(err) }
   }
 
-  /* ─ 右键：笔记本/文件夹节点 ─ */
-  const handleFolderContextMenu = (e, node) => {
-    const isNotebook = node.type === 'notebook'
-    setContextMenu({
-      x: e.clientX, y: e.clientY,
-      options: [
-        {
-          label: '新建笔记', icon: Lucide.FilePlus, onClick: () => setNoteForm({
-            id: '', title: '', content: '',
-            notebookId: isNotebook ? node.id : (node.notebookId || DEFAULT_NOTEBOOK_ID),
-            folderId: isNotebook ? '' : node.id, tags: []
-          })
-        },
-        {
-          label: '新建子文件夹', icon: Lucide.FolderPlus, onClick: async () => {
-            const name = await promptDialog({ title: '新建文件夹', message: '请输入文件夹名称', defaultValue: '新文件夹', confirmText: '创建' })
-            if (!name) return
-            try {
-              const res = await api.folders.upsert({ title: name, name, kind: 'note', parentId: node.id })
-              setFolders(prev => [...prev, res])
-              setExpanded(prev => new Set([...prev, node.id, res.id]))
-              notify('已创建文件夹', 'success')
-            } catch (err) { notify('创建失败: ' + err.message, 'error') }
-          }
-        },
-        ...(!isNotebook ? [
-          { divider: true },
-          {
-            label: '重命名', icon: Lucide.Edit3, onClick: async () => {
-              const newName = await promptDialog({ title: '重命名', message: '请输入新名称', defaultValue: node.name || node.title, confirmText: '确认' })
-              if (!newName || newName === (node.name || node.title)) return
-              try {
-                const res = await api.folders.upsert({ id: node.id, title: newName, name: newName, kind: 'note' })
-                setFolders(prev => prev.map(f => f.id === node.id ? { ...f, ...res, name: newName } : f))
-                notify('已重命名', 'success')
-              } catch (err) { notify('重命名失败: ' + err.message, 'error') }
-            }
-          },
-          {
-            label: '删除文件夹', icon: Lucide.Trash2, danger: true, onClick: async () => {
-              if (!await confirmDialog({ title: '删除文件夹', message: '文件夹内笔记将回到根目录。', danger: true })) return
-              try {
-                await api.folders.remove(node.id)
-                setFolders(prev => prev.filter(f => f.id !== node.id))
-                notify('已删除', 'success')
-              } catch (err) { notify('删除失败: ' + err.message, 'error') }
-            }
-          },
-        ] : []),
-      ]
+  // --- 批量删除 ---
+  const bulkDelete = async () => {
+    if (selectedIds.size === 0) return
+    if (!await confirmDialog({
+      title: '批量删除确认',
+      message: `确定要删除选中的 ${selectedIds.size} 条笔记吗？此操作无法撤销。`,
+      danger: true
+    })) return
+    try {
+      await withBusy('批量删除中...', async () => {
+        for (const id of selectedIds) {
+          await api.notes.delete(id)
+          if (noteForm.id === id) setNoteForm({ title: '', content: '', tags: [] })
+        }
+        setNotes(await api.notes.list())
+        setSelectedIds(new Set())
+        setSelectMode(false)
+        notify(`已删除 ${selectedIds.size} 条笔记`, 'success')
+      })
+    } catch (err) { handleError(err) }
+  }
+
+  const toggleSelectNote = (id) => {
+    setSelectedIds(prev => {
+      const next = new Set(prev)
+      if (next.has(id)) next.delete(id)
+      else next.add(id)
+      return next
     })
   }
 
-  /* ─ 右键：笔记条目 ─ */
+  const toggleSelectAll = () => {
+    if (selectedIds.size === displayedNotes.length) {
+      setSelectedIds(new Set())
+    } else {
+      setSelectedIds(new Set(displayedNotes.map(n => n.id)))
+    }
+  }
+
+  // --- 新建文件夹（内联输入）---
+  const startCreatingFolder = () => {
+    setCreatingFolder(true)
+    setNewFolderName('新文件夹')
+    setTimeout(() => {
+      newFolderInputRef.current?.focus()
+      newFolderInputRef.current?.select()
+    }, 50)
+  }
+
+  const commitCreateFolder = async () => {
+    const name = newFolderName.trim()
+    setCreatingFolder(false)
+    setNewFolderName('')
+    if (!name) return
+    try {
+      const res = await api.folders.upsert({ title: name, name, kind: 'note', parentId: null })
+      setFolders(prev => [...prev, res])
+      setActiveTab(res.id)
+      notify('已创建文件夹', 'success')
+    } catch (err) { notify('创建失败: ' + err.message, 'error') }
+  }
+
+  const cancelCreateFolder = () => {
+    setCreatingFolder(false)
+    setNewFolderName('')
+  }
+
   const handleNoteContextMenu = (e, note) => {
     setContextMenu({
       x: e.clientX, y: e.clientY,
@@ -301,152 +284,372 @@ export default function NotesWorkspace({ notes, setNotes, folders, setFolders, n
     })
   }
 
-  /* ─ 右键：空白区域 ─ */
-  const handlePanelContextMenu = (e) => {
-    if (e.target !== e.currentTarget) return
-    e.preventDefault()
+  const handleFolderContextMenu = (e, folder) => {
     setContextMenu({
       x: e.clientX, y: e.clientY,
       options: [
         {
-          label: '新建笔记', icon: Lucide.FilePlus, onClick: () =>
-            setNoteForm({ id: '', title: '', content: '', notebookId: DEFAULT_NOTEBOOK_ID, folderId: '', tags: [] })
-        },
-        {
-          label: '新建文件夹', icon: Lucide.FolderPlus, onClick: async () => {
-            const name = await promptDialog({ title: '新建文件夹', message: '请输入文件夹名称', defaultValue: '新文件夹', confirmText: '创建' })
-            if (!name) return
+          label: '重命名', icon: Lucide.Edit3, onClick: async () => {
+            const newName = await promptDialog({ title: '重命名', message: '请输入新名称', defaultValue: folder.name, confirmText: '确认' })
+            if (!newName || newName === folder.name) return
             try {
-              const res = await api.folders.upsert({ title: name, name, kind: 'note', parentId: null })
-              setFolders(prev => [...prev, res])
-              setExpanded(prev => new Set([...prev, res.id]))
-              notify('已创建文件夹', 'success')
-            } catch (err) { notify('创建失败: ' + err.message, 'error') }
+              const res = await api.folders.upsert({ id: folder.id, title: newName, name: newName, kind: 'note' })
+              setFolders(prev => prev.map(f => f.id === folder.id ? { ...f, ...res, name: newName } : f))
+              notify('已重命名', 'success')
+            } catch (err) { notify('重命名错误', 'error') }
           }
         },
+        {
+          label: '删除文件夹', icon: Lucide.Trash2, danger: true, onClick: async () => {
+            if (!await confirmDialog({ title: '删除文件夹', message: '文件夹内笔记将回到根目录。', danger: true })) return
+            try {
+              await api.folders.remove(folder.id)
+              setFolders(prev => prev.filter(f => f.id !== folder.id))
+              if(activeTab === folder.id) setActiveTab('all')
+              notify('已删除', 'success')
+            } catch (err) { notify('删除失败', 'error') }
+          }
+        }
       ]
     })
   }
 
-  const createFolder = async () => {
-    const name = await promptDialog({ title: '新建文件夹', message: '请输入文件夹名称', defaultValue: '新文件夹', confirmText: '创建' })
-    if (!name) return
-    try {
-      const res = await api.folders.upsert({ title: name, name, kind: 'note', parentId: null })
-      setFolders(prev => [...prev, res])
-      setExpanded(prev => new Set([...prev, res.id]))
-      notify('已创建文件夹', 'success')
-    } catch (err) { notify('创建失败: ' + err.message, 'error') }
+  const initiateNewNote = async () => {
+    if (busy) return
+    let fdId = ''
+    if (activeTab !== 'all' && activeTab !== 'favorites') fdId = activeTab
+    
+    await withBusy('新建...', async () => {
+      const tags = [`nb:${DEFAULT_NOTEBOOK_ID}`]
+      if (fdId) tags.push(`fd:${fdId}`)
+      
+      const res = await api.notes.upsert({ title: '', content: '', tags })
+      setNotes(await api.notes.list())
+      
+      setNoteForm({ 
+        id: res.id, 
+        title: '', 
+        content: '', 
+        notebookId: DEFAULT_NOTEBOOK_ID, 
+        folderId: fdId, 
+        tags 
+      })
+      
+      setTimeout(() => setSaveStatus('已新建'), 500)
+    })
   }
 
+  const getNoteSummary = (content) => {
+    if(!content) return '无内容...'
+    const stripped = content.replace(/<[^>]*>?/gm, '').replace(/[#*[\]`]/g, '').trim()
+    return stripped.length > 0 ? stripped : '空笔记...'
+  }
+  
+  const totalNotes = noteWithLocation.length
+  const storageUsed = Math.min((totalNotes * 0.05).toFixed(1), 2.0)
+  const storagePcnt = Math.min((storageUsed / 2.0) * 100, 100)
+
+  const allSelected = displayedNotes.length > 0 && selectedIds.size === displayedNotes.length
+  const someSelected = selectedIds.size > 0 && !allSelected
+
   return (
-    <div className="notes-workspace" style={{ display: 'flex', height: '100%', width: '100%' }}>
-
-      {/* ── 左侧合并面板 ── */}
-      <div className="cat-list-panel" onContextMenu={handlePanelContextMenu}>
-        <div className="cat-list-header">
-          <div className="cat-list-search-box">
-            <Lucide.Search size={14} className="cat-search-icon" />
-            <input className="cat-search-input" placeholder="搜索笔记..." value={search} onChange={e => setSearch(e.target.value)} />
-            {search && <button className="cat-search-clear" onClick={() => setSearch('')}><Lucide.X size={12} /></button>}
-          </div>
-        </div>
-
-        {search.trim() ? (
-          <div className="cat-search-results">
-            <div className="cat-search-hint">共 {searchedNotes.length} 条结果</div>
-            {searchedNotes.length === 0 && <div className="cat-empty-tip">未找到匹配笔记</div>}
-            {searchedNotes.map(note => (
-              <div key={note.id} className={`cat-item-row${noteForm?.id === note.id ? ' active' : ''}`}
-                style={{ paddingLeft: 12 }}
-                onClick={() => selectNote(note)}
-                onContextMenu={(e) => { e.preventDefault(); e.stopPropagation(); handleNoteContextMenu(e, note) }}>
-                <span className="cat-item-icon"><Lucide.FileText size={14} /></span>
-                <span className="cat-item-content">
-                  <span className="cat-item-name truncate">{note.title || '无标题'}</span>
-                  <span className="cat-item-sub truncate">{note.content?.replace(/<[^>]*>/g, '').slice(0, 36) || '无内容'}</span>
-                </span>
+    <>
+      {/* Main 3-Column Layout */}
+      <div className="flex w-full h-full text-on-surface bg-surface relative z-0">
+        
+        {/* COLUMN 1: Folders/Library */}
+        <section className="w-64 flex flex-col bg-surface-container-low/50 border-r border-outline-variant/10 shrink-0">
+          <div className="p-6 pb-2">
+            <button 
+              className="w-full flex items-center justify-between p-3 bg-surface-container-lowest rounded-xl shadow-sm text-primary font-bold text-sm mb-6 hover:bg-white transition-colors group border border-outline-variant/5"
+              onClick={initiateNewNote}
+            >
+              <span>新建笔记</span>
+              <Lucide.Plus size={18} className="group-hover:rotate-90 transition-transform" />
+            </button>
+            
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-[10px] font-bold text-outline uppercase tracking-[0.2em] mb-3">默认库</h3>
+                <ul className="space-y-1">
+                  <li>
+                    <button 
+                      className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${activeTab === 'all' ? 'bg-primary/10 text-primary' : 'text-on-surface-variant hover:bg-surface-container-high'}`}
+                      onClick={() => setActiveTab('all')}
+                    >
+                       <Lucide.Inbox size={18} className={activeTab === 'all' ? '' : 'text-outline'} /> 全部笔记
+                    </button>
+                  </li>
+                  <li>
+                    <button 
+                      className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${activeTab === 'favorites' ? 'bg-amber-500/10 text-amber-600' : 'text-on-surface-variant hover:bg-surface-container-high'}`}
+                      onClick={() => setActiveTab('favorites')}
+                    >
+                       <Lucide.Star size={18} className={activeTab === 'favorites' ? '' : 'text-outline'} /> 收藏夹
+                    </button>
+                  </li>
+                </ul>
               </div>
-            ))}
-          </div>
-        ) : (
-          <div
-            className="cat-tree-scroll"
-            onContextMenu={handlePanelContextMenu}
-            onDragStart={(e) => { draggingNoteIdRef.current = e.dataTransfer.getData('text/plain') }}
-          >
-            {treeNodes.map(node => (
-              <NoteTreeNode key={node.id} node={node} level={0} expanded={expanded} onToggle={toggleExpand}
-                selectedId={selectedFolderId} onSelect={n => setSelectedFolderId(n.id)}
-                onContextMenu={handleFolderContextMenu}
-                notes={searchedNotes} noteForm={noteForm}
-                onNoteSelect={selectNote} onNoteContextMenu={handleNoteContextMenu}
-                onDragNote={handleDragNote} dragOverId={dragOverId} setDragOverId={setDragOverId}
-              />
-            ))}
-            {treeNodes.length === 0 && <div className="cat-empty-tip">右键面板创建文件夹或笔记</div>}
-          </div>
-        )}
 
-        <div className="cat-list-footer">
-          <button className="cat-footer-btn" onClick={createFolder}>
-            <Lucide.FolderPlus size={15} /><span>新建文件夹</span>
-          </button>
-          <button className="cat-footer-btn primary"
-            onClick={() => setNoteForm({ id: '', title: '', content: '', notebookId: DEFAULT_NOTEBOOK_ID, folderId: '', tags: [] })}>
-            <Lucide.Plus size={15} /><span>新建笔记</span>
-          </button>
-        </div>
-      </div>
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <h3 className="text-[10px] font-bold text-outline uppercase tracking-[0.2em]">私密文件夹</h3>
+                  <button className="text-outline hover:text-primary transition-colors" onClick={startCreatingFolder} title="新建文件夹">
+                     <Lucide.FolderPlus size={16} />
+                  </button>
+                </div>
+                <ul className="space-y-1">
+                  {/* 内联新建文件夹输入框 */}
+                  {creatingFolder && (
+                    <li className="flex items-center gap-2 px-2 py-1">
+                      <Lucide.Folder size={16} className="text-primary shrink-0" />
+                      <input
+                        ref={newFolderInputRef}
+                        className="flex-1 bg-surface-container text-xs text-on-surface px-2 py-1 rounded-lg border border-primary/40 focus:outline-none focus:border-primary min-w-0"
+                        value={newFolderName}
+                        onChange={e => setNewFolderName(e.target.value)}
+                        onKeyDown={e => {
+                          if (e.key === 'Enter') commitCreateFolder()
+                          if (e.key === 'Escape') cancelCreateFolder()
+                        }}
+                        onBlur={commitCreateFolder}
+                        maxLength={40}
+                        placeholder="文件夹名称"
+                      />
+                    </li>
+                  )}
+                  {viewFolders.map((f, idx) => {
+                    const colors = ['text-amber-500', 'text-blue-500', 'text-emerald-500', 'text-purple-500', 'text-rose-500']
+                    const fileColor = colors[idx % colors.length]
+                    const isActive = activeTab === f.id
+                    return (
+                      <li key={f.id}>
+                        <button 
+                          className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${isActive ? 'bg-surface-container-highest text-on-surface' : 'text-on-surface-variant hover:bg-surface-container-high'}`}
+                          onClick={() => setActiveTab(f.id)}
+                          onContextMenu={(e) => { e.preventDefault(); handleFolderContextMenu(e, f) }}
+                        >
+                          <Lucide.Folder size={18} className={`${fileColor} ${isActive ? 'opacity-100' : 'opacity-70'}`} fill={isActive ? 'currentColor' : 'none'} />
+                          <span className="truncate">{f.name}</span>
+                        </button>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
+            </div>
+          </div>
+          
+          <div className="mt-auto p-6 bg-gradient-to-t from-surface-container-low to-transparent">
+            <div className="p-4 rounded-xl bg-primary-container/10 border border-primary/5">
+              <p className="text-[10px] text-primary font-bold uppercase mb-1">本地安全存储</p>
+              <div className="w-full h-1 bg-surface-container rounded-full mb-2 overflow-hidden">
+                <div className="h-full bg-primary" style={{ width: `${storagePcnt}%` }}></div>
+              </div>
+              <p className="text-[10px] text-outline font-medium">{storageUsed}MB / 2.0GB 已用极限</p>
+            </div>
+          </div>
+        </section>
 
-      {/* ── 右侧编辑器 ── */}
-      <main className="detail-panel" style={{ flex: 1, padding: 0, background: '#fff' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+        {/* COLUMN 2: Note List pane */}
+        <section className="w-80 flex flex-col bg-surface border-r border-outline-variant/10 shrink-0 overflow-y-auto no-scrollbar relative">
+           <div className="sticky top-0 bg-surface/90 backdrop-blur-xl p-4 border-b border-outline-variant/5 z-10 flex flex-col gap-3">
+             <div className="flex justify-between items-center px-2">
+               <h2 className="font-headline font-bold text-on-surface truncate pr-4">
+                 {activeTab === 'all' && '全部笔记'}
+                 {activeTab === 'favorites' && '我收藏的笔记'}
+                 {activeTab !== 'all' && activeTab !== 'favorites' && (viewFolders.find(f => f.id === activeTab)?.name || '文件夹')}
+               </h2>
+               {/* 多选切换按钮 */}
+               <button
+                 title={selectMode ? '退出多选' : '多选模式'}
+                 className={`p-1.5 rounded-lg transition-colors ${selectMode ? 'bg-primary/10 text-primary' : 'text-outline hover:text-primary'}`}
+                 onClick={() => { setSelectMode(v => !v); setSelectedIds(new Set()) }}
+               >
+                 <Lucide.CheckSquare size={17} />
+               </button>
+             </div>
+             
+             <div className="relative flex items-center bg-surface-container-low px-3 py-1.5 rounded-xl border border-outline-variant/20 focus-within:border-primary/50 transition-colors">
+               <Lucide.Search className="text-outline w-4 h-4 mr-2 shrink-0" />
+               <input 
+                 className="bg-transparent border-none focus:ring-0 text-xs w-full p-0 text-on-surface placeholder:text-outline" 
+                 placeholder="搜索笔记..." 
+                 value={search} onChange={e => setSearch(e.target.value)}
+               />
+             </div>
+
+             {/* 多选操作栏 */}
+             {selectMode && (
+               <div className="flex items-center justify-between px-1 animate-in fade-in slide-in-from-top-1 duration-150">
+                 <button
+                   className="flex items-center gap-1.5 text-xs text-on-surface-variant hover:text-primary font-medium transition-colors"
+                   onClick={toggleSelectAll}
+                 >
+                   <div className={`w-4 h-4 rounded border-2 flex items-center justify-center transition-colors ${
+                     allSelected ? 'bg-primary border-primary' : someSelected ? 'bg-primary/30 border-primary' : 'border-outline'
+                   }`}>
+                     {allSelected && <Lucide.Check size={10} className="text-white" />}
+                     {someSelected && <Lucide.Minus size={10} className="text-primary" />}
+                   </div>
+                   {allSelected ? '取消全选' : `全选 (${displayedNotes.length})`}
+                 </button>
+                 {selectedIds.size > 0 && (
+                   <button
+                     className="flex items-center gap-1 text-xs font-bold text-rose-500 hover:bg-rose-500/10 px-2 py-1 rounded-lg transition-colors"
+                     onClick={bulkDelete}
+                   >
+                     <Lucide.Trash2 size={13} />
+                     删除 ({selectedIds.size})
+                   </button>
+                 )}
+               </div>
+             )}
+           </div>
+           
+           <div className="p-2 space-y-1 min-h-[50%]">
+             {displayedNotes.length === 0 && (
+               <div className="text-center py-10 opacity-50 flex flex-col items-center">
+                 <Lucide.FileQuestion size={32} className="mb-2 text-outline" />
+                 <span className="text-xs text-outline font-bold">没有找到笔记</span>
+               </div>
+             )}
+             {displayedNotes.map(note => {
+               const isActive = noteForm?.id === note.id
+               const isSelected = selectedIds.has(note.id)
+               const dateStr = note.updatedAt ? new Date(note.updatedAt).toLocaleDateString(undefined, { month:'short', day:'numeric' }) : '未保存'
+               
+               return (
+                 <div 
+                   key={note.id}
+                   className={`p-4 rounded-2xl transition-all cursor-pointer group relative overflow-hidden ${
+                     selectMode && isSelected
+                       ? 'bg-primary/8 ring-1 ring-primary/30'
+                       : isActive 
+                         ? 'bg-surface-container-lowest shadow-sm ring-1 ring-primary/20' 
+                         : 'hover:bg-surface-container-low'
+                   }`}
+                   onClick={() => {
+                     if (selectMode) {
+                       toggleSelectNote(note.id)
+                     } else {
+                       selectNote(note)
+                     }
+                   }}
+                   onContextMenu={(e) => { e.preventDefault(); handleNoteContextMenu(e, note) }}
+                 >
+                   {/* 多选复选框 */}
+                   {selectMode && (
+                     <div className="absolute left-3 top-1/2 -translate-y-1/2 z-10">
+                       <div className={`w-4.5 h-4.5 rounded-full border-2 flex items-center justify-center transition-all ${
+                         isSelected ? 'bg-primary border-primary' : 'border-outline bg-surface'
+                       }`}>
+                         {isSelected && <Lucide.Check size={10} className="text-white" />}
+                       </div>
+                     </div>
+                   )}
+                   {!selectMode && isActive && <div className="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>}
+                   <div className={selectMode ? 'pl-7' : ''}>
+                     <h4 className={`font-semibold text-sm mb-1 truncate flex items-center gap-1 ${isActive && !selectMode ? 'text-primary' : 'text-on-surface'}`}>
+                       {workspace.noteMeta[note.id]?.favorite && <Lucide.Star size={12} className="text-amber-500 fill-amber-500 shrink-0" />}
+                       {note.title || '无标题'}
+                     </h4>
+                     <p className="text-xs text-outline line-clamp-2 leading-relaxed mb-3">
+                       {getNoteSummary(note.content)}
+                     </p>
+                     <div className={`flex items-center justify-between text-[10px] text-outline ${isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 transition-opacity'}`}>
+                       <span className="flex items-center gap-1 font-medium bg-surface-container px-2 py-0.5 rounded-full">
+                         <Lucide.Clock size={10} /> {dateStr}
+                       </span>
+                       {note.folderId && (
+                         <span className="px-2 py-0.5 rounded-full border border-outline-variant/20 text-on-surface-variant max-w-[80px] truncate">
+                           {viewFolders.find(f => f.id === note.folderId)?.name || '移动的'}
+                         </span>
+                       )}
+                     </div>
+                   </div>
+                 </div>
+               )
+             })}
+           </div>
+        </section>
+
+        {/* COLUMN 3: Right side Editor pane */}
+        <section className="flex-[2] flex flex-col bg-surface-container-lowest overflow-hidden">
           {noteForm.title !== undefined || noteForm.id ? (
             <>
-              <header style={{ padding: 'var(--space-md)', borderBottom: '1px solid var(--color-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0 }}>
-                <div style={{ fontSize: '0.82rem', color: 'var(--color-text-muted)', display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <span className={`status-dot ${saveStatus==='已自动保存'?'green':(saveStatus==='保存中...'||saveStatus==='编辑中...'?'orange':'')}`} style={{ width: 8, height: 8, borderRadius: '50%', background: saveStatus === '已自动保存' ? 'var(--color-success)' : (saveStatus.includes('中') ? 'var(--color-warn)' : 'var(--color-border)') }} />
-                  {saveStatus || (noteWithLocation.find(n => n.id === noteForm.id)?.updatedAt ? `最后更新 ${new Date(noteWithLocation.find(n => n.id === noteForm.id).updatedAt).toLocaleTimeString()}` : '等待编写')}
-                </div>
-                <div style={{ display: 'flex', gap: 8 }}>
-                  {noteForm.id && (
-                    <button className="btn-secondary" style={{ padding: '4px 12px', color: 'var(--color-danger)', display: 'flex', alignItems: 'center', gap: 5 }}
-                      onClick={() => deleteNote(noteForm.id)}>
-                      <Lucide.Trash2 size={13} /> 删除
+              <WangEditorToolbar
+                editor={editor}
+                extraControls={
+                  <>
+                    <span className={`w-2 h-2 rounded-full ${saveStatus === '已自动保存' ? 'bg-emerald-500' : (saveStatus.includes('保存中') ? 'bg-amber-500 animate-pulse' : 'bg-transparent transition-colors')}`} />
+                    <span className="text-[10px] text-outline font-medium mr-4">{saveStatus}</span>
+                    <button onClick={saveNote} disabled={busy !== ''} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-primary/10 text-primary text-xs font-bold transition-colors disabled:opacity-50">
+                      {busy === 'password' ? <Lucide.Loader2 className="animate-spin" size={14} /> : <Lucide.Save size={14} />} 保存笔记
                     </button>
-                  )}
-                  <button className="btn-primary" style={{ padding: '5px 20px' }} onClick={saveNote} disabled={busy !== ''}>保存</button>
-                </div>
-              </header>
-              <div style={{ padding: '0 var(--space-xl)', flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-                <input value={noteForm.title || ''} onChange={e => setNoteForm({ ...noteForm, title: e.target.value })}
-                  placeholder="标题"
-                  style={{ border: 'none', background: 'transparent', fontSize: '2.5rem', fontWeight: 800, padding: '24px 0 16px', width: '100%', outline: 'none', color: 'var(--color-heading)' }} />
-                <div style={{ flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-                  <MarkdownNoteEditor
-                    ref={editorRef}
-                    value={noteForm.content || ''}
-                    onChange={md => setNoteForm({ ...noteForm, content: md })}
-                    onPasteImage={handleImageUpload}
-                    imageBusy={imageBusy}
-                    placeholder="支持 Markdown，可粘贴图片（Ctrl+V）..."
-                  />
+                    <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-primary/10 text-primary text-xs font-bold transition-colors">
+                      <Lucide.Sparkles size={14} /> AI 续写
+                    </button>
+                  </>
+                }
+              />
+
+              {/* Editor Surface */}
+              <div className="flex-1 overflow-y-auto p-6 lg:p-12 no-scrollbar">
+                <div className="w-full h-full flex flex-col">
+                  <div className="mb-6 shrink-0">
+                    <input 
+                      className="w-full bg-transparent border-none focus:ring-0 text-3xl md:text-4xl font-headline font-extrabold p-0 placeholder:text-surface-variant outline-none text-on-surface" 
+                      placeholder="新的知识灵感..." 
+                      value={noteForm.title || ''}
+                      onChange={e => setNoteForm(prev => ({...prev, title: e.target.value}))}
+                    />
+                    <div className="flex items-center gap-4 mt-4">
+                      {noteForm.id && noteWithLocation.find(n => n.id === noteForm.id)?.updatedAt && (
+                        <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant/10 text-outline text-[11px] font-medium">
+                          <Lucide.Calendar size={12} />
+                          {new Date(noteWithLocation.find(n => n.id === noteForm.id).updatedAt).toLocaleDateString()}
+                        </div>
+                      )}
+                      {noteForm.folderId && (
+                        <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant/10 text-outline text-[11px] font-medium">
+                          <Lucide.Folder size={12} />
+                          {viewFolders.find(f => f.id === noteForm.folderId)?.name || '文件夹'}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Rich Text Editor Content Area */}
+                  <div className="flex-1 min-h-[50vh] max-w-none pb-32">
+                     <WangEditorArea
+                        ref={editorRef}
+                        editor={editor}
+                        setEditor={setEditor}
+                        value={noteForm.content || ''}
+                        onChange={html => setNoteForm(prev => ({ ...prev, content: html }))}
+                        onPasteImage={handleImageUpload}
+                        imageBusy={imageBusy}
+                        placeholder="开启这篇空白，让万千知识汇聚于此..."
+                      />
+                  </div>
                 </div>
               </div>
             </>
           ) : (
-            <div style={{ display: 'flex', flex: 1, alignItems: 'center', justifyContent: 'center', opacity: 0.25, flexDirection: 'column' }}>
-              <Lucide.FileText size={64} style={{ marginBottom: 16 }} />
-              <p>选择或创建一个笔记开始工作</p>
-            </div>
+             <div className="flex-1 flex flex-col items-center justify-center opacity-40 select-none">
+               <Lucide.Pencil size={64} className="mb-6 text-outline" strokeWidth={1} />
+               <p className="font-headline font-bold text-xl text-outline mb-2">暂无阅读内容</p>
+               <p className="text-sm font-medium text-outline">选择左侧的笔记，或直接新建一篇记录新知识。</p>
+             </div>
           )}
-        </div>
-      </main>
+        </section>
+
+      </div>
 
       {contextMenu && (
         <ContextMenu x={contextMenu.x} y={contextMenu.y} options={contextMenu.options} onClose={() => setContextMenu(null)} />
       )}
-    </div>
+    </>
   )
 }

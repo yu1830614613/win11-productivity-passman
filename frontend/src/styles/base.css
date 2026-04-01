@@ -1,6 +1,17 @@
 /* Base resets and utility styles */
 
-* {
+html[data-font-size="small"] { font-size: 13px !important; }
+html[data-font-size="medium"] { font-size: 15px !important; }
+html[data-font-size="large"] { font-size: 17px !important; }
+html[data-font-size="xlarge"] { font-size: 19px !important; }
+
+/* 针对森林和温暖主题的基本支持（Tailwind 背景覆写） */
+html[data-theme="warm"] body, html[data-theme="warm"] .bg-surface, html[data-theme="warm"] .bg-background {
+  background-color: #f7f4f1 !important;
+}
+html[data-theme="forest"] body, html[data-theme="forest"] .bg-surface, html[data-theme="forest"] .bg-background {
+  background-color: #f1f5f2 !important;
+}* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;

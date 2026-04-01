@@ -62,7 +62,7 @@ function App() {
   const rememberedAuth = useMemo(() => api.auth.remembered(), [])
   const [ready, setReady]         = useState(false)
   const [user, setUser]           = useState(null)
-  const [page, setPage]           = useState('notes')
+  const [page, setPage]           = useState('admin')
   const [toasts, setToasts]       = useState([])
   const [passwords, setPasswords] = useState([])
   const [notes, setNotes]         = useState([])
@@ -133,7 +133,7 @@ function App() {
       
       setPasswords(pwd); setNotes(note); setTodos(todo); setFolders(fld)
       setSyncStatus(getSyncMeta())
-      setPage('notes'); setReady(true)
+      setPage('admin'); setReady(true)
       
       if (current.user?.role === 'admin') { loadAdmin() }
     } catch (err) { 
@@ -150,6 +150,11 @@ function App() {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', preferences.theme)
     document.documentElement.setAttribute('data-font-size', preferences.fontSize)
+    if (preferences.theme === 'dark') {
+      document.documentElement.classList.add('dark')
+    } else {
+      document.documentElement.classList.remove('dark')
+    }
     localStorage.setItem('passman_prefs', JSON.stringify(preferences))
   }, [preferences])
   useEffect(() => {
@@ -263,7 +268,7 @@ function App() {
       const remId = authMode === 'login' ? payload.identifier : payload.email
       const res = authMode === 'login' ? await api.auth.login(payload, { staySignedIn: authPrefs.staySignedIn }) : await api.auth.register(payload, { staySignedIn: authPrefs.staySignedIn })
       api.auth.saveRemembered({ identifier: remId, rememberAccount: authPrefs.rememberAccount, staySignedIn: authPrefs.staySignedIn })
-      setUser(res.user); setPasswords(await api.passwords.list()); setNotes(await api.notes.list()); setTodos(await api.todos.list()); setSyncStatus(await api.sync.status()); setPage('notes')
+      setUser(res.user); setPasswords(await api.passwords.list()); setNotes(await api.notes.list()); setTodos(await api.todos.list()); setSyncStatus(await api.sync.status()); setPage('admin')
       setAuthForm(p => ({ ...p, identifier: authPrefs.rememberAccount ? remId : '', email: authPrefs.rememberAccount ? remId : '', password: '' }))
       notify(authMode === 'login' ? '登录成功' : '注册成功！欢迎使用', 'success')
       if (res.user.role === 'admin') { const [u, sys] = await Promise.all([api.admin.users(), api.admin.system()]); setUsers(u); setSystem(sys) }
@@ -275,7 +280,7 @@ function App() {
   }
   const logout = async () => {
     await withBusy('logout', async () => {
-      await api.auth.logout(); setUser(null); setPage('notes'); setPasswords([]); setNotes([]); setTodos([]); setUsers([])
+      await api.auth.logout(); setUser(null); setPage('admin'); setPasswords([]); setNotes([]); setTodos([]); setUsers([])
       setSystem({ syncEnabled: true, emailResetEnabled: true, auditLog: true }); setAdminError(''); setPasswordForm(emptyPassword); setNoteForm(emptyNote); setTodoForm(emptyTodo)
       setPasswordPager({ query:'', category:'', page:1, pageSize:DEFAULT_PAGE_SIZE, selectedIds:[] }); setNotePager({ query:'', page:1, pageSize:DEFAULT_PAGE_SIZE, selectedIds:[] })
       setTodoPager({ query:'', page:1, pageSize:DEFAULT_PAGE_SIZE, selectedIds:[] }); setUserPager({ query:'', page:1, pageSize:DEFAULT_PAGE_SIZE })
@@ -352,20 +357,11 @@ function App() {
   )
 
   return (
-    <div className="app-layout">
+    <div className="bg-surface text-on-surface min-h-screen flex antialiased selection:bg-primary/20">
       <Sidebar page={page} setPage={setPage} user={user} busy={busy} logout={logout} syncStatus={syncStatus} homeStats={homeStats} />
 
-      <main className={page === 'notes' || page === 'passwords' || page === 'todos' || page === 'settings' ? 'main main-no-padding' : 'main'}>
-        {(page === 'admin') && (
-          <header className="topbar">
-            <div>
-              <h1>{pageTitle[page]}</h1>
-            </div>
-            <div className="topbar-actions">
-               {formError && <div className="error banner" style={{maxWidth:360,margin:0}}>{formError}</div>}
-            </div>
-          </header>
-        )}
+      <main className="ml-20 mt-16 flex-1 flex overflow-hidden h-[calc(100vh-64px)] relative w-[calc(100vw-5rem)]">
+
 
         <ToastStack toasts={toasts} onDismiss={(id) => setToasts(prev => prev.filter(t => t.id !== id))} />
         {dialog.open && (
@@ -451,8 +447,9 @@ function App() {
         
         {page === 'settings' && <SettingsPage preferences={preferences} setPreferences={setPreferences} />}
 
-        {page === 'admin' && isAdmin && (
+        {page === 'admin' && (
           <AdminPage
+            user={user} isAdmin={isAdmin} setPage={setPage} homeStats={homeStats} syncStatus={syncStatus}
             users={users} filteredUsers={filteredUsers} userPageData={userPageData}
             userPager={userPager} setUserPager={setUserPager} system={system} busy={busy} adminError={adminError}
             updateUserPager={updateUserPager} refreshAdminNow={refreshAdminNow} withBusy={withBusy} setSystem={setSystem} notify={notify} api={api}

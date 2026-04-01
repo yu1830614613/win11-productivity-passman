@@ -2,9 +2,9 @@ import React, { useState } from 'react'
 
 function EyeIcon({ open }) {
   return open ? (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+    <span className="material-symbols-outlined text-lg" data-icon="visibility_off">visibility_off</span>
   ) : (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+    <span className="material-symbols-outlined text-lg" data-icon="visibility">visibility</span>
   )
 }
 
@@ -29,90 +29,220 @@ export function AuthScreen({ authMode, setAuthMode, authForm, setAuthForm, authP
   }
 
   return (
-    <div className="auth-container" style={{ 
-      display: 'flex', height: '100vh', width: '100vw', 
-      background: 'var(--color-background)', alignItems: 'center', justifyContent: 'center', padding: 'var(--space-xl)'
-    }}>
-      <div className="auth-card-group" style={{ 
-        display: 'flex', width: '1000px', height: '640px', 
-        background: '#fff', borderRadius: 'var(--radius-xl)', overflow: 'hidden',
-        boxShadow: 'var(--shadow-2xl)', border: '1px solid var(--color-border)'
-      }}>
-        {/* Left Hero */}
-        <section className="auth-hero" style={{ 
-          flex: 1, background: 'var(--color-primary)', color: 'white', padding: '60px',
-          display: 'flex', flexDirection: 'column', justifyContent: 'space-between'
-        }}>
-          <div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '6px 14px', background: 'rgba(255,255,255,0.1)', borderRadius: 20, fontSize: '0.8rem', fontWeight: 600, marginBottom: 40 }}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              AI NATIVE PRODUCTIVITY
+    <main className="min-h-screen flex flex-col md:flex-row text-on-surface antialiased overflow-hidden">
+      {/* Left Panel: Minimalist Branding & Narrative */}
+      <section className="hidden md:flex relative w-1/2 bg-surface-container-low items-center justify-center p-24 overflow-hidden">
+        {/* Background Abstract Elements */}
+        <div className="absolute top-[-10%] left-[-10%] w-[600px] h-[600px] bg-primary/5 asymmetric-shape blur-3xl"></div>
+        <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-secondary-container/20 asymmetric-shape blur-3xl"></div>
+        
+        <div className="relative z-10 max-w-lg">
+          {/* Brand Identity */}
+          <div className="flex items-center gap-3 mb-12">
+            <div className="w-12 h-12 bg-gradient-to-br from-primary to-primary-container rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
+              <span className="material-symbols-outlined text-white text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>lock</span>
             </div>
-            <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: '3.5rem', lineHeight: 1, marginBottom: 24 }}>Passman<br/>Suite</h1>
-            <p style={{ fontSize: '1.1rem', opacity: 0.9, lineHeight: 1.6, maxWidth: 320 }}>安全存储您的数字资产，跨设备同步，让工作流从未如此流畅。</p>
+            <h1 className="font-headline font-extrabold text-3xl tracking-tight text-on-surface">Passman AI</h1>
           </div>
-          
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-             {[
-               { icon: "✓", title: '端到端加密', desc: '本地优先，保障数据安全' },
-               { icon: "⚡", title: '轻量响应', desc: '毫秒级启动与搜索体验' },
-               { icon: "☁", title: '云端同步', desc: '支持私有部署与多端互通' }
-             ].map((pt, i) => (
-               <div key={i} style={{ display: 'flex', gap: 16 }}>
-                 <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(255,255,255,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem' }}>{pt.icon}</div>
-                 <div>
-                   <div style={{ fontWeight: 700, fontSize: '1rem' }}>{pt.title}</div>
-                   <div style={{ fontSize: '0.85rem', opacity: 0.7 }}>{pt.desc}</div>
-                 </div>
-               </div>
-             ))}
-          </div>
-        </section>
 
-        {/* Right Form */}
-        <section className="auth-form-side" style={{ flex: 1.1, padding: '60px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-          <div style={{ marginBottom: 40 }}>
-            <h2 style={{ fontSize: '2rem', fontWeight: 800, marginBottom: 8, color: 'var(--color-primary)' }}>
+          {/* Tagline */}
+          <div className="space-y-6">
+            <h2 className="font-headline font-bold text-5xl leading-tight text-on-surface tracking-tighter">
+              安全存储您的数字资产，跨设备同步
+            </h2>
+            <p className="text-lg text-on-surface-variant leading-relaxed opacity-80">
+              让工作流从未如此流畅。基于端到端加密技术，Passman 为您的隐私与生产力提供工业级的数字防护。
+            </p>
+          </div>
+
+          {/* Illustration / Glassmorphism Visual */}
+          <div className="mt-16 glass-card rounded-2xl p-8 border border-outline-variant/10 shadow-2xl">
+            <div className="flex items-center gap-4 mb-6">
+              <div className="w-3 h-3 rounded-full bg-error/20"></div>
+              <div className="w-3 h-3 rounded-full bg-tertiary-fixed-dim"></div>
+              <div className="w-3 h-3 rounded-full bg-primary-fixed-dim"></div>
+            </div>
+            <div className="space-y-4">
+              <div className="h-4 w-3/4 bg-surface-container-highest rounded-full"></div>
+              <div className="h-4 w-1/2 bg-surface-container-highest rounded-full opacity-60"></div>
+              <div className="grid grid-cols-3 gap-4 pt-4">
+                <div className="h-20 bg-primary/10 rounded-xl flex items-center justify-center">
+                  <span className="material-symbols-outlined text-primary">cloud_sync</span>
+                </div>
+                <div className="h-20 bg-primary/5 rounded-xl flex items-center justify-center">
+                  <span className="material-symbols-outlined text-primary/40">shield_lock</span>
+                </div>
+                <div className="h-20 bg-primary/5 rounded-xl flex items-center justify-center">
+                  <span className="material-symbols-outlined text-primary/40">bolt</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Right Panel: Login Form */}
+      <section className="flex-1 flex flex-col bg-surface items-center justify-center p-8 md:p-24 relative">
+        <div className="w-full max-w-md z-10">
+          {/* Header for Mobile */}
+          <div className="md:hidden flex flex-col items-center mb-12">
+            <div className="w-10 h-10 bg-gradient-to-br from-primary to-primary-container rounded-lg flex items-center justify-center mb-4">
+              <span className="material-symbols-outlined text-white text-xl" style={{ fontVariationSettings: "'FILL' 1" }}>lock</span>
+            </div>
+            <h1 className="font-headline font-bold text-2xl">Passman AI</h1>
+          </div>
+
+          {/* Form Heading */}
+          <div className="mb-10 text-center md:text-left">
+            <h2 className="font-headline font-bold text-3xl mb-2">
               {authMode === 'register' ? '开始您的旅程' : '欢迎回来'}
             </h2>
-            <p style={{ color: 'var(--color-text-muted)' }}>{authMode === 'login' ? '输入凭据以进入您的生产力工作区' : '填写基本信息以创建一个新的安全中心'}</p>
+            <p className="text-on-surface-variant text-sm">
+              {authMode === 'login' ? '请输入您的凭据以访问您的保险库' : '填写基本信息以创建一个新的安全中心'}
+            </p>
           </div>
 
-          <form onSubmit={submitAuth} style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+          {/* Form Errors */}
+          {formError && (
+            <div className="mb-6 p-4 bg-error-container text-on-error-container rounded-xl text-sm font-medium border border-error/20 flex gap-3 items-start">
+               <span className="material-symbols-outlined text-error">error</span>
+               {formError}
+            </div>
+          )}
+
+          {/* Login Form */}
+          <form className="space-y-6" onSubmit={submitAuth}>
+            
             {authMode === 'register' && (
-              <div className="field-group">
-                <label className="field-label">全名</label>
-                <input style={{ padding: '12px 16px', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)', width: '100%' }} placeholder="您的姓名" value={authForm.name} onChange={(e) => setAuthForm({ ...authForm, name: e.target.value })} />
+              <div className="space-y-2">
+                <label className="text-sm font-semibold text-on-surface-variant ml-1" htmlFor="name">全名</label>
+                <div className="relative group">
+                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <span className="material-symbols-outlined text-outline text-lg">badge</span>
+                  </div>
+                  <input 
+                    type="text" 
+                    id="name" 
+                    name="name" 
+                    className="block w-full pl-11 pr-4 py-4 bg-surface-container-high border-none rounded-xl focus:ring-4 focus:ring-primary/10 transition-all text-on-surface placeholder-outline/50" 
+                    placeholder="您的姓名"
+                    value={authForm.name || ''}
+                    onChange={(e) => setAuthForm({ ...authForm, name: e.target.value })}
+                  />
+                </div>
               </div>
             )}
-            <div className="field-group">
-              <label className="field-label">账号 / 邮箱</label>
-              <input style={{ padding: '12px 16px', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)', width: '100%' }} placeholder="admin@example.com" value={authForm.identifier || authForm.email} onChange={(e) => setAuthForm({ ...authForm, identifier: e.target.value, email: e.target.value })} />
-            </div>
-            <div className="field-group">
-              <label className="field-label">访问密码</label>
-              <input style={{ padding: '12px 16px', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)', width: '100%' }} type="password" placeholder="••••••••" value={authForm.password} onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })} />
+
+            <div className="space-y-2">
+              <label className="text-sm font-semibold text-on-surface-variant ml-1" htmlFor="email">账号 / 邮箱</label>
+              <div className="relative group">
+                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                  <span className="material-symbols-outlined text-outline text-lg">person</span>
+                </div>
+                <input 
+                  type="text" 
+                  id="email" 
+                  name="email" 
+                  className="block w-full pl-11 pr-4 py-4 bg-surface-container-high border-none rounded-xl focus:ring-4 focus:ring-primary/10 transition-all text-on-surface placeholder-outline/50" 
+                  placeholder="name@example.com"
+                  value={authForm.identifier || authForm.email || ''}
+                  onChange={(e) => setAuthForm({ ...authForm, identifier: e.target.value, email: e.target.value })}
+                />
+              </div>
             </div>
 
-            <button type="submit" className="btn-primary" style={{ padding: '14px', borderRadius: 'var(--radius-md)', marginTop: 10, fontWeight: 700 }} disabled={busy !== ''}>
-              {busy ? '正在验证...' : authMode === 'login' ? '立即登录' : '立即注册'}
-            </button>
-            
-            <div style={{ textAlign: 'center', marginTop: 12 }}>
-               <button type="button" className="text-btn" style={{ fontSize: '0.9rem' }} onClick={() => setAuthMode(authMode === 'login' ? 'register' : 'login')}>
-                 {authMode === 'login' ? '还没有账号？前往注册' : '已有账号？返回登录'}
-               </button>
+            <div className="space-y-2">
+              <div className="flex justify-between items-center px-1">
+                <label className="text-sm font-semibold text-on-surface-variant" htmlFor="password">访问密码</label>
+                {authMode === 'login' && (
+                  <button type="button" onClick={() => switchMode('forgot')} className="text-xs font-medium text-primary hover:text-primary-container transition-colors">忘记密码？</button>
+                )}
+              </div>
+              <div className="relative group">
+                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                  <span className="material-symbols-outlined text-outline text-lg">key</span>
+                </div>
+                <input 
+                  type={showPassword ? "text" : "password"} 
+                  id="password" 
+                  name="password" 
+                  className="block w-full pl-11 pr-12 py-4 bg-surface-container-high border-none rounded-xl focus:ring-4 focus:ring-primary/10 transition-all text-on-surface placeholder-outline/50" 
+                  placeholder="••••••••••••"
+                  value={authForm.password || ''}
+                  onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })}
+                />
+                <button 
+                  type="button" 
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute inset-y-0 right-0 pr-4 flex items-center text-outline hover:text-primary transition-colors"
+                >
+                  <EyeIcon open={showPassword} />
+                </button>
+              </div>
             </div>
+
+            <button 
+              type="submit" 
+              disabled={busy !== ''}
+              className="w-full py-4 px-6 bg-gradient-to-r from-primary to-primary-container text-white font-bold rounded-xl shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 active:scale-[0.98] transition-all flex items-center justify-center gap-2 mt-4 disabled:opacity-70 disabled:filter-grayscale"
+            >
+              {busy ? '处理中...' : (authMode === 'login' ? '立即登录' : '立即注册')}
+              {!busy && <span className="material-symbols-outlined text-lg">arrow_forward</span>}
+            </button>
           </form>
 
-          {formError && <div style={{ marginTop: 24, padding: '12px', background: '#FEF2F2', color: '#B91C1C', borderRadius: 'var(--radius-md)', fontSize: '0.85rem', textAlign: 'center' }}>{formError}</div>}
-          
-          <div style={{ marginTop: 'auto', paddingTop: 40, borderTop: '1px solid var(--color-border)', display: 'flex', alignItems: 'center', gap: 8, color: 'var(--color-text-muted)', fontSize: '0.8rem' }}>
-            <span style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--color-cta)' }}></span>
-            演示通道: admin@example.com / admin123
+          {/* Footer Actions */}
+          <div className="mt-10 text-center">
+            <p className="text-on-surface-variant text-sm flex justify-center items-center">
+              {authMode === 'login' ? '还没有账号？' : '已有账号？'} 
+              <button 
+                type="button"
+                onClick={() => setAuthMode(authMode === 'login' ? 'register' : 'login')}
+                className="font-bold text-primary hover:underline decoration-2 underline-offset-4 ml-2"
+              >
+                {authMode === 'login' ? '前往注册' : '返回登录'}
+              </button>
+            </p>
           </div>
-        </section>
-      </div>
-    </div>
+
+          <div className="mt-8 text-center text-xs text-outline flex items-center justify-center gap-2">
+             <span className="w-2 h-2 rounded-full bg-tertiary"></span>
+             演示通道: admin@example.com / admin123
+          </div>
+
+          {/* Feature Badges */}
+          <div className="mt-16 flex flex-wrap justify-center md:justify-start gap-6 border-t border-outline-variant/10 pt-10">
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+                <span className="material-symbols-outlined text-sm text-primary" style={{ fontVariationSettings: "'FILL' 1" }}>verified_user</span>
+              </div>
+              <span className="text-xs font-medium text-on-surface-variant">端到端加密</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+                <span className="material-symbols-outlined text-sm text-primary" style={{ fontVariationSettings: "'FILL' 1" }}>speed</span>
+              </div>
+              <span className="text-xs font-medium text-on-surface-variant">轻量响应</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+                <span className="material-symbols-outlined text-sm text-primary" style={{ fontVariationSettings: "'FILL' 1" }}>sync</span>
+              </div>
+              <span className="text-xs font-medium text-on-surface-variant">云端同步</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Background Decorative Elements for Right Panel */}
+        <div className="absolute top-0 right-0 p-8 flex gap-4">
+          <button className="w-10 h-10 rounded-full border border-outline-variant/20 flex items-center justify-center text-outline hover:bg-surface-container transition-colors">
+            <span className="material-symbols-outlined text-lg">help_outline</span>
+          </button>
+          <button className="w-10 h-10 rounded-full border border-outline-variant/20 flex items-center justify-center text-outline hover:bg-surface-container transition-colors">
+            <span className="material-symbols-outlined text-lg">translate</span>
+          </button>
+        </div>
+      </section>
+    </main>
   )
 }

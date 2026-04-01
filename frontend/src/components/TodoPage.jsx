@@ -1,171 +1,45 @@
-import React, { useState, useMemo, useCallback, useEffect } from 'react'
+import React, { useState, useMemo, useCallback, useEffect, useRef } from 'react'
 import * as Lucide from 'lucide-react'
-import { Panel, FormGrid } from './ui/Panel'
 import ContextMenu from './ContextMenu'
 import { api } from '../api'
 
-/* ─── 递归待办文件夹节点 ─── */
-function TodoFolderNode({ node, level = 0, expanded, onToggle, onSelect, selectedId, onContextMenu, todos, todoForm, onItemSelect, onItemContextMenu, favorites = {} }) {
-  const isExpanded = expanded.has(node.id)
-  const isSelected = selectedId === node.id
-
-  const myTodos = useMemo(() => todos.filter(t => {
-    const tags = t.tags || []
-    return tags.some(tag => tag === `fd:${node.id}`) || t.category === node.id || t.category === node.name
-  }), [todos, node.id, node.name])
-
-  return (
-    <div className="cat-tree-group">
-      <div className={`cat-tree-folder${isSelected ? ' selected' : ''}`} style={{ paddingLeft: level * 14 + 10 }}
-        onClick={() => { onToggle(node.id); onSelect(node) }}
-        onContextMenu={(e) => { e.preventDefault(); e.stopPropagation(); onContextMenu(e, node) }}>
-        <span className="cat-tree-chevron">
-          {isExpanded ? <Lucide.ChevronDown size={12} /> : <Lucide.ChevronRight size={12} />}
-        </span>
-        <span className="cat-tree-icon">
-          {isExpanded ? <Lucide.FolderOpen size={15} /> : <Lucide.Folder size={15} />}
-        </span>
-        <span className="cat-tree-label truncate">{node.name || node.title || '未命名'}</span>
-        {myTodos.length > 0 && <span className="cat-tree-badge">{myTodos.length}</span>}
-      </div>
-
-      {isExpanded && (
-        <div className="cat-tree-items">
-          {myTodos.length === 0 && (
-            <div className="cat-tree-empty" style={{ paddingLeft: (level + 1) * 14 + 22 }}>暂无任务</div>
-          )}
-          {myTodos.map(item => (
-            <div key={item.id} className={`cat-item-row${todoForm?.id === item.id ? ' active' : ''}`}
-              style={{ paddingLeft: (level + 1) * 14 + 22, opacity: item.completed ? 0.55 : 1 }}
-              onClick={() => onItemSelect(item)}
-              onContextMenu={(e) => { e.preventDefault(); e.stopPropagation(); onItemContextMenu(e, item) }}>
-              <span className="cat-item-icon" style={{ color: item.completed ? 'var(--color-success)' : 'var(--color-text-muted)' }}>
-                {item.completed ? <Lucide.CheckCircle2 size={14} /> : <Lucide.Circle size={14} />}
-              </span>
-              <span className="cat-item-content">
-                <span className="cat-item-name truncate" style={{ textDecoration: item.completed ? 'line-through' : 'none' }}>
-                  {favorites[item.id] && <Lucide.Star size={12} fill="var(--color-warn)" color="var(--color-warn)" style={{marginRight: 6, display: 'inline-block', verticalAlign: '-1.5px'}}/>}
-                  {item.title}
-                </span>
-                {item.deadline && <span className="cat-item-sub">{item.deadline}</span>}
-              </span>
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  )
-}
-
-/* ─── 未分类任务节点 ─── */
-function UncategorizedTodoNode({ todos, expanded, onToggle, todoForm, onItemSelect, onItemContextMenu, folders, favorites = {} }) {
-  const isExpanded = expanded.has('__todo_uncat__')
-  const categorizedIds = new Set(folders.filter(f => f.kind === 'todo').map(f => f.id))
-
-  const uncategorized = useMemo(() => todos.filter(t => {
-    const tags = t.tags || []
-    return !tags.some(tag => tag.startsWith('fd:') && categorizedIds.has(tag.slice(3))) && !categorizedIds.has(t.category)
-  }), [todos, categorizedIds])
-
-  if (uncategorized.length === 0) return null
-
-  return (
-    <div className="cat-tree-group">
-      <div className="cat-tree-folder" style={{ paddingLeft: 10 }} onClick={() => onToggle('__todo_uncat__')}>
-        <span className="cat-tree-chevron">
-          {isExpanded ? <Lucide.ChevronDown size={12} /> : <Lucide.ChevronRight size={12} />}
-        </span>
-        <span className="cat-tree-icon"><Lucide.Inbox size={15} /></span>
-        <span className="cat-tree-label">未分类</span>
-        <span className="cat-tree-badge">{uncategorized.length}</span>
-      </div>
-      {isExpanded && uncategorized.map(item => (
-        <div key={item.id} className={`cat-item-row${todoForm?.id === item.id ? ' active' : ''}`}
-          style={{ paddingLeft: 22 + 14, opacity: item.completed ? 0.55 : 1 }}
-          onClick={() => onItemSelect(item)}
-          onContextMenu={(e) => { e.preventDefault(); e.stopPropagation(); onItemContextMenu(e, item) }}>
-          <span className="cat-item-icon" style={{ color: item.completed ? 'var(--color-success)' : 'var(--color-text-muted)' }}>
-            {item.completed ? <Lucide.CheckCircle2 size={14} /> : <Lucide.Circle size={14} />}
-          </span>
-          <span className="cat-item-content">
-            <span className="cat-item-name truncate" style={{ textDecoration: item.completed ? 'line-through' : 'none' }}>
-              {favorites[item.id] && <Lucide.Star size={12} fill="var(--color-warn)" color="var(--color-warn)" style={{marginRight: 6, display: 'inline-block', verticalAlign: '-1.5px'}}/>}
-              {item.title}
-            </span>
-            {item.deadline && <span className="cat-item-sub">{item.deadline}</span>}
-          </span>
-        </div>
-      ))}
-    </div>
-  )
-}
-
-/* ─── Main ─── */
 export function TodoPage({
   todos, folders, setFolders, todoForm, setTodoForm,
   busy, notify, saveTodo, removeItem, toggleTodo, confirmDialog, promptDialog
 }) {
   const [contextMenu, setContextMenu] = useState(null)
-  const [expanded, setExpanded] = useState(new Set())
   const [search, setSearch] = useState('')
+  const [activeFolderId, setActiveFolderId] = useState('all')
   const [favoriteMeta, setFavoriteMeta] = useState(() => {
     try { return JSON.parse(localStorage.getItem('pp.todo.favorites') || '{}') } catch { return {} }
   })
+  
+  const [creatingFolder, setCreatingFolder] = useState(false)
+  const [newFolderName, setNewFolderName] = useState('')
+  const newFolderInputRef = useRef(null)
+
   useEffect(() => { localStorage.setItem('pp.todo.favorites', JSON.stringify(favoriteMeta)) }, [favoriteMeta])
 
   const folderNodes = useMemo(() => folders.filter(f => f.kind === 'todo'), [folders])
 
-  const searchedTodos = useMemo(() => {
-    if (!search.trim()) return todos
-    const q = search.trim().toLowerCase()
-    return todos.filter(t => [t.title, t.description, t.deadline].join(' ').toLowerCase().includes(q))
-  }, [todos, search])
-
-  const toggleExpand = useCallback((id) => {
-    setExpanded(prev => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n })
-  }, [])
-
-  /* ─ 右键：文件夹 ─ */
-  const handleFolderContextMenu = (e, node) => {
-    setContextMenu({
-      x: e.clientX, y: e.clientY,
-      options: [
-        {
-          label: '新建子清单', icon: Lucide.PlusCircle, onClick: async () => {
-            const name = await promptDialog({ title: '新建子清单', message: '请输入子清单名称', defaultValue: '新任务集', confirmText: '创建' })
-            if (!name) return
-            try {
-              const res = await api.folders.upsert({ title: name, name, kind: 'todo', parentId: node.id })
-              setFolders(prev => [...prev, res]); notify('已创建子清单', 'success')
-            } catch (err) { notify('创建失败: ' + err.message, 'error') }
-          }
-        },
-        {
-          label: '重命名', icon: Lucide.Edit3, onClick: async () => {
-            const newName = await promptDialog({ title: '重命名清单', message: '请输入新清单名称', defaultValue: node.name || node.title, confirmText: '确认' })
-            if (!newName || newName === (node.name || node.title)) return
-            try {
-              const res = await api.folders.upsert({ id: node.id, title: newName, name: newName, kind: 'todo' })
-              setFolders(prev => prev.map(f => f.id === node.id ? { ...f, ...res, name: newName } : f))
-              notify('已重命名', 'success')
-            } catch (err) { notify('重命名失败: ' + err.message, 'error') }
-          }
-        },
-        { divider: true },
-        {
-          label: '删除清单', icon: Lucide.Trash2, danger: true, onClick: async () => {
-            if (!await confirmDialog({ title: '删除清单', message: '确认删除？清单内任务将变为未分类。', danger: true })) return
-            await api.folders.remove(node.id)
-            setFolders(prev => prev.filter(f => f.id !== node.id))
-            notify('已删除清单', 'success')
-          }
-        },
-      ]
+  const displayedTodos = useMemo(() => {
+    let list = todos
+    if (activeFolderId !== 'all') {
+      list = list.filter(t => (t.tags || []).some(tag => tag === `fd:${activeFolderId}`) || t.category === activeFolderId)
+    }
+    if (search.trim()) {
+      const q = search.trim().toLowerCase()
+      list = list.filter(t => [t.title, t.description, t.deadline].join(' ').toLowerCase().includes(q))
+    }
+    // Sort: uncompleted first, then by deadline
+    return list.sort((a,b) => {
+       if (a.completed !== b.completed) return a.completed ? 1 : -1;
+       return new Date(a.deadline || '2099') - new Date(b.deadline || '2099')
     })
-  }
+  }, [todos, search, activeFolderId])
 
-  /* ─ 右键：任务条目 ─ */
-  const handleTodoContextMenu = (e, item) => {
+  /* Right Click Menus */
+  const handleItemContextMenu = (e, item) => {
     setContextMenu({
       x: e.clientX, y: e.clientY,
       options: [
@@ -173,8 +47,8 @@ export function TodoPage({
         { label: '编辑详情', icon: Lucide.Edit2, onClick: () => setTodoForm(item) },
         {
           label: favoriteMeta[item.id] ? '取消收藏' : '设为收藏', icon: Lucide.Star, onClick: () => {
-            setFavoriteMeta(prev => ({ ...prev, [item.id]: !prev[item.id] }))
-            notify(favoriteMeta[item.id] ? '已取消收藏' : '已收藏', 'success')
+             setFavoriteMeta(prev => ({ ...prev, [item.id]: !prev[item.id] }))
+             notify(favoriteMeta[item.id] ? '已取消收藏' : '已收藏', 'success')
           }
         },
         { divider: true },
@@ -183,194 +57,341 @@ export function TodoPage({
     })
   }
 
-  /* ─ 右键：空白区域 ─ */
-  const handlePanelContextMenu = (e) => {
-    if (e.target !== e.currentTarget) return
-    e.preventDefault()
+  const handleFolderContextMenu = (e, folder) => {
     setContextMenu({
       x: e.clientX, y: e.clientY,
       options: [
-        {
-          label: '新建顶层清单', icon: Lucide.FolderPlus, onClick: async () => {
-            const name = await promptDialog({ title: '新建清单', message: '请输入清单名称', defaultValue: '新清单', confirmText: '创建' })
-            if (!name) return
+        { label: '重命名', icon: Lucide.Edit3, onClick: async () => {
+            const newName = await promptDialog({ title: '重命名清单', message: '请输入新名称', defaultValue: folder.name, confirmText: '确认' })
+            if (!newName || newName === folder.name) return
             try {
-              const res = await api.folders.upsert({ title: name, name, kind: 'todo', parentId: null })
-              setFolders(prev => [...prev, res]); notify('已创建清单', 'success')
-            } catch (err) { notify('创建失败: ' + err.message, 'error') }
-          }
-        },
-        {
-          label: '新建任务', icon: Lucide.Plus, onClick: () =>
-            setTodoForm({ id: '', title: '', deadline: '', remindAt: '', completed: false, description: '' })
-        },
+              const res = await api.folders.upsert({ id: folder.id, title: newName, name: newName, kind: 'todo' })
+              setFolders(prev => prev.map(f => f.id === folder.id ? { ...f, ...res, name: newName } : f))
+              notify('已重命名', 'success')
+            } catch (err) { notify('重命名失败', 'error') }
+        }},
+        { label: '删除清单', icon: Lucide.Trash2, danger: true, onClick: async () => {
+            if (!await confirmDialog({ title: '删除清单', message: '清单内的任务将变为未分类。', danger: true })) return
+            await api.folders.remove(folder.id)
+            setFolders(prev => prev.filter(f => f.id !== folder.id))
+            if(activeFolderId===folder.id) setActiveFolderId('all')
+            notify('已删除', 'success')
+        }}
       ]
     })
   }
 
-  const createTopFolder = async () => {
-    const name = await promptDialog({ title: '新建清单', message: '请输入清单名称', defaultValue: '新清单', confirmText: '创建' })
+  const createTopFolder = () => {
+    setCreatingFolder(true)
+    setNewFolderName('新清单')
+    setTimeout(() => {
+      newFolderInputRef.current?.focus()
+      newFolderInputRef.current?.select()
+    }, 50)
+  }
+
+  const commitCreateFolder = async () => {
+    const name = newFolderName.trim()
+    setCreatingFolder(false)
+    setNewFolderName('')
     if (!name) return
     try {
       const res = await api.folders.upsert({ title: name, name, kind: 'todo', parentId: null })
       setFolders(prev => [...prev, res])
-      setExpanded(prev => new Set([...prev, res.id]))
+      setActiveFolderId(res.id)
       notify('已创建清单', 'success')
     } catch (err) { notify('创建失败: ' + err.message, 'error') }
   }
 
+  const cancelCreateFolder = () => {
+    setCreatingFolder(false)
+    setNewFolderName('')
+  }
+  
+  // Calculate completion
+  const completedCount = todos.filter(t=>t.completed).length
+  const totalCount = todos.length
+  const completionRate = totalCount === 0 ? 0 : Math.round((completedCount / totalCount) * 100)
+
   return (
-    <div className="todo-page-view" style={{ display: 'flex', height: '100%', width: '100%' }}>
-
-      {/* ── 左侧合并面板 ── */}
-      <div className="cat-list-panel" onContextMenu={handlePanelContextMenu}>
-        <div className="cat-list-header">
-          <div className="cat-list-search-box">
-            <Lucide.Search size={14} className="cat-search-icon" />
-            <input className="cat-search-input" placeholder="搜索任务..." value={search} onChange={e => setSearch(e.target.value)} />
-            {search && <button className="cat-search-clear" onClick={() => setSearch('')}><Lucide.X size={12} /></button>}
-          </div>
+    <>
+      {/* Local App Bar override specific to Todo Page design */}
+      <div className="absolute top-0 right-0 left-0 h-16 pointer-events-none z-20 flex justify-between items-center px-8 font-headline font-semibold text-lg">
+        <div className="flex items-center gap-2 pointer-events-auto mt-4 ml-4">
+          <span className="text-on-surface">任务编排</span>
+          <span className="text-xs font-normal text-outline px-2 py-0.5 bg-surface-container rounded-full">Pro</span>
         </div>
-
-        {search.trim() ? (
-          <div className="cat-search-results">
-            <div className="cat-search-hint">共 {searchedTodos.length} 条结果</div>
-            {searchedTodos.length === 0 && <div className="cat-empty-tip">未找到匹配项</div>}
-            {searchedTodos.map(item => (
-              <div key={item.id} className={`cat-item-row${todoForm?.id === item.id ? ' active' : ''}`}
-                style={{ paddingLeft: 12, opacity: item.completed ? 0.55 : 1 }}
-                onClick={() => setTodoForm(item)}
-                onContextMenu={(e) => { e.preventDefault(); e.stopPropagation(); handleTodoContextMenu(e, item) }}>
-                <span className="cat-item-icon" style={{ color: item.completed ? 'var(--color-success)' : 'var(--color-text-muted)' }}>
-                  {item.completed ? <Lucide.CheckCircle2 size={14} /> : <Lucide.Circle size={14} />}
-                </span>
-                <span className="cat-item-content">
-                  <span className="cat-item-name truncate" style={{ textDecoration: item.completed ? 'line-through' : 'none' }}>
-                    {favoriteMeta[item.id] && <Lucide.Star size={12} fill="var(--color-warn)" color="var(--color-warn)" style={{marginRight: 6, display: 'inline-block', verticalAlign: '-1.5px'}}/>}
-                    {item.title}
-                  </span>
-                  {item.deadline && <span className="cat-item-sub">{item.deadline}</span>}
-                </span>
-              </div>
-            ))}
+        <div className="flex items-center gap-6 pointer-events-auto">
+          <div className="relative hidden md:block group">
+            <Lucide.Search className="absolute left-3 top-1/2 -translate-y-1/2 text-outline w-4 h-4" />
+            <input 
+              className="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant/20 rounded-xl text-sm focus:ring-2 focus:ring-primary/20 w-64 transition-all" 
+              placeholder="搜索任务或背景..." 
+              value={search} onChange={e => setSearch(e.target.value)}
+            />
           </div>
-        ) : (
-          <div className="cat-tree-scroll" onContextMenu={handlePanelContextMenu}>
-            <div className={`cat-tree-folder`} style={{ paddingLeft: 10 }}
-              onClick={() => setTodoForm({ id: '', title: '', deadline: '', remindAt: '', completed: false, description: '' })}>
-              <span className="cat-tree-chevron" style={{ width: 16 }} />
-              <span className="cat-tree-icon"><Lucide.LayoutList size={15} /></span>
-              <span className="cat-tree-label">全部任务</span>
-              <span className="cat-tree-badge">{todos.length}</span>
-            </div>
-
-            {folderNodes.map(node => (
-              <TodoFolderNode key={node.id} node={node} level={0} expanded={expanded} onToggle={toggleExpand}
-                selectedId={null}
-                onSelect={() => { }}
-                onContextMenu={handleFolderContextMenu}
-                todos={searchedTodos} todoForm={todoForm}
-                onItemSelect={setTodoForm} onItemContextMenu={handleTodoContextMenu}
-                favorites={favoriteMeta}
-              />
-            ))}
-
-            <UncategorizedTodoNode todos={searchedTodos} expanded={expanded} onToggle={toggleExpand}
-              todoForm={todoForm} onItemSelect={setTodoForm} onItemContextMenu={handleTodoContextMenu} folders={folders} favorites={favoriteMeta} />
-
-            {folderNodes.length === 0 && todos.length === 0 && (
-              <div className="cat-empty-tip">右键面板或点击下方按钮新建清单</div>
-            )}
-          </div>
-        )}
-
-        <div className="cat-list-footer">
-          <button className="cat-footer-btn" onClick={createTopFolder}>
-            <Lucide.FolderPlus size={15} /><span>新建清单</span>
-          </button>
-          <button className="cat-footer-btn primary"
-            onClick={() => setTodoForm({ id: '', title: '', deadline: '', remindAt: '', completed: false, description: '' })}>
-            <Lucide.Plus size={15} /><span>新建任务</span>
-          </button>
         </div>
       </div>
 
-      {/* ── 右侧编辑器 ── */}
-      <main className="detail-panel" style={{ flex: 1, padding: 'var(--space-2xl)', background: 'var(--color-bg)', overflowY: 'auto' }}>
-        <div style={{ maxWidth: 840, margin: '0 auto', width: '100%' }}>
-          <div className="premium-form-card">
-            <header style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 'var(--space-2xl)' }}>
-              <div style={{ width: 56, height: 56, borderRadius: 'var(--radius-xl)', background: 'var(--color-cta)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 16px rgba(217, 119, 6, 0.15)' }}>
-                {todoForm.id ? <Lucide.List size={28} /> : <Lucide.CheckSquare size={28} />}
-              </div>
-              <div>
-                <h2 style={{ fontSize: '1.75rem', fontWeight: 800, margin: 0, color: 'var(--color-heading)' }}>
-                  {todoForm.id ? '追溯与更新行动项' : '编排新的核心任务'}
-                </h2>
-                <p style={{ color: 'var(--color-text-muted)', margin: '6px 0 0 0', fontSize: '0.95rem' }}>
-                  明确您的执行路径。添加倒数截止日期让效率翻倍。
-                </p>
-              </div>
-            </header>
+      <main className="w-full h-full p-4 md:p-8 overflow-y-auto bg-surface relative z-0">
+        <div className="max-w-5xl mx-auto pb-20">
+          
+          {/* Page Header */}
+          <div className="mb-10 flex flex-col md:flex-row justify-between md:items-end gap-4">
+            <div>
+              <h1 className="font-headline text-4xl font-extrabold tracking-tight text-on-surface mb-2">
+                {todoForm.id ? '更新或追溯行动项' : '编排新的核心任务'}
+              </h1>
+              <p className="text-outline text-lg font-normal">通过智能拆解与时间锁定，将宏大目标转化为可执行的原子行动。</p>
+            </div>
+            <div className="flex gap-3">
+              <button 
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-surface-container hover:bg-surface-container-high transition-colors text-on-surface"
+                onClick={createTopFolder}
+              >
+                <Lucide.FolderPlus size={16} /> 新建清单
+              </button>
+              <button 
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
+                onClick={() => setTodoForm({ id: '', title: '', deadline: '', remindAt: '', completed: false, description: '' })}
+              >
+                <Lucide.Plus size={16} /> 创建任务
+              </button>
+            </div>
+          </div>
 
-            <form onSubmit={e => { e.preventDefault(); saveTodo(); }}>
-              <FormGrid columns={1}>
-                <div className="form-field">
-                  <label className="field-label"><Lucide.Hash size={16} color="var(--color-cta)" /> 主体行动描述</label>
-                  <input placeholder="一句话描述：明天早上 10:00 前完成季度财报..." value={todoForm.title || ''} onChange={e => setTodoForm({ ...todoForm, title: e.target.value })}
-                    style={{ fontSize: '1.15rem', fontWeight: 700, padding: '16px 20px', background: '#fff' }} required />
-                </div>
-
-                <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
-                  <div className="form-field" style={{ flex: 1, minWidth: 200 }}>
-                    <label className="field-label"><Lucide.Calendar size={16} color="var(--color-cta)" /> 截止日期</label>
-                    <input type="date" value={todoForm.deadline || ''} onChange={e => setTodoForm({ ...todoForm, deadline: e.target.value })} 
-                      style={{ cursor: 'pointer', fontFamily: 'monospace', fontWeight: 600 }} />
+          {/* Orchestration Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+            
+            {/* Form Section */}
+            <div className="col-span-1 md:col-span-8">
+              <div className="bg-surface-container-lowest/80 backdrop-blur-xl p-8 rounded-2xl shadow-sm border border-outline-variant/10">
+                <form onSubmit={e => { e.preventDefault(); saveTodo() }} className="space-y-8">
+                  {/* Action Description */}
+                  <div className="space-y-3">
+                    <label className="block text-sm font-semibold text-on-surface tracking-wide">主体行动描述</label>
+                    <input 
+                      className="w-full bg-surface-container-highest/50 border-none rounded-xl p-4 text-on-surface placeholder:text-outline/50 focus:ring-2 focus:ring-primary/40 transition-all text-lg font-medium" 
+                      placeholder="例如：完成下一季度的市场调研报告初稿" 
+                      required
+                      value={todoForm.title || ''}
+                      onChange={e => setTodoForm({ ...todoForm, title: e.target.value })}
+                    />
                   </div>
-                  <div className="form-field" style={{ flex: 1, minWidth: 200 }}>
-                    <label className="field-label"><Lucide.Bell size={16} color="var(--color-cta)" /> 到期提醒时刻 (选填)</label>
-                    <input type="time" value={todoForm.remindAt || ''} onChange={e => setTodoForm({ ...todoForm, remindAt: e.target.value })} 
-                      style={{ cursor: 'pointer', fontFamily: 'monospace', fontWeight: 600 }} />
+
+                  {/* Date & Time Row */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-3">
+                      <label className="block text-sm font-semibold text-on-surface tracking-wide">截止日期</label>
+                      <div className="relative">
+                        <Lucide.Calendar className="absolute left-4 top-1/2 -translate-y-1/2 text-outline w-5 h-5" />
+                        <input 
+                          className="w-full bg-surface-container-highest/50 border-none rounded-xl py-4 pl-12 pr-4 text-on-surface focus:ring-2 focus:ring-primary/40 transition-all font-mono" 
+                          type="date"
+                          value={todoForm.deadline || ''}
+                          onChange={e => setTodoForm({ ...todoForm, deadline: e.target.value })}
+                        />
+                      </div>
+                    </div>
+                    <div className="space-y-3">
+                      <label className="block text-sm font-semibold text-on-surface tracking-wide">所属清单分类</label>
+                      <div className="relative">
+                        <Lucide.Folder className="absolute left-4 top-1/2 -translate-y-1/2 text-outline w-5 h-5" />
+                        <select 
+                          className="w-full bg-surface-container-highest/50 border-none rounded-xl py-4 pl-12 pr-4 text-on-surface focus:ring-2 focus:ring-primary/40 transition-all appearance-none cursor-pointer"
+                          value={todoForm.category || 'all'}
+                          onChange={e => setTodoForm({...todoForm, category: e.target.value})}
+                        >
+                          <option value="all">未分类</option>
+                          {folderNodes.map(f => (
+                            <option key={f.id} value={f.id}>{f.name}</option>
+                          ))}
+                        </select>
+                        <Lucide.ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-outline pointer-events-none w-4 h-4" />
+                      </div>
+                    </div>
                   </div>
-                </div>
 
-                <div className="form-field">
-                  <label className="field-label"><Lucide.AlignLeft size={16} color="var(--color-cta)" /> 行动拆解或背景资料</label>
-                  <textarea rows={6} placeholder="将这个复杂的任务拆解为具体的行动步骤，或是备注任何相关链接与资料..." value={todoForm.description || ''} onChange={e => setTodoForm({ ...todoForm, description: e.target.value })}
-                    style={{ resize: 'vertical', lineHeight: 1.6 }} />
-                </div>
-              </FormGrid>
+                  {/* Breakdown / Context */}
+                  <div className="space-y-3">
+                    <label className="block text-sm font-semibold text-on-surface tracking-wide">行动拆解或背景资料</label>
+                    <textarea 
+                      className="w-full bg-surface-container-highest/50 border-none rounded-xl p-4 text-on-surface placeholder:text-outline/50 focus:ring-2 focus:ring-primary/40 transition-all resize-none" 
+                      placeholder="输入相关链接、参考资料或将任务拆解为更小的步骤..." 
+                      rows="6"
+                      value={todoForm.description || ''}
+                      onChange={e => setTodoForm({ ...todoForm, description: e.target.value })}
+                    ></textarea>
+                  </div>
 
-              {/* 底部操作区 */}
-              <div style={{ display: 'flex', gap: 16, marginTop: 'var(--space-xl)', paddingTop: 'var(--space-2xl)', borderTop: '2px dashed var(--color-border)', alignItems: 'center', justifyContent: 'space-between' }}>
-                <div style={{ display: 'flex', gap: 12 }}>
-                  {todoForm.id && (
-                    <>
-                      <button type="button" className={`btn-secondary`} onClick={() => toggleTodo(todoForm)}
-                        style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, color: todoForm.completed ? 'var(--color-success)' : 'inherit', borderColor: todoForm.completed ? 'var(--color-success)' : undefined, background: todoForm.completed ? '#ECFDF5' : undefined }}>
-                        {todoForm.completed ? <Lucide.CheckCircle2 size={18} /> : <Lucide.Circle size={18} />}
-                        {todoForm.completed ? '已达成目标任务' : '标记为已完成'}
-                      </button>
-                      <button type="button" className="btn-secondary" style={{ color: 'var(--color-danger)', display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, background: 'rgba(239, 68, 68, 0.05)', borderColor: 'rgba(239, 68, 68, 0.2)' }}
-                        onClick={() => removeItem('todos', todoForm.id)}>
-                        <Lucide.Trash2 size={16} /> 放进废纸篓
-                      </button>
-                    </>
+                  <div className="flex flex-col sm:flex-row justify-between pt-4 items-center gap-4">
+                    <div className="flex gap-2 w-full justify-start">
+                      {todoForm.id && (
+                        <>
+                          <button type="button" 
+                            className={`flex items-center gap-2 px-4 py-3 rounded-xl font-bold transition-all ${todoForm.completed ? 'bg-emerald-500/10 text-emerald-600' : 'bg-surface-container text-on-surface hover:bg-surface-container-high'}`}
+                            onClick={() => toggleTodo(todoForm)}
+                          >
+                             {todoForm.completed ? <Lucide.CheckCircle2 size={18} /> : <Lucide.Circle size={18} />}
+                             {todoForm.completed ? '已达成' : '标记完成'}
+                          </button>
+                          <button type="button" 
+                            className="flex items-center gap-2 px-4 py-3 rounded-xl font-bold bg-error/10 text-error hover:bg-error/20 transition-all"
+                            onClick={() => removeItem('todos', todoForm.id)}
+                          >
+                             <Lucide.Trash2 size={18} />
+                          </button>
+                        </>
+                      )}
+                    </div>
+                    
+                    <button 
+                      type="submit"
+                      disabled={busy !== ''}
+                      className="flex w-full sm:w-auto items-center justify-center gap-2 px-8 py-4 bg-gradient-to-br from-primary to-primary-container text-white font-bold rounded-xl hover:shadow-lg hover:shadow-primary/20 transition-all active:scale-95 group disabled:opacity-70 disabled:filter-grayscale"
+                    >
+                      <span>{todoForm.id ? '记录任务进展' : '登记新行动'}</span>
+                      {busy === 'todo' ? <Lucide.Loader2 className="animate-spin w-4 h-4 ml-1" /> : <Lucide.Send className="w-4 h-4 group-hover:translate-x-1 transition-transform" />}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            {/* Secondary Info Section */}
+            <div className="col-span-1 md:col-span-4 space-y-6 flex flex-col">
+              
+              {/* Efficiency Baseline Card */}
+              <div className="bg-gradient-to-br from-surface-container-low to-surface-container p-6 rounded-2xl border border-outline-variant/10 shrink-0">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="font-headline font-bold text-on-surface">效率基准</h3>
+                  <Lucide.Activity className="text-primary w-5 h-5" />
+                </div>
+                <div className="space-y-4">
+                  <div className="flex items-end gap-2">
+                    <span className="text-4xl font-extrabold font-headline leading-none text-primary">{completionRate}%</span>
+                    <span className="text-xs text-outline mb-1 font-semibold">总完成率</span>
+                  </div>
+                  <div className="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+                    <div className="h-full bg-primary rounded-full transition-all duration-1000" style={{ width: `${completionRate}%` }}></div>
+                  </div>
+                  <p className="text-xs text-on-surface-variant leading-relaxed font-medium">
+                    您的专注时间多集中在早间，建议将复杂核心任务排期在此段时间段。共计 {totalCount} 个任务。
+                  </p>
+                </div>
+              </div>
+
+              {/* Task List (Replaced Recent Actions) */}
+              <div className="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 flex-1 flex flex-col overflow-hidden max-h-[600px]">
+                
+                {/* List Tabs/Folders */}
+                <div className="flex gap-2 overflow-x-auto pb-4 mb-2 no-scrollbar shrink-0 border-b border-outline-variant/10">
+                  <button 
+                    className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition-colors ${activeFolderId === 'all' ? 'bg-primary text-white' : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-high'}`}
+                    onClick={() => setActiveFolderId('all')}
+                  >全部</button>
+                  {folderNodes.map(f => (
+                    <button 
+                      key={f.id}
+                      className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition-colors ${activeFolderId === f.id ? 'bg-primary text-white' : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-high'}`}
+                      onClick={() => setActiveFolderId(f.id)}
+                      onContextMenu={(e) => { e.preventDefault(); handleFolderContextMenu(e, f) }}
+                    >
+                      {f.name}
+                    </button>
+                  ))}
+                  {creatingFolder && (
+                    <div className="shrink-0 flex items-center bg-surface-container rounded-full px-2 py-1 border border-primary/40">
+                      <input
+                        ref={newFolderInputRef}
+                        className="bg-transparent border-none focus:ring-0 text-xs text-on-surface p-0 w-24"
+                        value={newFolderName}
+                        onChange={e => setNewFolderName(e.target.value)}
+                        onKeyDown={e => {
+                          if (e.key === 'Enter') commitCreateFolder()
+                          if (e.key === 'Escape') cancelCreateFolder()
+                        }}
+                        onBlur={commitCreateFolder}
+                        placeholder="输入新清单"
+                      />
+                    </div>
                   )}
                 </div>
-                <button type="submit" className="btn-primary" style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '14px 36px', fontSize: '1.1rem', fontWeight: 800, borderRadius: 'var(--radius-xl)' }} disabled={busy !== ''}>
-                  {busy === 'todo' ? <Lucide.Loader2 className="spin" size={20} /> : <Lucide.Flag size={20} />}
-                  {todoForm.id ? '记录任务进展' : '登记新行动'}
-                </button>
+
+                <div className="space-y-3 overflow-y-auto no-scrollbar flex-1 pr-2">
+                  {displayedTodos.length === 0 && (
+                    <div className="text-center py-8 text-outline text-sm font-medium">没有任何任务</div>
+                  )}
+                  {displayedTodos.map(item => {
+                    const isActive = todoForm?.id === item.id
+                    return (
+                      <div 
+                        key={item.id}
+                        className={`flex items-start gap-4 p-3 rounded-xl group cursor-pointer transition-all border ${
+                          isActive ? 'bg-primary/5 border-primary/20 shadow-sm' : 'border-transparent hover:bg-surface-container-low'
+                        }`}
+                        onClick={() => setTodoForm(item)}
+                        onContextMenu={(e) => { e.preventDefault(); handleItemContextMenu(e, item) }}
+                      >
+                        <button 
+                          className={`mt-0.5 shrink-0 transition-colors ${item.completed ? 'text-emerald-500 hover:text-emerald-600' : 'text-outline hover:text-primary'}`}
+                          onClick={(e) => { e.stopPropagation(); toggleTodo(item) }}
+                        >
+                          {item.completed ? <Lucide.CheckCircle2 size={18} /> : <Lucide.Circle size={18} />}
+                        </button>
+                        <div className="flex-1 min-w-0">
+                          <p className={`text-sm font-semibold truncate transition-colors ${item.completed ? 'text-outline line-through opacity-70' : (isActive ? 'text-primary' : 'text-on-surface group-hover:text-primary')}`}>
+                             {favoriteMeta[item.id] && <Lucide.Star size={12} className="inline mr-1 text-amber-500 fill-amber-500" />}
+                             {item.title}
+                          </p>
+                          <div className="flex items-center gap-2 mt-1">
+                            {item.deadline && (
+                              <span className={`text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded ${new Date(item.deadline) < new Date() && !item.completed ? 'bg-error/10 text-error' : 'bg-surface-container text-outline'}`}>
+                                {item.deadline}
+                              </span>
+                            )}
+                            <span className="text-[10px] text-outline opacity-60">
+                               {item.completed ? '已完成' : '待办'}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
               </div>
-            </form>
+
+              {/* AI Helper Tooltip (Contextual) */}
+              <div className="bg-blue-500/10 p-4 rounded-xl border border-blue-500/20 flex gap-3 shrink-0">
+                <Lucide.Sparkles className="text-blue-500 w-5 h-5 shrink-0 mt-0.5" />
+                <p className="text-xs text-blue-700 dark:text-blue-300 leading-relaxed font-medium">
+                  <span className="font-bold flex block mb-1">AI 效率洞察：</span>
+                  此页面的交互与响应速度已通过底层架构重构显著优化。复杂工程任务建议通过表单详情区进一步拆解子列表。
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+          <div className="mt-16 pt-8 border-t border-outline-variant/10 flex flex-col md:flex-row justify-between items-center opacity-40 gap-4">
+             <div className="flex gap-4 text-xs">
+                <span className="font-bold tracking-[0.2em] uppercase">Security Level: Grade A</span>
+                <span className="font-bold tracking-[0.2em] uppercase">Cloud Sync: Active</span>
+             </div>
+             <div className="text-[10px] font-bold tracking-[0.2em] uppercase">
+                Passman AI Suite © 2024
+             </div>
           </div>
         </div>
+
       </main>
+      
+      {/* Visual Polish Ambient glow */}
+      <div className="fixed top-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary/5 rounded-full blur-[120px] pointer-events-none z-[-1]"></div>
 
       {contextMenu && (
         <ContextMenu x={contextMenu.x} y={contextMenu.y} options={contextMenu.options} onClose={() => setContextMenu(null)} />
       )}
-    </div>
+    </>
   )
 }

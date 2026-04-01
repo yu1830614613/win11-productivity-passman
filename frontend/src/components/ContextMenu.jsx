@@ -14,7 +14,13 @@ export default function ContextMenu({ options, x, y, onClose }) {
     if (y + menuHeight > window.innerHeight) ny = y - menuHeight
 
     setPosition({ x: nx, y: ny })
-  }, [x, y, options])
+    
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [x, y, options, onClose])
 
   return (
     <div 

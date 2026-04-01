@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>笔记中心 - Passman AI Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary-fixed": "#0b1c30",
+              "surface-container-low": "#f2f4f6",
+              "on-tertiary": "#ffffff",
+              "on-background": "#191c1e",
+              "on-secondary-fixed-variant": "#38485d",
+              "on-error-container": "#93000a",
+              "surface-tint": "#0054d6",
+              "surface-dim": "#d8dadc",
+              "on-tertiary-fixed": "#351000",
+              "tertiary-fixed-dim": "#ffb595",
+              "secondary": "#505f76",
+              "tertiary": "#9e3d00",
+              "surface-variant": "#e0e3e5",
+              "on-error": "#ffffff",
+              "tertiary-fixed": "#ffdbcc",
+              "surface-container-highest": "#e0e3e5",
+              "primary": "#0052d1",
+              "on-surface": "#191c1e",
+              "outline": "#717786",
+              "surface-container-lowest": "#ffffff",
+              "inverse-on-surface": "#eff1f3",
+              "primary-container": "#156aff",
+              "secondary-container": "#d0e1fb",
+              "on-tertiary-fixed-variant": "#7c2e00",
+              "on-secondary": "#ffffff",
+              "on-tertiary-container": "#fffbff",
+              "error-container": "#ffdad6",
+              "inverse-primary": "#b3c5ff",
+              "on-primary": "#ffffff",
+              "outline-variant": "#c1c6d7",
+              "primary-fixed-dim": "#b3c5ff",
+              "secondary-fixed": "#d3e4fe",
+              "secondary-fixed-dim": "#b7c8e1",
+              "on-secondary-container": "#54647a",
+              "surface-container-high": "#e6e8ea",
+              "on-surface-variant": "#414755",
+              "surface-container": "#eceef0",
+              "tertiary-container": "#c64f00",
+              "on-primary-fixed": "#001849",
+              "on-primary-fixed-variant": "#003fa4",
+              "surface": "#f7f9fb",
+              "background": "#f7f9fb",
+              "on-primary-container": "#fefcff",
+              "primary-fixed": "#dae1ff",
+              "inverse-surface": "#2d3133",
+              "error": "#ba1a1a",
+              "surface-bright": "#f7f9fb"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        .glass-effect { backdrop-filter: blur(20px); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- SideNavBar (The Anchor) -->
+<aside class="fixed left-0 top-0 h-full z-40 flex flex-col items-center py-6 h-screen w-20 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-xl">
+<div class="mb-10">
+<span class="text-xl font-bold text-slate-900 dark:text-white">Passman</span>
+</div>
+<nav class="flex flex-col gap-4 flex-1">
+<!-- Dashboard Tab -->
+<button class="flex items-center justify-center w-12 h-12 rounded-xl text-slate-500 hover:bg-slate-200 transition-all duration-300 scale-95 active:scale-90">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+</button>
+<!-- Password Vault Tab -->
+<button class="flex items-center justify-center w-12 h-12 rounded-xl text-slate-500 hover:bg-slate-200 transition-all duration-300 scale-95 active:scale-90">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+</button>
+<!-- Notes Tab (ACTIVE) -->
+<button class="flex items-center justify-center w-12 h-12 rounded-xl bg-blue-600/10 text-blue-600 shadow-[0_0_15px_rgba(0,82,209,0.2)] scale-95 active:scale-90">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</button>
+<!-- Tasks Tab -->
+<button class="flex items-center justify-center w-12 h-12 rounded-xl text-slate-500 hover:bg-slate-200 transition-all duration-300 scale-95 active:scale-90">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+</button>
+<!-- Cloud Sync Tab -->
+<button class="flex items-center justify-center w-12 h-12 rounded-xl text-slate-500 hover:bg-slate-200 transition-all duration-300 scale-95 active:scale-90">
+<span class="material-symbols-outlined" data-icon="sync">sync</span>
+</button>
+</nav>
+<div class="flex flex-col gap-4 mt-auto">
+<button class="flex items-center justify-center w-12 h-12 rounded-xl text-slate-500 hover:bg-slate-200 transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="minimalist 3d avatar of a professional male with glasses and a soft blue shirt on a light grey background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCK52fdQ739R5JI41l02jsupRwWTaMF5JQcqjPzUfdKN1smMGKxSA7YvKjrgvYLIrxduMy5f9qwGj2KRgGOnl9c0CVX8SPwuucLUZ8d6_ks1MYUL0voMw8Uyj4qdu6b3DuKk5GD97tnpBHzca9nUxLDeC8ka7LNiu7PcFZ-dnRAkC7f_VqAAsiL3pQAb6ac-ee1x-7jRIHLuFSryDTwhIXW_QAnvRrXSR-cDuMd9AWWBJrFb2CfsvY9v1W-re9Fnm8nsb7cRruayA"/>
+</div>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-20 z-30 flex justify-between items-center px-8 w-full h-16 bg-white/50 backdrop-blur-md">
+<div class="flex items-center gap-4">
+<h1 class="font-headline font-extrabold text-lg tracking-tight text-on-surface">笔记中心</h1>
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-bold tracking-widest uppercase">AI Enabled</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative flex items-center bg-surface-container-low px-4 py-1.5 rounded-full w-64">
+<span class="material-symbols-outlined text-outline text-sm mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full p-0" placeholder="搜索笔记..." type="text"/>
+</div>
+<button class="relative text-slate-400 hover:opacity-80 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<button class="bg-gradient-to-br from-primary to-primary-container text-white px-6 py-2 rounded-xl font-label text-sm font-semibold shadow-lg shadow-primary/20 flex items-center gap-2 scale-100 hover:scale-[1.02] active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="save" style="font-variation-settings: 'FILL' 1;">save</span>
+                保存
+            </button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-20 pt-16 h-screen overflow-hidden flex bg-surface">
+<!-- Column 1: Folders/Tags -->
+<section class="w-64 flex flex-col bg-surface-container-low/50 border-r border-outline-variant/10">
+<div class="p-6">
+<button class="w-full flex items-center justify-between p-3 bg-surface-container-lowest rounded-xl shadow-sm text-primary font-semibold text-sm mb-6 hover:bg-white transition-colors group">
+<span>新建笔记</span>
+<span class="material-symbols-outlined group-hover:rotate-90 transition-transform" data-icon="add">add</span>
+</button>
+<div class="space-y-6">
+<div>
+<h3 class="text-[10px] font-bold text-outline uppercase tracking-[0.2em] mb-4">库</h3>
+<ul class="space-y-1">
+<li class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary font-medium text-sm">
+<span class="material-symbols-outlined text-lg" data-icon="all_inbox">all_inbox</span>
+<span>全部笔记</span>
+</li>
+<li class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors text-sm">
+<span class="material-symbols-outlined text-lg" data-icon="star">star</span>
+<span>收藏夹</span>
+</li>
+<li class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors text-sm">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+<span>回收站</span>
+</li>
+</ul>
+</div>
+<div>
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-[10px] font-bold text-outline uppercase tracking-[0.2em]">文件夹</h3>
+<span class="material-symbols-outlined text-sm text-outline cursor-pointer" data-icon="create_new_folder">create_new_folder</span>
+</div>
+<ul class="space-y-1">
+<li class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors text-sm">
+<span class="material-symbols-outlined text-lg text-amber-500/70" data-icon="folder" style="font-variation-settings: 'FILL' 1;">folder</span>
+<span>个人项目</span>
+</li>
+<li class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors text-sm">
+<span class="material-symbols-outlined text-lg text-blue-500/70" data-icon="folder" style="font-variation-settings: 'FILL' 1;">folder</span>
+<span>工作周报</span>
+</li>
+<li class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors text-sm">
+<span class="material-symbols-outlined text-lg text-emerald-500/70" data-icon="folder" style="font-variation-settings: 'FILL' 1;">folder</span>
+<span>灵感记录</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="mt-auto p-6 bg-gradient-to-t from-surface-container-low to-transparent">
+<div class="p-4 rounded-xl bg-primary-container/10 border border-primary/5">
+<p class="text-[10px] text-primary font-bold uppercase mb-1">存储容量</p>
+<div class="w-full h-1 bg-surface-container rounded-full mb-2 overflow-hidden">
+<div class="h-full bg-primary w-[65%]"></div>
+</div>
+<p class="text-[10px] text-outline font-medium">1.3GB / 2.0GB 已用</p>
+</div>
+</div>
+</section>
+<!-- Column 2: Note List -->
+<section class="w-80 flex flex-col bg-surface border-r border-outline-variant/10 overflow-y-auto no-scrollbar">
+<div class="sticky top-0 bg-surface/80 glass-effect p-6 border-b border-outline-variant/5 z-10 flex justify-between items-center">
+<h2 class="font-headline font-bold text-on-surface">工作周报</h2>
+<span class="material-symbols-outlined text-outline text-lg cursor-pointer" data-icon="sort">sort</span>
+</div>
+<div class="p-2 space-y-1">
+<!-- Active Note Card -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm ring-1 ring-primary/20 relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<h4 class="font-semibold text-sm text-on-surface mb-1 truncate">工作周报 - 2024年3月第2周</h4>
+<p class="text-xs text-on-surface-variant line-clamp-2 leading-relaxed mb-3">富士达富士达手动阀，本周完成了AI核心模块的重构工作，整体响应速度提升了25%...</p>
+<div class="flex items-center justify-between text-[10px] text-outline">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[10px]" data-icon="schedule">schedule</span> 14:30</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant">工作</span>
+</div>
+</div>
+<!-- Inactive Note Cards -->
+<div class="p-4 rounded-2xl hover:bg-surface-container-low transition-all cursor-pointer group">
+<h4 class="font-semibold text-sm text-on-surface mb-1 truncate">312321</h4>
+<p class="text-xs text-outline line-clamp-2 leading-relaxed mb-3">临时记录：需要确认下周会议的PPT版本号，以及关于API权限的变更申请...</p>
+<div class="flex items-center justify-between text-[10px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[10px]" data-icon="schedule">schedule</span> 昨天</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant">暂存</span>
+</div>
+</div>
+<div class="p-4 rounded-2xl hover:bg-surface-container-low transition-all cursor-pointer group">
+<h4 class="font-semibold text-sm text-on-surface mb-1 truncate">产品迭代构想</h4>
+<p class="text-xs text-outline line-clamp-2 leading-relaxed mb-3">关于Passman Suite v2.5版本的UI改进方案，重点放在玻璃拟态的应用上...</p>
+<div class="flex items-center justify-between text-[10px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[10px]" data-icon="schedule">schedule</span> 3天前</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant">项目</span>
+</div>
+</div>
+<div class="p-4 rounded-2xl hover:bg-surface-container-low transition-all cursor-pointer group">
+<h4 class="font-semibold text-sm text-on-surface mb-1 truncate">会议纪要 - 设计师评审</h4>
+<p class="text-xs text-outline line-clamp-2 leading-relaxed mb-3">确认了新的色板配色方案，Primary颜色由原来的纯蓝调整为更加深邃的Electric Blue...</p>
+<div class="flex items-center justify-between text-[10px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[10px]" data-icon="schedule">schedule</span> 03-10</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant">设计</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Column 3: Active Editor -->
+<section class="flex-1 flex flex-col bg-surface-container-lowest overflow-hidden">
+<!-- Editor Toolbar -->
+<div class="h-14 border-b border-outline-variant/10 flex items-center px-8 gap-1">
+<button class="p-1.5 rounded-lg hover:bg-surface-container-low text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="format_bold">format_bold</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container-low text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="format_italic">format_italic</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container-low text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="format_underlined">format_underlined</span>
+</button>
+<div class="w-px h-6 bg-outline-variant/20 mx-2"></div>
+<button class="p-1.5 rounded-lg hover:bg-surface-container-low text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="format_list_bulleted">format_list_bulleted</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container-low text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="format_list_numbered">format_list_numbered</span>
+</button>
+<div class="w-px h-6 bg-outline-variant/20 mx-2"></div>
+<button class="p-1.5 rounded-lg hover:bg-surface-container-low text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="image">image</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container-low text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="link">link</span>
+</button>
+<div class="flex-1"></div>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg hover:bg-primary/5 text-primary text-xs font-semibold transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="auto_awesome">auto_awesome</span>
+                    AI 优化内容
+                </button>
+</div>
+<!-- Editor Surface -->
+<div class="flex-1 overflow-y-auto p-12 lg:px-24 xl:px-48 no-scrollbar">
+<div class="max-w-4xl mx-auto">
+<div class="mb-8">
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-4xl font-headline font-extrabold p-0 placeholder:text-surface-variant resize-none" placeholder="标题" rows="1">工作周报 - 2024年3月第2周</textarea>
+<div class="flex items-center gap-4 mt-4">
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-low text-outline text-[11px] font-medium">
+<span class="material-symbols-outlined text-xs" data-icon="calendar_today">calendar_today</span>
+                                2024年3月14日
+                            </div>
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-low text-outline text-[11px] font-medium">
+<span class="material-symbols-outlined text-xs" data-icon="label">label</span>
+                                工作
+                            </div>
+</div>
+</div>
+<div class="prose prose-slate max-w-none">
+<div class="outline-none min-h-[512px] text-on-surface leading-relaxed font-body text-lg space-y-6" contenteditable="true">
+<p>富士达富士达手动阀</p>
+<p>本周工作进展顺利。在与核心研发团队沟通后，我们决定将重心转向 AI 辅助加密模块的性能调优。目前初步测试显示，数据解密速度提高了近 15%，且在高负载环境下的内存占用更加稳定。</p>
+<div class="my-8 rounded-2xl overflow-hidden shadow-xl shadow-black/5 ring-1 ring-black/5">
+<img alt="Data Analytics Dashboard" class="w-full h-auto" data-alt="professional modern data dashboard showing colorful trend charts and clean metrics on a dark high-tech interface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgohHtu3SPXrC2F7j1M9Sj3QxrgsIAZ40Iq-s-L-U3T7O7hnLZgSKjr4TUHlg_zC5YyydOKqcrrflsPQPVK9a0Q4ntmKiWo1OgaHe0U3B6ER5FQzYInhKneSxrWjyqIftiUyTRFyd4sHWuqX9SELSPMTAEPpiH95DFNbs-r2gJPpKTyMb-kLs2QpmO_ti5jT835NLQLSIEg0ljsapxAjng1XIbDQ-pFKiQzyFYcNEUKNgKDfOdqtqdcXqUEkqg6d85mbid6CVtKA"/>
+</div>
+<p>下周的主要目标是完成对移动端 Passman 应用的 beta 测试收集工作。我们需要特别关注指纹识别和面部识别在不同机型上的兼容性问题。</p>
+<p>待办事项：</p>
+<ul class="list-disc pl-5">
+<li>与法务部确认新的隐私政策说明文档</li>
+<li>更新服务器端的 TLS 证书</li>
+<li>筹备下周一的跨部门协作会议</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- Editor Footer Info -->
+<div class="h-8 px-6 bg-surface-container-lowest border-t border-outline-variant/5 flex items-center justify-between">
+<div class="text-[10px] text-outline font-medium flex gap-4">
+<span>字数: 342</span>
+<span>预计阅读时间: 2分钟</span>
+</div>
+<div class="text-[10px] text-outline font-medium">
+                    上次编辑于: 14:30
+                </div>
+</div>
+</section>
+</main>
+<!-- Contextual FAB (Hidden on Note Editor but included for structural completeness) -->
+<!-- The prompt mandates suppression on Details/Settings/Transactional screens, keeping it for potential generic context if needed -->
+</body></html>
